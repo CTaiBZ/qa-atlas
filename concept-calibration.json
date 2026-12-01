@@ -1,0 +1,1907 @@
+﻿[
+    {
+        "id":  "pyramid",
+        "name":  "测试金字塔",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "function",
+                                       "efficiency"
+                                   ],
+                       "object":  [
+                                      "org"
+                                  ],
+                       "method":  [
+                                      "strategy"
+                                  ],
+                       "exec":  [
+                                    "manual"
+                                ],
+                       "asset":  [
+                                     "process"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "行业模型稳定，主流团队普遍采用",
+        "reason":  "保留：测试分层投入的经典决策模型"
+    },
+    {
+        "id":  "shift-left",
+        "name":  "测试左移",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "function",
+                                       "efficiency"
+                                   ],
+                       "object":  [
+                                      "org",
+                                      "pipeline"
+                                  ],
+                       "method":  [
+                                      "strategy",
+                                      "practice"
+                                  ],
+                       "exec":  [
+                                    "manual",
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "process"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "需求评审/静态扫描已大规模落地",
+        "reason":  "保留：预防型质量策略主名词"
+    },
+    {
+        "id":  "shift-right",
+        "name":  "测试右移",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "reliability",
+                                       "observability"
+                                   ],
+                       "object":  [
+                                      "system",
+                                      "env"
+                                  ],
+                       "method":  [
+                                      "strategy",
+                                      "observe"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "process",
+                                     "platform"
+                                 ],
+                       "maturity":  [
+                                        "usable"
+                                    ]
+                   },
+        "evidence":  "灰度/拨测/混沌逐步普及但组织差异大",
+        "reason":  "保留：线上质量反馈闭环主名词"
+    },
+    {
+        "id":  "tdd",
+        "name":  "TDD 测试驱动开发",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "function"
+                                   ],
+                       "object":  [
+                                      "unit"
+                                  ],
+                       "method":  [
+                                      "practice",
+                                      "level"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "tool",
+                                     "process"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "JUnit/pytest/Jest 等生态成熟",
+        "reason":  "保留：开发侧质量内建核心实践"
+    },
+    {
+        "id":  "bdd",
+        "name":  "BDD 行为驱动开发",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "function"
+                                   ],
+                       "object":  [
+                                      "business"
+                                  ],
+                       "method":  [
+                                      "practice",
+                                      "strategy"
+                                  ],
+                       "exec":  [
+                                    "manual",
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "process",
+                                     "tool"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "Cucumber/SpecFlow 成熟，协作场景明确",
+        "reason":  "保留：需求到用例的协作实践"
+    },
+    {
+        "id":  "exploratory",
+        "name":  "探索式测试",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "function"
+                                   ],
+                       "object":  [
+                                      "system",
+                                      "business"
+                                  ],
+                       "method":  [
+                                      "explore"
+                                  ],
+                       "exec":  [
+                                    "manual"
+                                ],
+                       "asset":  [
+                                     "process"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "会话式测试长期存在且不可替代",
+        "reason":  "保留：发现未知问题的手工实践"
+    },
+    {
+        "id":  "risk-based",
+        "name":  "风险驱动测试",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "function",
+                                       "efficiency"
+                                   ],
+                       "object":  [
+                                      "org"
+                                  ],
+                       "method":  [
+                                      "strategy",
+                                      "metric"
+                                  ],
+                       "exec":  [
+                                    "manual"
+                                ],
+                       "asset":  [
+                                     "process"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "风险矩阵广泛但若落地需数据支撑",
+        "reason":  "保留：资源分配与优先级决策模型"
+    },
+    {
+        "id":  "unit",
+        "name":  "单元测试",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "function"
+                                   ],
+                       "object":  [
+                                      "unit"
+                                  ],
+                       "method":  [
+                                      "level",
+                                      "practice"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "tool",
+                                     "process"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "开发生态最成熟",
+        "reason":  "保留：最小粒度测试层级"
+    },
+    {
+        "id":  "integration",
+        "name":  "集成测试",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "function",
+                                       "reliability"
+                                   ],
+                       "object":  [
+                                      "api",
+                                      "unit"
+                                  ],
+                       "method":  [
+                                      "level",
+                                      "contract"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "tool",
+                                     "process"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "接口/契约工具成熟",
+        "reason":  "保留：模块协作验证层级"
+    },
+    {
+        "id":  "system",
+        "name":  "系统测试",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "function",
+                                       "reliability"
+                                   ],
+                       "object":  [
+                                      "system",
+                                      "business"
+                                  ],
+                       "method":  [
+                                      "level",
+                                      "type"
+                                  ],
+                       "exec":  [
+                                    "manual",
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "tool",
+                                     "process"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "端到端验证体系成熟",
+        "reason":  "保留：完整系统验证层级"
+    },
+    {
+        "id":  "acceptance",
+        "name":  "验收测试",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "function"
+                                   ],
+                       "object":  [
+                                      "business",
+                                      "system"
+                                  ],
+                       "method":  [
+                                      "level",
+                                      "type"
+                                  ],
+                       "exec":  [
+                                    "manual"
+                                ],
+                       "asset":  [
+                                     "process"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "UAT/合同验收长期存在",
+        "reason":  "保留：交付确认关口"
+    },
+    {
+        "id":  "smoke",
+        "name":  "冒烟测试",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "function",
+                                       "reliability"
+                                   ],
+                       "object":  [
+                                      "system",
+                                      "pipeline"
+                                  ],
+                       "method":  [
+                                      "type",
+                                      "practice"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "tool",
+                                     "process"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "CI 首道门禁普遍使用",
+        "reason":  "保留：快速准入检查"
+    },
+    {
+        "id":  "regression",
+        "name":  "回归测试",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "function",
+                                       "reliability"
+                                   ],
+                       "object":  [
+                                      "system",
+                                      "api",
+                                      "ui"
+                                  ],
+                       "method":  [
+                                      "type",
+                                      "practice"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "tool",
+                                     "process"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "自动化回归是持续交付安全网",
+        "reason":  "保留：变更保障核心名词"
+    },
+    {
+        "id":  "api-test",
+        "name":  "接口测试",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "function",
+                                       "security"
+                                   ],
+                       "object":  [
+                                      "api"
+                                  ],
+                       "method":  [
+                                      "type",
+                                      "contract"
+                                  ],
+                       "exec":  [
+                                    "manual",
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "tool"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "Postman/REST Assured 等成熟",
+        "reason":  "保留：业务验证主战场"
+    },
+    {
+        "id":  "contract",
+        "name":  "契约测试",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "function",
+                                       "compatibility"
+                                   ],
+                       "object":  [
+                                      "api"
+                                  ],
+                       "method":  [
+                                      "contract"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "tool",
+                                     "process"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "Pact/Spring Cloud Contract 成熟",
+        "reason":  "保留：微服务兼容性专项"
+    },
+    {
+        "id":  "ui-test",
+        "name":  "UI 测试",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "function",
+                                       "usability",
+                                       "compatibility"
+                                   ],
+                       "object":  [
+                                      "ui"
+                                  ],
+                       "method":  [
+                                      "type"
+                                  ],
+                       "exec":  [
+                                    "manual",
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "tool"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "浏览器/移动端工具成熟",
+        "reason":  "保留：用户可见层验证"
+    },
+    {
+        "id":  "e2e",
+        "name":  "端到端测试",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "function",
+                                       "reliability"
+                                   ],
+                       "object":  [
+                                      "system",
+                                      "business"
+                                  ],
+                       "method":  [
+                                      "type",
+                                      "practice"
+                                  ],
+                       "exec":  [
+                                    "manual",
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "tool",
+                                     "process"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "Playwright/Cypress 支撑完整旅程",
+        "reason":  "保留：与系统测试区分在“场景链路”视角"
+    },
+    {
+        "id":  "ui-auto",
+        "name":  "UI 自动化",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "function",
+                                       "usability"
+                                   ],
+                       "object":  [
+                                      "ui"
+                                  ],
+                       "method":  [
+                                      "type",
+                                      "practice"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "tool",
+                                     "platform"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "框架成熟但维护成本高",
+        "reason":  "保留：执行方式明确的自动化分支"
+    },
+    {
+        "id":  "api-auto",
+        "name":  "接口自动化",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "function",
+                                       "efficiency"
+                                   ],
+                       "object":  [
+                                      "api"
+                                  ],
+                       "method":  [
+                                      "type",
+                                      "practice"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "tool",
+                                     "platform"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "投入产出比高，CI 集成成熟",
+        "reason":  "保留：高性价比自动化分支"
+    },
+    {
+        "id":  "framework",
+        "name":  "自动化框架",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "efficiency"
+                                   ],
+                       "object":  [
+                                      "org",
+                                      "pipeline"
+                                  ],
+                       "method":  [
+                                      "platform",
+                                      "practice"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "platform",
+                                     "tool"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "pytest/TestNG/Robot 生态成熟",
+        "reason":  "保留：承载 page-object 的上位名词"
+    },
+    {
+        "id":  "continuous",
+        "name":  "持续测试",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "efficiency",
+                                       "function"
+                                   ],
+                       "object":  [
+                                      "pipeline"
+                                  ],
+                       "method":  [
+                                      "strategy",
+                                      "practice"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "platform",
+                                     "process"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "CI/CD 内普遍实践",
+        "reason":  "保留：流水线内测试总称"
+    },
+    {
+        "id":  "test-data",
+        "name":  "测试数据管理",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "efficiency",
+                                       "function"
+                                   ],
+                       "object":  [
+                                      "data",
+                                      "env"
+                                  ],
+                       "method":  [
+                                      "practice"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "data",
+                                     "platform"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "脱敏/构造工具成熟",
+        "reason":  "保留：稳定性与合规关键资产"
+    },
+    {
+        "id":  "page-object",
+        "name":  "Page Object 模式",
+        "decision":  "merge",
+        "facets":  {
+                       "quality":  [
+                                       "function",
+                                       "efficiency"
+                                   ],
+                       "object":  [
+                                      "ui"
+                                  ],
+                       "method":  [
+                                      "practice"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "process",
+                                     "tool"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "属于框架设计模式而非独立能力",
+        "reason":  "合并到 framework：避免与自动化框架重复"
+    },
+    {
+        "id":  "load",
+        "name":  "负载测试",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "performance"
+                                   ],
+                       "object":  [
+                                      "system",
+                                      "api"
+                                  ],
+                       "method":  [
+                                      "type",
+                                      "metric"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "tool",
+                                     "metric"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "JMeter/k6 成熟",
+        "reason":  "保留：预期负载验证"
+    },
+    {
+        "id":  "stress",
+        "name":  "压力测试",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "performance",
+                                       "reliability"
+                                   ],
+                       "object":  [
+                                      "system"
+                                  ],
+                       "method":  [
+                                      "type",
+                                      "chaos"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "tool",
+                                     "metric"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "极限与降级验证成熟",
+        "reason":  "保留：超预期负载验证"
+    },
+    {
+        "id":  "concurrency",
+        "name":  "并发测试",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "performance",
+                                       "reliability"
+                                   ],
+                       "object":  [
+                                      "api",
+                                      "data"
+                                  ],
+                       "method":  [
+                                      "type",
+                                      "practice"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "tool",
+                                     "metric"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "竞态/死锁验证工具成熟",
+        "reason":  "保留：一致性风险独立成项"
+    },
+    {
+        "id":  "benchmark",
+        "name":  "基准测试",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "performance"
+                                   ],
+                       "object":  [
+                                      "system"
+                                  ],
+                       "method":  [
+                                      "type",
+                                      "metric"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "tool",
+                                     "metric"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "基线与回归对比成熟",
+        "reason":  "保留：性能标尺"
+    },
+    {
+        "id":  "capacity",
+        "name":  "容量测试",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "performance",
+                                       "efficiency"
+                                   ],
+                       "object":  [
+                                      "system",
+                                      "env"
+                                  ],
+                       "method":  [
+                                      "type",
+                                      "metric"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "metric",
+                                     "platform"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "容量规划实践成熟",
+        "reason":  "保留：扩容与成本决策"
+    },
+    {
+        "id":  "stability",
+        "name":  "稳定性测试",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "performance",
+                                       "reliability"
+                                   ],
+                       "object":  [
+                                      "system"
+                                  ],
+                       "method":  [
+                                      "type",
+                                      "practice"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "tool",
+                                     "metric"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "长时间运行验证成熟",
+        "reason":  "保留：耐久与泄漏发现"
+    },
+    {
+        "id":  "perf-monitor",
+        "name":  "性能监控",
+        "decision":  "merge",
+        "facets":  {
+                       "quality":  [
+                                       "performance",
+                                       "observability"
+                                   ],
+                       "object":  [
+                                      "system"
+                                  ],
+                       "method":  [
+                                      "observe",
+                                      "metric"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "metric",
+                                     "tool"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "APM 已覆盖该能力",
+        "reason":  "合并到 apm：避免与 APM/指标重复"
+    },
+    {
+        "id":  "security",
+        "name":  "安全测试",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "security"
+                                   ],
+                       "object":  [
+                                      "system",
+                                      "api"
+                                  ],
+                       "method":  [
+                                      "type",
+                                      "practice"
+                                  ],
+                       "exec":  [
+                                    "manual",
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "tool",
+                                     "process"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "SAST/DAST/SCA 生态成熟",
+        "reason":  "保留：安全质量属性主名词"
+    },
+    {
+        "id":  "compatibility",
+        "name":  "兼容性测试",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "compatibility"
+                                   ],
+                       "object":  [
+                                      "ui",
+                                      "env"
+                                  ],
+                       "method":  [
+                                      "type",
+                                      "practice"
+                                  ],
+                       "exec":  [
+                                    "manual",
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "tool",
+                                     "platform"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "云真机/云浏览器成熟",
+        "reason":  "保留：环境覆盖主名词"
+    },
+    {
+        "id":  "reliability",
+        "name":  "可靠性测试",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "reliability"
+                                   ],
+                       "object":  [
+                                      "system"
+                                  ],
+                       "method":  [
+                                      "type",
+                                      "practice"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "tool",
+                                     "process"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "容错/恢复验证成熟",
+        "reason":  "保留：韧性质量属性主名词"
+    },
+    {
+        "id":  "chaos",
+        "name":  "混沌工程",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "reliability"
+                                   ],
+                       "object":  [
+                                      "env",
+                                      "system"
+                                  ],
+                       "method":  [
+                                      "chaos",
+                                      "practice"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "tool",
+                                     "platform"
+                                 ],
+                       "maturity":  [
+                                        "emerging"
+                                    ]
+                   },
+        "evidence":  "工具成熟但组织采用仍在增长",
+        "reason":  "保留：主动故障注入实践，挂在可靠性下"
+    },
+    {
+        "id":  "usability",
+        "name":  "易用性测试",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "usability"
+                                   ],
+                       "object":  [
+                                      "ui",
+                                      "business"
+                                  ],
+                       "method":  [
+                                      "type",
+                                      "practice"
+                                  ],
+                       "exec":  [
+                                    "manual"
+                                ],
+                       "asset":  [
+                                     "process"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "任务模型与问卷成熟",
+        "reason":  "保留：体验质量属性"
+    },
+    {
+        "id":  "accessibility",
+        "name":  "无障碍测试",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "usability",
+                                       "compatibility"
+                                   ],
+                       "object":  [
+                                      "ui"
+                                  ],
+                       "method":  [
+                                      "type",
+                                      "practice"
+                                  ],
+                       "exec":  [
+                                    "manual",
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "tool",
+                                     "process"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "WCAG/axe 标准成熟",
+        "reason":  "保留：合规属性独立成项"
+    },
+    {
+        "id":  "logging",
+        "name":  "日志",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "observability"
+                                   ],
+                       "object":  [
+                                      "env",
+                                      "system"
+                                  ],
+                       "method":  [
+                                      "observe"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "tool",
+                                     "data"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "ELK/Loki 成熟",
+        "reason":  "保留：可观测基础能力"
+    },
+    {
+        "id":  "metrics",
+        "name":  "指标监控",
+        "decision":  "rename",
+        "facets":  {
+                       "quality":  [
+                                       "observability",
+                                       "efficiency"
+                                   ],
+                       "object":  [
+                                      "system",
+                                      "org"
+                                  ],
+                       "method":  [
+                                      "observe",
+                                      "metric"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "metric",
+                                     "tool"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "Prometheus/Grafana 成熟",
+        "reason":  "改名：原“指标”与维度轴混淆，改为“指标监控”"
+    },
+    {
+        "id":  "tracing",
+        "name":  "链路追踪",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "observability",
+                                       "performance"
+                                   ],
+                       "object":  [
+                                      "system"
+                                  ],
+                       "method":  [
+                                      "observe"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "tool",
+                                     "metric"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "OpenTelemetry/Jaeger 成熟",
+        "reason":  "保留：分布式定位主名词"
+    },
+    {
+        "id":  "alerting",
+        "name":  "告警",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "observability",
+                                       "reliability"
+                                   ],
+                       "object":  [
+                                      "env",
+                                      "system"
+                                  ],
+                       "method":  [
+                                      "observe",
+                                      "practice"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "platform",
+                                     "process"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "Alertmanager/PagerDuty 成熟",
+        "reason":  "保留：响应闭环主名词"
+    },
+    {
+        "id":  "apm",
+        "name":  "APM 应用性能管理",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "observability",
+                                       "performance"
+                                   ],
+                       "object":  [
+                                      "system"
+                                  ],
+                       "method":  [
+                                      "observe",
+                                      "metric"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "tool",
+                                     "platform"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "SkyWalking/Dynatrace 等成熟",
+        "reason":  "保留：吸收性能监控后的上位名词"
+    },
+    {
+        "id":  "synthetic",
+        "name":  "拨测",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "observability",
+                                       "function",
+                                       "reliability"
+                                   ],
+                       "object":  [
+                                      "system",
+                                      "business"
+                                  ],
+                       "method":  [
+                                      "observe",
+                                      "type"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "tool",
+                                     "platform"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "主动探测产品成熟",
+        "reason":  "保留：线上主动体验验证"
+    },
+    {
+        "id":  "defect",
+        "name":  "缺陷管理",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "function",
+                                       "efficiency"
+                                   ],
+                       "object":  [
+                                      "org"
+                                  ],
+                       "method":  [
+                                      "metric",
+                                      "process"
+                                  ],
+                       "exec":  [
+                                    "manual",
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "process",
+                                     "tool"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "Jira/禅道成熟",
+        "reason":  "保留：质量过程核心对象"
+    },
+    {
+        "id":  "coverage",
+        "name":  "测试覆盖率",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "function",
+                                       "efficiency"
+                                   ],
+                       "object":  [
+                                      "unit",
+                                      "api",
+                                      "system"
+                                  ],
+                       "method":  [
+                                      "metric"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "metric",
+                                     "tool"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "JaCoCo/Istanbul 成熟",
+        "reason":  "保留：充分性度量主名词"
+    },
+    {
+        "id":  "quality-gate",
+        "name":  "质量门禁",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "function",
+                                       "efficiency",
+                                       "security"
+                                   ],
+                       "object":  [
+                                      "pipeline"
+                                  ],
+                       "method":  [
+                                      "metric",
+                                      "strategy"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "process",
+                                     "platform"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "SonarQube/CI 门禁成熟",
+        "reason":  "保留：流程卡点主名词"
+    },
+    {
+        "id":  "dora",
+        "name":  "DORA 指标",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "efficiency",
+                                       "observability"
+                                   ],
+                       "object":  [
+                                      "org",
+                                      "pipeline"
+                                  ],
+                       "method":  [
+                                      "metric"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "metric",
+                                     "process"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "行业公认四指标",
+        "reason":  "保留：研发效能度量标准"
+    },
+    {
+        "id":  "test-report",
+        "name":  "测试报告",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "efficiency"
+                                   ],
+                       "object":  [
+                                      "org"
+                                  ],
+                       "method":  [
+                                      "metric",
+                                      "process"
+                                  ],
+                       "exec":  [
+                                    "manual",
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "process"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "报告工具成熟",
+        "reason":  "保留：发布决策沟通产物"
+    },
+    {
+        "id":  "quality-profile",
+        "name":  "质量画像",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "efficiency",
+                                       "observability"
+                                   ],
+                       "object":  [
+                                      "org"
+                                  ],
+                       "method":  [
+                                      "metric",
+                                      "observe"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "metric",
+                                     "platform"
+                                 ],
+                       "maturity":  [
+                                        "emerging"
+                                    ]
+                   },
+        "evidence":  "需要数据平台支撑，普及度提升中",
+        "reason":  "保留：综合洞察产物"
+    },
+    {
+        "id":  "cicd",
+        "name":  "CI/CD 持续集成交付",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "efficiency"
+                                   ],
+                       "object":  [
+                                      "pipeline"
+                                  ],
+                       "method":  [
+                                      "platform",
+                                      "practice"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "platform",
+                                     "tool"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "Jenkins/GitHub Actions 成熟",
+        "reason":  "保留：交付流水线主名词"
+    },
+    {
+        "id":  "test-platform",
+        "name":  "测试平台",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "efficiency"
+                                   ],
+                       "object":  [
+                                      "org",
+                                      "pipeline"
+                                  ],
+                       "method":  [
+                                      "platform"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "platform",
+                                     "tool"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "MeterSphere/TestOps 等成熟",
+        "reason":  "保留：能力产品化主名词"
+    },
+    {
+        "id":  "mock",
+        "name":  "Mock / Stub",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "function",
+                                       "efficiency"
+                                   ],
+                       "object":  [
+                                      "api",
+                                      "data",
+                                      "env"
+                                  ],
+                       "method":  [
+                                      "practice"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "tool",
+                                     "data"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "Mockito/WireMock 成熟",
+        "reason":  "保留：隔离依赖基础设施"
+    },
+    {
+        "id":  "test-env",
+        "name":  "测试环境",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "efficiency",
+                                       "compatibility"
+                                   ],
+                       "object":  [
+                                      "env"
+                                  ],
+                       "method":  [
+                                      "platform",
+                                      "practice"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "platform",
+                                     "env"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "K8s/Terraform 成熟",
+        "reason":  "保留：吸收容器化后的上位名词"
+    },
+    {
+        "id":  "traffic-replay",
+        "name":  "流量回放",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "function",
+                                       "reliability"
+                                   ],
+                       "object":  [
+                                      "data",
+                                      "system"
+                                  ],
+                       "method":  [
+                                      "practice",
+                                      "type"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "data",
+                                     "platform"
+                                 ],
+                       "maturity":  [
+                                        "emerging"
+                                    ]
+                   },
+        "evidence":  "工具可用但落地门槛较高",
+        "reason":  "保留：真实流量验证实践"
+    },
+    {
+        "id":  "container",
+        "name":  "容器化",
+        "decision":  "merge",
+        "facets":  {
+                       "quality":  [
+                                       "efficiency",
+                                       "compatibility"
+                                   ],
+                       "object":  [
+                                      "env"
+                                  ],
+                       "method":  [
+                                      "platform"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "platform",
+                                     "tool"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "属于环境实现方式",
+        "reason":  "合并到 test-env：不作为独立测试能力名词"
+    },
+    {
+        "id":  "static-scan",
+        "name":  "静态代码扫描",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "function",
+                                       "security",
+                                       "efficiency"
+                                   ],
+                       "object":  [
+                                      "unit",
+                                      "pipeline"
+                                  ],
+                       "method":  [
+                                      "practice",
+                                      "strategy"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "tool",
+                                     "process"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "SonarQube/Semgrep 成熟",
+        "reason":  "保留：左移质量内建核心实践"
+    },
+    {
+        "id":  "canary",
+        "name":  "灰度发布",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "reliability",
+                                       "efficiency"
+                                   ],
+                       "object":  [
+                                      "env",
+                                      "system"
+                                  ],
+                       "method":  [
+                                      "strategy",
+                                      "practice"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "platform",
+                                     "process"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "Argo Rollouts/Istio 成熟",
+        "reason":  "保留：发布风险控制主名词"
+    },
+    {
+        "id":  "cloud-device",
+        "name":  "云真机 / 设备农场",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "compatibility"
+                                   ],
+                       "object":  [
+                                      "env",
+                                      "ui"
+                                  ],
+                       "method":  [
+                                      "type",
+                                      "platform"
+                                  ],
+                       "exec":  [
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "platform",
+                                     "tool"
+                                 ],
+                       "maturity":  [
+                                        "mature"
+                                    ]
+                   },
+        "evidence":  "BrowserStack/阿里云真机成熟",
+        "reason":  "保留：兼容性基础设施"
+    },
+    {
+        "id":  "ai-case",
+        "name":  "AI 用例生成",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "function",
+                                       "efficiency"
+                                   ],
+                       "object":  [
+                                      "business",
+                                      "unit",
+                                      "api"
+                                  ],
+                       "method":  [
+                                      "practice"
+                                  ],
+                       "exec":  [
+                                    "ai",
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "tool",
+                                     "platform"
+                                 ],
+                       "maturity":  [
+                                        "emerging"
+                                    ]
+                   },
+        "evidence":  "LLM 生成能力可用但需人工评审",
+        "reason":  "保留：AI 原生能力入口"
+    },
+    {
+        "id":  "self-healing",
+        "name":  "自愈测试",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "function",
+                                       "efficiency"
+                                   ],
+                       "object":  [
+                                      "ui"
+                                  ],
+                       "method":  [
+                                      "practice"
+                                  ],
+                       "exec":  [
+                                    "ai",
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "tool",
+                                     "platform"
+                                 ],
+                       "maturity":  [
+                                        "emerging"
+                                    ]
+                   },
+        "evidence":  "Healenium/Mabl 等可用",
+        "reason":  "保留：解决 UI 自动化脆弱性"
+    },
+    {
+        "id":  "ai-defect",
+        "name":  "智能缺陷分析",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "function",
+                                       "efficiency"
+                                   ],
+                       "object":  [
+                                      "org"
+                                  ],
+                       "method":  [
+                                      "practice",
+                                      "metric"
+                                  ],
+                       "exec":  [
+                                    "ai",
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "platform",
+                                     "tool"
+                                 ],
+                       "maturity":  [
+                                        "emerging"
+                                    ]
+                   },
+        "evidence":  "去重/分类可用，根因仍在演进",
+        "reason":  "保留：AI 增强缺陷治理"
+    },
+    {
+        "id":  "ai-perf",
+        "name":  "智能压测",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "performance",
+                                       "efficiency"
+                                   ],
+                       "object":  [
+                                      "system"
+                                  ],
+                       "method":  [
+                                      "practice",
+                                      "metric"
+                                  ],
+                       "exec":  [
+                                    "ai",
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "tool",
+                                     "platform"
+                                 ],
+                       "maturity":  [
+                                        "emerging"
+                                    ]
+                   },
+        "evidence":  "智能建模与归因早期可用",
+        "reason":  "保留：AI 增强性能测试"
+    },
+    {
+        "id":  "ai-log",
+        "name":  "智能日志分析",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "observability",
+                                       "reliability"
+                                   ],
+                       "object":  [
+                                      "env",
+                                      "system"
+                                  ],
+                       "method":  [
+                                      "observe",
+                                      "practice"
+                                  ],
+                       "exec":  [
+                                    "ai",
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "platform",
+                                     "tool"
+                                 ],
+                       "maturity":  [
+                                        "emerging"
+                                    ]
+                   },
+        "evidence":  "AIOps 工具逐步成熟",
+        "reason":  "保留：AI 增强可观测"
+    },
+    {
+        "id":  "ai-analysis",
+        "name":  "AI 质量洞察",
+        "decision":  "keep",
+        "facets":  {
+                       "quality":  [
+                                       "efficiency",
+                                       "function"
+                                   ],
+                       "object":  [
+                                      "org"
+                                  ],
+                       "method":  [
+                                      "metric",
+                                      "strategy"
+                                  ],
+                       "exec":  [
+                                    "ai",
+                                    "auto"
+                                ],
+                       "asset":  [
+                                     "platform",
+                                     "metric"
+                                 ],
+                       "maturity":  [
+                                        "concept"
+                                    ]
+                   },
+        "evidence":  "多为平台愿景，标准化不足",
+        "reason":  "保留：AI 决策层愿景名词，标为概念级"
+    }
+]
