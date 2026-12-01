@@ -3,357 +3,370 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>测试能力图谱 · 关系图</title>
+<title>AI 测试能力图谱 · 一张图看懂 AI 如何增强测试</title>
 <style>
-:root{--bg:#f5f5f7;--surface:#fff;--ink:#1d1d1f;--sub:#6e6e73;--faint:#a1a1a6;--line:#e5e5ea;--brand:#5b8def;--ai:#d4576b;--shadow:0 10px 34px rgba(0,0,0,.07);--font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+:root{--bg:#f5f5f7;--surface:#fff;--ink:#1d1d1f;--sub:#6e6e73;--faint:#a1a1a6;--line:#e5e5ea;--brand:#5b8def;--violet:#8b7cf6;--teal:#2bb6a8;--amber:#e8913a;--rose:#d4576b;--shadow:0 12px 36px rgba(0,0,0,.07);--font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh}
-button,input,select{font-family:inherit}
-header{position:sticky;top:0;z-index:40;height:56px;background:rgba(250,250,252,.88);backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid rgba(0,0,0,.08);display:flex;align-items:center;padding:0 22px;gap:12px}
-.logo{width:27px;height:27px;border-radius:8px;background:linear-gradient(135deg,#8b7cf6,#5b8def 45%,#2bb6a8);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
-h1{font-size:15px;font-weight:650;letter-spacing:-.01em}
-header .note{font-size:11px;color:var(--sub);margin-left:8px}
-header .spacer{flex:1}
-.hint{font-size:10.5px;color:var(--faint)}
-.wrap{max-width:1440px;margin:0 auto;padding:14px}
-.toolbar{background:var(--surface);border:.5px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-.search{position:relative;flex:0 1 300px}
-.search input{width:100%;height:36px;border:1px solid var(--line);background:#fafafa;border-radius:10px;padding:0 12px 0 31px;font-size:12px;outline:none}
-.search input:focus{border-color:#bcd2f5;box-shadow:0 0 0 3px rgba(91,141,239,.1);background:#fff}
-.search::before{content:"⌕";position:absolute;left:11px;top:6px;color:var(--faint);font-size:16px}
-.btn{font-size:11px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:600}
-.btn:hover{border-color:#c8c8ce;color:var(--ink)}
+button,textarea{font-family:inherit}
+header{position:sticky;top:0;z-index:40;height:56px;background:rgba(250,250,252,.88);backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid rgba(0,0,0,.08);display:flex;align-items:center;padding:0 24px;gap:12px}
+.logo{width:27px;height:27px;border-radius:8px;background:linear-gradient(135deg,var(--violet),var(--brand) 45%,var(--teal));color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px}
+.brand{font-weight:650;font-size:14px}
+.brand small{font-weight:500;color:var(--sub);margin-left:8px;font-size:11px}
+.spacer{flex:1}
+.navbtn{font-size:11px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-weight:600}
+.navbtn:hover{border-color:#c8c8ce;color:var(--ink)}
+.navbtn b{display:inline-grid;place-items:center;min-width:16px;height:16px;padding:0 4px;margin-left:5px;border-radius:8px;background:var(--ink);color:#fff;font-size:9px}
+.wrap{max-width:1200px;margin:0 auto;padding:22px 20px 60px}
+.progress{display:flex;gap:8px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.step{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--faint)}
+.step span{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#e8e8ee;color:#8b8b93;font-size:9px;font-weight:700}
+.step.on span{background:var(--ink);color:#fff}
+.step.on{color:var(--ink)}
+.step::after{content:"";width:24px;height:1px;background:var(--line);margin-left:4px}
+.step:last-child::after{display:none}
+.stage{display:none}
+.stage.active{display:block}
+.hero{background:var(--surface);border:.5px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:56px 56px 42px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-80px;top:-100px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(91,141,239,.18),transparent 66%)}
+.eyebrow{font-size:11px;letter-spacing:.12em;color:var(--brand);font-weight:800;text-transform:uppercase}
+h1{font-size:44px;line-height:1.12;letter-spacing:-.045em;margin:16px 0 14px;max-width:780px}
+.lead{font-size:15px;line-height:1.8;color:var(--sub);max-width:690px}
+.actions{display:flex;gap:10px;margin-top:28px;position:relative;z-index:1}
+.btn{font-size:12px;font-weight:650;border-radius:11px;padding:11px 16px;border:1px solid var(--line);background:#fff;color:var(--ink)}
 .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
-.toggle{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 11px}
-.toggle .sw{width:26px;height:16px;border-radius:20px;background:#d2d2d7;position:relative;transition:.2s}
-.toggle .sw::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
-.toggle.on{color:var(--ai);border-color:rgba(212,87,107,.4)}
-.toggle.on .sw{background:var(--ai)}
-.toggle.on .sw::after{left:12px}
-.count{margin-left:auto;font-size:11px;color:var(--faint)}
-.stage{position:relative;background:var(--surface);border:.5px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
-.stagehead{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:.5px solid var(--line);font-size:11px;color:var(--sub)}
+.btn.ghost{background:transparent;color:var(--sub)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:46px;position:relative;z-index:1}
+.metric{background:#fafafa;border:.5px solid var(--line);border-radius:16px;padding:18px}
+.metric b{display:block;font-size:22px;letter-spacing:-.02em}
+.metric span{font-size:11px;color:var(--sub)}
+.card{background:var(--surface);border:.5px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.stagehead{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:.5px solid var(--line);font-size:11px;color:var(--sub)}
 .stagehead b{color:var(--ink)}
-.crumb{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.crumb button{font-size:10.5px;color:var(--sub);background:#f5f5f7;border-radius:7px;padding:4px 8px}
-.crumb span{color:#c0c0c6}
-.canvas{height:min(72vh,720px);min-height:520px;position:relative;background-image:radial-gradient(#ececf2 .7px,transparent .7px);background-size:18px 18px}
-svg{display:block;width:100%;height:100%}
-.edge{stroke:#c9c9d2;stroke-width:1.4;opacity:.55;transition:.2s}
-.edge.strong{stroke:#5b8def;stroke-width:2;opacity:.8}
-.dim{opacity:.16}
-.node{cursor:pointer}
-.node:hover .halo{opacity:.16}
-.halo{opacity:0;transition:.2s}
-.root circle{fill:#1d1d1f}
-.root text{fill:#fff;font-size:15px;font-weight:700;text-anchor:middle}
-.hub text{fill:#fff;font-size:12px;font-weight:700;text-anchor:middle}
-.hub .sub{fill:#fff;font-size:9px;font-weight:500;opacity:.85;text-anchor:middle}
-.concept rect{fill:#fff;stroke-width:1.3}
-.concept text{font-size:10.5px;font-weight:600;fill:#33333a;text-anchor:middle}
-.concept.ai rect{stroke:var(--ai)!important;fill:#fff7f9}
-.dot{stroke:#fff;stroke-width:1.5}
-.legend{position:absolute;left:16px;bottom:14px;display:flex;gap:12px;flex-wrap:wrap;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:9.5px;color:var(--sub)}
-.legend i{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:4px}
-.empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--faint);font-size:12px}
-.mask{position:fixed;inset:0;background:rgba(0,0,0,.22);z-index:80;opacity:0;pointer-events:none;transition:.25s}
-.mask.open{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,94vw);background:#fff;z-index:90;transform:translateX(103%);transition:transform .35s cubic-bezier(.32,.72,0,1);box-shadow:-10px 0 40px rgba(0,0,0,.12);display:flex;flex-direction:column}
-.drawer.open{transform:none}
-.drhead{padding:22px 26px 16px;border-bottom:.5px solid var(--line);position:relative}
-.drclose{position:absolute;top:18px;right:20px;width:28px;height:28px;border-radius:50%;background:#f2f2f7;color:var(--sub);display:grid;place-items:center}
-.badge{font-size:10px;padding:4px 8px;border-radius:100px;background:#f0f0f4;color:#55555a;margin-right:4px;display:inline-flex;align-items:center;gap:4px}
-.badge i{width:6px;height:6px;border-radius:50%}
-.drtitle{font-size:23px;font-weight:680;letter-spacing:-.03em;margin-top:11px}
-.dren{font-size:10.5px;color:var(--faint);margin-top:2px}
-.drbody{padding:4px 26px 40px;overflow:auto;flex:1}
-.sec{padding:16px 0;border-bottom:.5px solid var(--line)}
-.sec h4{font-size:10px;font-weight:700;color:var(--faint);letter-spacing:.08em;text-transform:uppercase;margin-bottom:9px}
-.def{font-size:12px;line-height:1.7;color:#3a3a3c}
-.kv{display:flex;gap:9px;font-size:11px;line-height:1.6;margin-bottom:6px}
-.kv b{flex:0 0 auto;background:#f5f5f7;border-radius:5px;padding:2px 7px;font-weight:600;height:fit-content}
-.kv span{color:var(--sub)}
-.tags{display:flex;flex-wrap:wrap;gap:5px}
-.tag{font-size:10px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:#fafafa;color:#4a4a50;cursor:pointer}
-.mapping{font-size:10.5px;line-height:1.7;color:var(--sub);background:#f7f7fa;border-radius:9px;padding:10px 12px}
-@media(max-width:800px){.hint{display:none}.search{flex:1 1 100%}.canvas{height:620px}}
+.stagehead .right{display:flex;gap:8px;align-items:center}
+.mini{font-size:10px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 8px;color:var(--sub)}
+.canvas{height:620px;position:relative;background-image:radial-gradient(#ececf2 .7px,transparent .7px);background-size:18px 18px}
+svg{width:100%;height:100%;display:block}
+.edge{stroke:#d0d0d8;stroke-width:1.3;opacity:.55}
+.edge.hot{stroke-width:2;opacity:.9}
+.hub{cursor:pointer}
+.hub circle{filter:drop-shadow(0 8px 14px rgba(0,0,0,.12))}
+.hub text{fill:#fff;font-size:11px;font-weight:700;text-anchor:middle}
+.hub .count{font-size:9px;opacity:.85}
+.cap{cursor:pointer}
+.cap rect{fill:#fff;stroke-width:1.3}
+.cap text{font-size:10.5px;font-weight:600;fill:#34343b;text-anchor:middle}
+.cap .check{fill:#2bb6a8}
+.focusbadge{position:absolute;left:16px;top:16px;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:10px;color:var(--sub);backdrop-filter:blur(8px)}
+.legend{position:absolute;left:16px;bottom:16px;display:flex;gap:12px;flex-wrap:wrap;background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:9.5px;color:var(--sub);backdrop-filter:blur(8px)}
+.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}
+.detail{display:grid;grid-template-columns:1fr 320px;gap:16px}
+.detail-main{padding:34px}
+.back{font-size:11px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 10px}
+.badge{display:inline-block;font-size:10px;padding:5px 9px;border-radius:100px;color:#fff;font-weight:700;margin:20px 0 10px}
+h2{font-size:32px;letter-spacing:-.035em;line-height:1.2}
+.def{font-size:13px;line-height:1.8;color:var(--sub);margin-top:14px;max-width:700px}
+.sections{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.box{background:#fafafa;border:.5px solid var(--line);border-radius:14px;padding:18px}
+.box h4{font-size:10px;color:var(--faint);letter-spacing:.08em;text-transform:uppercase;margin-bottom:9px}
+.box p{font-size:12px;line-height:1.7;color:#3a3a3c}
+.side{padding:24px;border-left:.5px solid var(--line)}
+.side h3{font-size:14px;margin-bottom:14px}
+.field{margin-bottom:16px}
+.field span{display:block;font-size:10px;color:var(--faint);margin-bottom:5px}
+.field b{font-size:12px}
+.add{width:100%;margin-top:8px}
+.alt{width:100%;margin-top:8px;background:#fff}
+.shortlist{padding:36px}
+.shortgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+.slot{min-height:168px;border:1px dashed #d6d6dd;border-radius:16px;padding:18px;background:#fafafa}
+.slot.filled{border-style:solid;background:#fff}
+.slot .num{font-size:10px;color:var(--faint);font-weight:700}
+.slot h3{font-size:15px;margin:14px 0 8px}
+.slot p{font-size:11px;line-height:1.6;color:var(--sub)}
+.slot button{font-size:10px;color:var(--faint);margin-top:12px;background:none;border:none;text-decoration:underline}
+.out{background:#f7f7fa;border:.5px solid var(--line);border-radius:14px;padding:16px}
+.out textarea{width:100%;min-height:180px;border:none;background:transparent;resize:vertical;outline:none;font-size:11.5px;line-height:1.7;color:#3a3a3c}
+.outbar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:10px;padding:9px 14px;font-size:11px;opacity:0;pointer-events:none;transition:.22s;z-index:80}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.dim{opacity:.14}
+@media(max-width:900px){h1{font-size:34px}.hero{padding:38px 26px}.metrics,.shortgrid,.sections{grid-template-columns:1fr}.detail{grid-template-columns:1fr}.side{border-left:none;border-top:.5px solid var(--line)}.canvas{height:560px}.brand small{display:none}}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo">Q</div>
-  <h1>测试能力图谱</h1>
-  <span class="note">先看关系，再看细节</span>
+  <div class="logo">AI</div>
+  <div class="brand">AI 测试能力图谱 <small>一张图看懂 AI 如何增强测试</small></div>
   <div class="spacer"></div>
-  <span class="hint">点击节点聚焦 · 点击名词看详情</span>
+  <button class="navbtn" id="navList">优先清单 <b id="navCount">0</b></button>
 </header>
-<div class="wrap">
-  <div class="toolbar">
-    <div class="search"><input id="q" placeholder="搜索名词，回车聚焦…"></div>
-    <button class="btn primary" id="reset">返回全景</button>
-    <button class="toggle" id="ai"><span class="sw"></span>AI 高亮</button>
-    <span class="count" id="count"></span>
-  </div>
-  <div class="stage">
-    <div class="stagehead">
-      <div class="crumb" id="crumb"></div>
-      <div id="tip">点击彩色领域节点，查看该领域下的名词</div>
+
+<main class="wrap">
+  <div class="progress" id="progress"></div>
+
+  <section class="stage active" id="stage-hero">
+    <div class="hero">
+      <div class="eyebrow">AI Test Capability Map</div>
+      <h1>一张图看懂<br>AI 如何增强测试</h1>
+      <p class="lead">把 AI 在测试中的作用拆成 5 类能力、12 个核心能力点。先看全景，再看细节，最后生成你的优先尝试清单。</p>
+      <div class="actions">
+        <button class="btn primary" id="startBtn">开始看地图</button>
+        <button class="btn ghost" id="heroListBtn">直接生成清单</button>
+      </div>
+      <div class="metrics">
+        <div class="metric"><b>5 类</b><span>能力方向</span></div>
+        <div class="metric"><b>12 个</b><span>核心能力点</span></div>
+        <div class="metric"><b>3 个</b><span>优先尝试能力</span></div>
+      </div>
     </div>
-    <div class="canvas" id="canvas"><svg id="graph" viewBox="0 0 1000 720"></svg><div class="legend" id="legend"></div></div>
-  </div>
-</div>
-<div class="mask" id="mask"></div>
-<aside class="drawer" id="drawer"><div class="drhead" id="drhead"></div><div class="drbody" id="drbody"></div></aside>
+  </section>
+
+  <section class="stage" id="stage-graph">
+    <div class="card">
+      <div class="stagehead">
+        <div><b>能力图谱</b> · 点击分类聚焦，点击能力看详情</div>
+        <div class="right"><span id="focusText">全部能力</span><button class="mini" id="clearFocus">清除聚焦</button></div>
+      </div>
+      <div class="canvas">
+        <svg id="graph" viewBox="0 0 1000 640"></svg>
+        <div class="focusbadge" id="focusBadge">5 类能力 · 12 个核心能力点</div>
+        <div class="legend" id="legend"></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="graphBack">返回首页</button>
+      <button class="btn primary" id="graphList">生成优先清单</button>
+    </div>
+  </section>
+
+  <section class="stage" id="stage-detail">
+    <div class="card detail">
+      <div class="detail-main">
+        <button class="back" id="detailBack">← 返回图谱</button>
+        <div class="badge" id="detailBadge">类别</div>
+        <h2 id="detailTitle">能力名称</h2>
+        <p class="def" id="detailDef"></p>
+        <div class="sections">
+          <div class="box"><h4>AI 做什么</h4><p id="detailAI"></p></div>
+          <div class="box"><h4>人做什么</h4><p id="detailHuman"></p></div>
+          <div class="box"><h4>具体例子</h4><p id="detailExample"></p></div>
+          <div class="box"><h4>为什么值得先试</h4><p id="detailWhy"></p></div>
+        </div>
+      </div>
+      <aside class="side">
+        <h3>能力信息</h3>
+        <div class="field"><span>适用阶段</span><b id="detailStage"></b></div>
+        <div class="field"><span>成熟度</span><b id="detailMaturity"></b></div>
+        <div class="field"><span>AI 角色</span><b id="detailRole"></b></div>
+        <button class="btn primary add" id="addBtn">加入优先清单</button>
+        <button class="btn alt" id="nextBtn">看另一个能力</button>
+      </aside>
+    </div>
+  </section>
+
+  <section class="stage" id="stage-list">
+    <div class="card shortlist">
+      <div class="eyebrow">Your Starter List</div>
+      <h1>从这 3 个能力开始</h1>
+      <p class="lead">选择最想先尝试的 3 个能力。清单会告诉你为什么先试，以及适合在哪个阶段用。</p>
+      <div class="shortgrid" id="slots"></div>
+      <div class="out">
+        <textarea id="listText" readonly></textarea>
+        <div class="outbar">
+          <button class="btn primary" id="copyBtn">复制清单</button>
+          <button class="btn" id="recommendBtn">使用推荐组合</button>
+          <button class="btn ghost" id="listBack">返回图谱</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
 <script>
-const LIFECYCLE=[
- {id:'req',name:'需求',en:'Requirements',color:'#8B7CF6'},
- {id:'design',name:'设计',en:'Design',color:'#5B8DEF'},
- {id:'code',name:'开发',en:'Coding',color:'#2BB6A8'},
- {id:'test',name:'测试',en:'Testing',color:'#E8913A'},
- {id:'release',name:'发布',en:'Release',color:'#E4665E'},
- {id:'ops',name:'运维',en:'Operations',color:'#7A6BBF'}];
-const DOMAINS=[
- {id:'strategy',name:'测试策略',en:'Strategy',color:'#8B7CF6',icon:'◎'},
- {id:'functional',name:'功能测试',en:'Functional',color:'#5B8DEF',icon:'▤'},
- {id:'automation',name:'自动化测试',en:'Automation',color:'#2BB6A8',icon:'⟳'},
- {id:'performance',name:'性能测试',en:'Performance',color:'#E8913A',icon:'⌁'},
- {id:'special',name:'专项测试',en:'Specialized',color:'#E4665E',icon:'◇'},
- {id:'observability',name:'监控与可观测',en:'Observability',color:'#3FA37A',icon:'◉'},
- {id:'metrics',name:'质量度量',en:'Metrics',color:'#B07CC6',icon:'▦'},
- {id:'engineering',name:'工程效能',en:'Engineering',color:'#5B6FA8',icon:'⚙'},
- {id:'ai',name:'AI 测试',en:'AI for Testing',color:'#D4576B',icon:'✦'}];
-const CONCEPTS=[
-{id:'pyramid',name:'测试金字塔',en:'Test Pyramid',domain:'strategy',lifecycle:['req','design'],tags:['模型','分层','策略'],def:'分层测试模型：底层大量快速廉价的单元测试，中层接口测试，顶层少量 UI 端到端测试。越往下越快、越稳、成本越低。',enums:[{k:'单元测试层',v:'数量最多、速度快、定位精确'},{k:'服务接口层',v:'验证服务间协作，性价比高'},{k:'UI 端到端层',v:'覆盖真实用户路径，但慢且脆弱'}],tools:['JUnit','pytest','Jest','Postman'],role:'测试架构师 / 测试负责人',goal:'以最低成本获得最大覆盖，指导测试投入分配',ai:'AI 可基于历史缺陷与代码变更，动态建议各层用例配比，识别"倒金字塔"反模式。',related:['unit','integration','api-auto','ui-auto']},
-{id:'shift-left',name:'测试左移',en:'Shift-Left',domain:'strategy',lifecycle:['req','design','code'],tags:['策略','前置','预防'],def:'将测试活动从开发完成后提前到需求与设计阶段，在缺陷最便宜的阶段发现和预防问题。',enums:[{k:'需求评审',v:'提前澄清验收标准，消除歧义'},{k:'静态测试',v:'代码走查与静态扫描'},{k:'TDD/ATDD',v:'测试先于代码'}],tools:['SonarQube','Checkstyle','ESLint','Pact'],role:'测试工程师 / 质量内建推动者',goal:'降低缺陷修复成本，从发现 bug 转向预防 bug',ai:'AI 可在需求文档中识别模糊描述与缺失验收标准，预测高风险代码变更。',related:['tdd','bdd','static-scan','acceptance']},
-{id:'shift-right',name:'测试右移',en:'Shift-Right',domain:'strategy',lifecycle:['release','ops'],tags:['策略','线上','反馈'],def:'将测试延伸到生产环境，通过线上监控、灰度、混沌实验在真实流量下验证质量。',enums:[{k:'灰度发布',v:'小流量验证，控制影响面'},{k:'线上拨测',v:'模拟真实用户持续探测'},{k:'混沌工程',v:'主动注入故障验证韧性'}],tools:['Argo Rollouts','Prometheus','ChaosBlade','Gremlin'],role:'SRE / 测试开发工程师',goal:'把生产环境变成最后的测试场，形成质量反馈闭环',ai:'AI 可对线上异常智能根因分析，将问题自动回流为回归用例。',related:['canary','synthetic','chaos','alerting']},
-{id:'tdd',name:'TDD 测试驱动开发',en:'Test-Driven Development',domain:'strategy',lifecycle:['code'],tags:['实践','开发','红绿重构'],def:'先写失败测试，再写实现让测试通过，最后重构的三步循环，以测试驱动设计。',enums:[{k:'Red 红',v:'先写必然失败的测试'},{k:'Green 绿',v:'最小实现让测试通过'},{k:'Refactor 重构',v:'在测试保护下优化结构'}],tools:['JUnit','pytest','Jest','RSpec'],role:'开发工程师（测试协作）',goal:'以可执行规格驱动设计，提升代码可测性',ai:'AI 可根据需求生成初始测试骨架，并在重构时验证行为等价性。',related:['unit','shift-left','bdd']},
-{id:'bdd',name:'BDD 行为驱动开发',en:'Behavior-Driven Development',domain:'strategy',lifecycle:['req','design'],tags:['实践','协作','场景'],def:'用自然语言描述系统行为（Given-When-Then），让业务、开发、测试达成共识并转化为可执行测试。',enums:[{k:'Given 前置',v:'场景初始状态'},{k:'When 触发',v:'用户动作或事件'},{k:'Then 结果',v:'可观测预期结果'}],tools:['Cucumber','Behave','SpecFlow','Karate'],role:'测试工程师 / BA / 产品',goal:'建立跨角色共同语言，需求即测试、测试即文档',ai:'AI 可从用户故事自动起草 Gherkin 场景并检查完整性。',related:['acceptance','tdd','shift-left']},
-{id:'exploratory',name:'探索式测试',en:'Exploratory Testing',domain:'strategy',lifecycle:['test'],tags:['实践','手工','经验'],def:'无固定脚本，依靠经验、直觉与实时学习，同时进行设计、执行与学习。',enums:[{k:'基于会话',v:'Time-boxed 专注测试时段'},{k:'基于 charter',v:'有目标指引但路径自由'},{k:'基于缺陷猜测',v:'针对高风险区定向探索'}],tools:['Session Tester','TestRail','Xray'],role:'测试工程师（经验型）',goal:'发现脚本化测试难覆盖的未知问题',ai:'AI 可分析历史缺陷分布，推荐高价值 charter 与启发式线索。',related:['regression','defect','risk-based']},
-{id:'risk-based',name:'风险驱动测试',en:'Risk-Based Testing',domain:'strategy',lifecycle:['design','test'],tags:['模型','优先级','风险'],def:'依据失效可能性与影响程度分配测试资源，优先覆盖高风险区域。',enums:[{k:'风险识别',v:'列出潜在失效点'},{k:'风险分析',v:'评估概率 × 影响'},{k:'风险缓解',v:'按等级安排测试深度'}],tools:['Jira','Risk Matrix','TestRail'],role:'测试负责人 / 架构师',goal:'在资源约束下最大化质量保障投入产出比',ai:'AI 可结合代码变更热度与历史缺陷，动态计算模块风险分。',related:['exploratory','quality-gate','coverage']},
-{id:'unit',name:'单元测试',en:'Unit Testing',domain:'functional',lifecycle:['code'],tags:['层级','白盒','基础'],def:'针对最小可测单元（函数、类）编写测试，验证内部逻辑，通常由开发编写。',enums:[{k:'断言',v:'验证输出符合预期'},{k:'Mock/Stub',v:'隔离外部依赖'},{k:'Fixture',v:'可复用准备与清理'}],tools:['JUnit','pytest','Jest','Mockito'],role:'开发工程师',goal:'在最小粒度快速定位缺陷，构建稳固底座',ai:'AI 可自动生成单测与 mock 数据，补充边界与异常路径。',related:['pyramid','tdd','mock','coverage']},
-{id:'integration',name:'集成测试',en:'Integration Testing',domain:'functional',lifecycle:['code','test'],tags:['层级','接口','协作'],def:'验证多个模块或服务组合后能否正确协作，重点检查接口契约与数据传递。',enums:[{k:'大爆炸式',v:'所有模块一次性集成'},{k:'增量式',v:'逐步集成'},{k:'契约测试',v:'验证接口契约一致性'}],tools:['TestNG','Postman','Pact','Karate'],role:'测试开发 / 开发工程师',goal:'暴露模块间协作缺陷',ai:'AI 可自动生成契约用例，预测接口变更影响的集成点。',related:['api-test','unit','contract','system']},
-{id:'system',name:'系统测试',en:'System Testing',domain:'functional',lifecycle:['test'],tags:['层级','端到端','黑盒'],def:'在完整集成系统上按需求规格验证整体功能与行为，覆盖端到端业务场景。',enums:[{k:'端到端 E2E',v:'从入口到结果全链路'},{k:'场景测试',v:'按真实业务流程串联'},{k:'回归验证',v:'确认变更未破坏既有功能'}],tools:['Selenium','Cypress','Playwright','TestRail'],role:'测试工程师',goal:'从用户视角确认系统整体满足需求',ai:'AI 可从需求与用户旅程自动生成端到端场景。',related:['e2e','acceptance','ui-test','regression']},
-{id:'acceptance',name:'验收测试',en:'Acceptance Testing',domain:'functional',lifecycle:['test','release'],tags:['层级','用户','发布关口'],def:'由用户或其代表执行，确认系统满足验收标准与业务需求，是上线前最终确认。',enums:[{k:'UAT 用户验收',v:'真实用户按业务场景验证'},{k:'Alpha/Beta',v:'内测与公测'},{k:'合同验收',v:'按合同条款逐条确认'}],tools:['Cucumber','TestRail','Jira','Zephyr'],role:'用户 / 产品 / 测试',goal:'获得系统可以交付的正式确认',ai:'AI 可核对需求与验收标准一致性，汇总验收证据。',related:['bdd','system','quality-gate']},
-{id:'smoke',name:'冒烟测试',en:'Smoke Testing',domain:'functional',lifecycle:['test','release'],tags:['类型','快速','准入'],def:'对最新版本做快速核心功能验证，确认基本可用，决定是否值得深入测试。',enums:[{k:'构建冒烟',v:'每次构建后验证主流程'},{k:'部署冒烟',v:'部署后验证环境'},{k:'准入冒烟',v:'决定是否接受新版本'}],tools:['Postman','Jenkins','curl','Playwright'],role:'测试工程师 / CI 流水线',goal:'用最短时间发现不可测的致命问题',ai:'AI 可根据变更范围挑选最小冒烟集，基于失败模式建议回滚。',related:['regression','cicd','system']},
-{id:'regression',name:'回归测试',en:'Regression Testing',domain:'functional',lifecycle:['test','release'],tags:['类型','重复','保障'],def:'在代码变更后重新执行既有测试，确认修改没有引入新缺陷。',enums:[{k:'全量回归',v:'执行全部用例'},{k:'选择性回归',v:'按变更影响挑选'},{k:'自动化回归',v:'套件持续执行'}],tools:['Selenium','Cypress','Jenkins','TestRail'],role:'测试工程师 / 测试开发',goal:'守住已有功能稳定性，是持续交付的安全网',ai:'AI 可基于代码 diff 与调用链精准预测受影响用例，缩减回归集。',related:['smoke','continuous','exploratory','api-auto']},
-{id:'api-test',name:'接口测试',en:'API Testing',domain:'functional',lifecycle:['test'],tags:['类型','接口','灰盒'],def:'直接对 API 发请求，验证响应、状态码、数据结构与业务规则，不依赖 UI。',enums:[{k:'功能验证',v:'请求响应与业务规则'},{k:'参数校验',v:'边界、异常、必填'},{k:'契约校验',v:'Schema 一致性'},{k:'安全鉴权',v:'Token、权限、越权'}],tools:['Postman','REST Assured','Karate','SoapUI','Apifox'],role:'测试开发 / 测试工程师',goal:'在 UI 之下更早更快地验证业务逻辑',ai:'AI 可从接口文档自动生成用例与边界值，检测兼容性影响。',related:['integration','api-auto','contract','security']},
-{id:'contract',name:'契约测试',en:'Contract Testing',domain:'functional',lifecycle:['code','test'],tags:['类型','接口','微服务'],def:'验证服务提供方与消费方接口契约是否一致，让微服务独立演进仍能协作。',enums:[{k:'消费者驱动 CDC',v:'消费方定义契约'},{k:'Schema 契约',v:'基于 OpenAPI 校验'},{k:'变更检测',v:'发布前验证兼容性'}],tools:['Pact','Spring Cloud Contract','Postman','Dredd'],role:'测试开发 / 开发工程师',goal:'低成本保障微服务接口兼容',ai:'AI 可从代码推导契约，检测破坏并生成兼容性用例。',related:['integration','api-test','cicd']},
-{id:'ui-test',name:'UI 测试',en:'UI Testing',domain:'functional',lifecycle:['test'],tags:['类型','界面','黑盒'],def:'通过界面操作验证功能与交互，关注页面元素、流程跳转与表单校验。',enums:[{k:'功能交互',v:'点击、输入、跳转'},{k:'跨浏览器',v:'浏览器兼容性'},{k:'响应式',v:'屏幕尺寸适配'}],tools:['Selenium','Cypress','Playwright','Appium'],role:'测试工程师',goal:'从用户可见层验证功能正确性',ai:'AI 可基于视觉识别定位元素，自愈失效的定位器。',related:['system','ui-auto','compatibility']},
-{id:'e2e',name:'端到端测试',en:'End-to-End Testing',domain:'functional',lifecycle:['test'],tags:['类型','全链路','用户旅程'],def:'模拟真实用户从入口到结果的完整流程，跨多系统验证端到端业务价值。',enums:[{k:'用户旅程',v:'完整业务场景'},{k:'跨系统',v:'多服务协作'},{k:'数据闭环',v:'数据跨系统流转'}],tools:['Cypress','Playwright','Selenium','UFT'],role:'测试工程师 / 测试开发',goal:'验证真实用户场景下系统整体可用',ai:'AI 可从生产日志挖掘真实用户路径，自动生成 E2E 场景。',related:['system','ui-auto','traffic-replay']},
-{id:'ui-auto',name:'UI 自动化',en:'UI Automation',domain:'automation',lifecycle:['test'],tags:['自动化','界面','脚本'],def:'用脚本驱动浏览器或客户端执行测试，替代手工重复操作。',enums:[{k:'Web 自动化',v:'Selenium / Cypress / Playwright'},{k:'移动端',v:'Appium / Airtest'},{k:'桌面',v:'WinAppDriver'}],tools:['Selenium','Cypress','Playwright','Appium'],role:'测试开发工程师',goal:'提升 UI 回归效率，释放人力到探索测试',ai:'AI 实现自愈定位器、视觉断言与自然语言生成脚本。',related:['ui-test','page-object','self-healing','regression']},
-{id:'api-auto',name:'接口自动化',en:'API Automation',domain:'automation',lifecycle:['test'],tags:['自动化','接口','高性价比'],def:'以接口为对象编写自动化脚本，执行快、稳定性高，投入产出比最高之一。',enums:[{k:'单接口',v:'请求响应校验'},{k:'场景串联',v:'多接口编排'},{k:'数据驱动',v:'参数化用例集'}],tools:['REST Assured','Postman','HttpRunner','Apifox','pytest'],role:'测试开发工程师',goal:'低成本高频验证业务逻辑，支撑持续集成',ai:'AI 可自动生成接口用例，从变更中智能挑选回归接口。',related:['api-test','pyramid','continuous','cicd']},
-{id:'framework',name:'自动化框架',en:'Automation Framework',domain:'automation',lifecycle:['design','test'],tags:['自动化','工程','架构'],def:'为自动化测试提供可复用结构、规范与基础设施，涵盖用例组织、数据、报告与调度。',enums:[{k:'数据驱动',v:'用例与数据分离'},{k:'关键字驱动',v:'关键字编排动作'},{k:'混合模型',v:'多种模式结合'},{k:'Page Object',v:'页面对象封装'}],tools:['pytest','TestNG','JUnit','Robot Framework','Allure'],role:'测试开发 / 架构师',goal:'让自动化可维护、可扩展、可复用',ai:'AI 可辅助生成框架代码，自动重构劣质脚本。',related:['page-object','ui-auto','test-platform']},
-{id:'continuous',name:'持续测试',en:'Continuous Testing',domain:'automation',lifecycle:['code','test','release'],tags:['自动化','CI/CD','反馈'],def:'在 DevOps 流水线各阶段自动执行测试，快速反馈质量风险。',enums:[{k:'提交触发',v:'提交即跑单测与静态检查'},{k:'构建触发',v:'构建后跑接口集成'},{k:'部署触发',v:'部署后跑冒烟 E2E'}],tools:['Jenkins','GitLab CI','GitHub Actions','Tekton'],role:'测试开发 / DevOps',goal:'让质量反馈贯穿交付全流程',ai:'AI 可动态编排测试策略，平衡速度与质量。',related:['cicd','regression','api-auto','quality-gate']},
-{id:'test-data',name:'测试数据管理',en:'Test Data Management',domain:'automation',lifecycle:['design','test'],tags:['自动化','数据','基础设施'],def:'为测试准备、生成、隔离与清理数据，解决数据依赖、污染与敏感数据合规问题。',enums:[{k:'数据构造',v:'按需生成测试数据'},{k:'数据脱敏',v:'生产数据脱敏'},{k:'数据隔离',v:'用例间互不干扰'}],tools:['Faker','Mockaroo','Data Factory'],role:'测试开发工程师',goal:'让测试稳定可重复',ai:'AI 可生成逼真且合规的合成数据，识别敏感信息。',related:['mock','test-env','traffic-replay']},
-{id:'page-object',name:'Page Object 模式',en:'Page Object Model',domain:'automation',lifecycle:['design','test'],tags:['自动化','设计模式','可维护'],def:'把页面元素与操作封装成对象，用例只调用对象方法，UI 变化只需改对象层。',enums:[{k:'页面类',v:'封装元素定位与操作'},{k:'业务方法',v:'组合成业务动作'},{k:'断言层',v:'验证页面状态'}],tools:['Selenium','Playwright','Cypress'],role:'测试开发工程师',goal:'降低 UI 变更的脚本维护成本',ai:'AI 可自动重构脚本为 Page Object 结构。',related:['ui-auto','framework','self-healing']},
-{id:'load',name:'负载测试',en:'Load Testing',domain:'performance',lifecycle:['test'],tags:['性能','负载','容量'],def:'在预期并发负载下持续运行，验证响应时间、吞吐量与资源利用是否满足指标。',enums:[{k:'阶梯加压',v:'逐步提升并发观察拐点'},{k:'恒定负载',v:'固定并发验证稳定'},{k:'目标速率',v:'按目标 TPS 施压'}],tools:['JMeter','k6','Gatling','Locust','PTS'],role:'性能测试工程师',goal:'验证预期负载下的表现，发现瓶颈',ai:'AI 可根据历史流量生成负载模型，识别性能拐点。',related:['stress','benchmark','capacity','perf-monitor']},
-{id:'stress',name:'压力测试',en:'Stress Testing',domain:'performance',lifecycle:['test'],tags:['性能','极限','稳定性'],def:'施加超出预期的极端负载，观察系统是否崩溃、如何降级、能否恢复。',enums:[{k:'极限负载',v:'压到崩溃点'},{k:'尖峰冲击',v:'瞬间大流量'},{k:'长时间高压',v:'持续高压验证稳定'}],tools:['JMeter','k6','Locust','Gatling'],role:'性能测试工程师',goal:'发现系统极限与崩溃恢复能力',ai:'AI 可预测崩溃临界点，自动调节施压策略。',related:['load','stability','chaos','capacity']},
-{id:'concurrency',name:'并发测试',en:'Concurrency Testing',domain:'performance',lifecycle:['test'],tags:['性能','并发','一致性'],def:'让多用户同时操作同一功能或数据，验证并发下的数据一致性与竞态条件。',enums:[{k:'多用户同操作',v:'验证竞争条件'},{k:'资源争用',v:'验证锁与事务'},{k:'数据一致性',v:'并发读写结果'}],tools:['JMeter','k6','Gatling','自研脚本'],role:'性能测试 / 开发工程师',goal:'发现死锁、竞态与数据错乱',ai:'AI 可分析并发模式，预测高风险竞态点。',related:['load','integration','security']},
-{id:'benchmark',name:'基准测试',en:'Benchmark Testing',domain:'performance',lifecycle:['test','release'],tags:['性能','基线','对比'],def:'在可控标准环境建立性能基线，用于版本对比、容量规划与回归比对。',enums:[{k:'版本基线',v:'记录各版本指标'},{k:'竞品对标',v:'与同类产品对比'},{k:'性能回归',v:'检测性能退化'}],tools:['JMeter','k6','Gatling','Grafana'],role:'性能测试工程师',goal:'建立可对比的性能标尺',ai:'AI 可自动检测性能回归趋势并在 CI 阻断退化版本。',related:['load','perf-monitor','quality-gate']},
-{id:'capacity',name:'容量测试',en:'Capacity Testing',domain:'performance',lifecycle:['test','ops'],tags:['性能','规划','扩展'],def:'确定系统能支撑的最大用户量或吞吐量，为容量规划与扩容决策提供依据。',enums:[{k:'容量水位',v:'确定安全与极限容量'},{k:'扩展验证',v:'验证水平/垂直扩展'},{k:'成本模型',v:'容量与资源成本关系'}],tools:['JMeter','k6','PTS','Grafana','Kubernetes HPA'],role:'性能测试 / SRE',goal:'回答系统能撑多少，指导扩容与成本优化',ai:'AI 可基于业务增长预测容量需求，给出弹性伸缩建议。',related:['load','stress','perf-monitor']},
-{id:'stability',name:'稳定性测试',en:'Endurance Testing',domain:'performance',lifecycle:['test'],tags:['性能','长时间','耐久'],def:'在中等负载下长时间运行，验证是否存在内存泄漏、资源耗尽与性能衰减。',enums:[{k:'长时间运行',v:'发现内存泄漏'},{k:'反复启停',v:'验证状态残留'},{k:'疲劳测试',v:'长期稳定性验证'}],tools:['JMeter','k6','Locust','Prometheus'],role:'性能测试工程师',goal:'发现长时间运行才暴露的隐患',ai:'AI 可对长时间指标做异常检测，提前预警泄漏趋势。',related:['stress','perf-monitor','reliability']},
-{id:'perf-monitor',name:'性能监控',en:'Performance Monitoring',domain:'performance',lifecycle:['test','ops'],tags:['性能','指标','可观测'],def:'在测试与运行中采集响应时间、TPS、错误率、CPU/内存等指标，支撑瓶颈定位。',enums:[{k:'资源指标',v:'CPU、内存、磁盘、网络'},{k:'应用指标',v:'响应时间、TPS、错误率'},{k:'链路指标',v:'调用链耗时瓶颈'}],tools:['Prometheus','Grafana','InfluxDB','SkyWalking','APM'],role:'性能测试 / SRE',goal:'让性能可度量、可观测、可定位',ai:'AI 可自动关联指标异常与根因，定位瓶颈。',related:['load','benchmark','metrics','apm']},
-{id:'security',name:'安全测试',en:'Security Testing',domain:'special',lifecycle:['test','release'],tags:['专项','安全','攻防'],def:'发现安全漏洞与风险，验证机密性、完整性与可用性，覆盖注入、越权、认证等。',enums:[{k:'漏洞扫描',v:'自动化扫描已知漏洞'},{k:'渗透测试',v:'模拟攻击者攻防'},{k:'安全审计',v:'代码与配置审计'},{k:'依赖安全',v:'第三方组件漏洞'}],tools:['OWASP ZAP','Burp Suite','Nessus','Snyk','Acunetix'],role:'安全测试工程师',goal:'上线前发现并修复安全风险',ai:'AI 可增强漏洞识别与误报过滤，辅助修复建议。',related:['api-test','cicd','quality-gate']},
-{id:'compatibility',name:'兼容性测试',en:'Compatibility Testing',domain:'special',lifecycle:['test'],tags:['专项','环境','覆盖'],def:'验证软件在不同浏览器、系统、设备、分辨率与网络下表现一致。',enums:[{k:'浏览器兼容',v:'Chrome/Safari/Firefox'},{k:'设备兼容',v:'机型与屏幕尺寸'},{k:'系统兼容',v:'OS 版本差异'},{k:'网络兼容',v:'弱网与运营商'}],tools:['BrowserStack','Sauce Labs','Selenium','Appium','Charles'],role:'测试工程师',goal:'保障不同环境下体验一致',ai:'AI 可基于用户画像推荐高价值兼容组合。',related:['ui-test','e2e','cloud-device']},
-{id:'reliability',name:'可靠性测试',en:'Reliability Testing',domain:'special',lifecycle:['test','ops'],tags:['专项','容错','韧性'],def:'验证系统在异常与故障条件下的持续正确运行能力，包括容错、恢复与故障转移。',enums:[{k:'故障注入',v:'主动注入故障验证容错'},{k:'恢复测试',v:'验证故障后恢复'},{k:'容错测试',v:'验证降级与冗余'}],tools:['ChaosBlade','Gremlin','Litmus'],role:'测试开发 / SRE',goal:'验证系统韧性与故障恢复能力',ai:'AI 可智能设计故障注入场景，评估韧性短板。',related:['chaos','stability','shift-right']},
-{id:'chaos',name:'混沌工程',en:'Chaos Engineering',domain:'special',lifecycle:['test','ops'],tags:['专项','韧性','故障注入'],def:'在系统上主动可控地注入真实故障，验证系统韧性并发现弱点，把故障发现在酿成事故前。',enums:[{k:'故障注入',v:'CPU/内存/网络/磁盘故障'},{k:'稳态假设',v:'定义系统正常行为基线'},{k:'爆炸半径',v:'控制影响范围'},{k:'自动化实验',v:'持续运行混沌实验'}],tools:['ChaosBlade','Gremlin','Litmus Chaos','Chaos Mesh'],role:'SRE / 测试开发',goal:'主动发现脆弱点，提升故障韧性',ai:'AI 可智能设计实验场景、控制爆炸半径并分析结果。',related:['reliability','stress','shift-right','alerting']},
-{id:'usability',name:'易用性测试',en:'Usability Testing',domain:'special',lifecycle:['design','test'],tags:['专项','体验','用户'],def:'从真实用户角度评估产品是否易学、易用、高效、令人满意。',enums:[{k:'任务完成度',v:'能否顺利完成目标'},{k:'学习成本',v:'上手难易程度'},{k:'满意度',v:'主观体验评价'}],tools:['用户访谈','眼动仪','可用性问卷','热图工具'],role:'测试工程师 / UX',goal:'发现体验摩擦点，提升满意度',ai:'AI 可分析用户行为热图，识别交互摩擦点。',related:['accessibility','ui-test']},
-{id:'accessibility',name:'无障碍测试',en:'Accessibility Testing',domain:'special',lifecycle:['test'],tags:['专项','合规','包容'],def:'验证产品对残障用户的可访问性，确保符合无障碍标准。',enums:[{k:'WCAG 标准',v:'遵循国际无障碍规范'},{k:'键盘导航',v:'不依赖鼠标可操作'},{k:'屏幕阅读器',v:'内容可被朗读'}],tools:['axe','WAVE','NVDA','Lighthouse'],role:'测试工程师',goal:'保障所有用户都能使用产品，满足合规',ai:'AI 可自动扫描无障碍问题并生成修复建议。',related:['usability','ui-test']},
-{id:'logging',name:'日志',en:'Logging',domain:'observability',lifecycle:['code','test','ops'],tags:['可观测','基础','排障'],def:'记录系统运行过程的离散事件，是可观测性的基石。',enums:[{k:'结构化日志',v:'JSON 格式便于检索'},{k:'日志级别',v:'DEBUG/INFO/WARN/ERROR'},{k:'集中式日志',v:'ELK/Loki 聚合'}],tools:['ELK','Loki','Fluentd','Splunk'],role:'开发 / SRE / 测试',goal:'留下可追溯证据，支撑排障与审计',ai:'AI 可对海量日志做异常检测、聚类与根因分析。',related:['metrics','tracing','ai-log']},
-{id:'metrics',name:'指标',en:'Metrics',domain:'observability',lifecycle:['ops'],tags:['可观测','量化','监控'],def:'以数值按时间序列记录系统状态，用于监控、告警与趋势分析。',enums:[{k:'四大黄金指标',v:'延迟、流量、错误、饱和度'},{k:'RED 方法',v:'Rate/Errors/Duration'},{k:'USE 方法',v:'Utilization/Saturation/Errors'}],tools:['Prometheus','Grafana','StatsD','InfluxDB'],role:'SRE / 测试开发',goal:'用可量化指标持续掌握系统健康度',ai:'AI 可自动建立指标基线，预测容量与故障风险。',related:['alerting','perf-monitor','apm']},
-{id:'tracing',name:'链路追踪',en:'Distributed Tracing',domain:'observability',lifecycle:['ops'],tags:['可观测','分布式','定位'],def:'记录请求在分布式系统中的完整调用链，定位跨服务延迟瓶颈与故障传播。',enums:[{k:'Trace/Span',v:'调用链与操作单元'},{k:'上下文传播',v:'跨服务传递追踪标识'},{k:'采样策略',v:'平衡开销与可观测性'}],tools:['Jaeger','Zipkin','SkyWalking','OpenTelemetry'],role:'SRE / 开发',goal:'在复杂微服务中快速定位延迟与故障点',ai:'AI 可自动分析调用链异常，识别瓶颈服务。',related:['apm','metrics','logging']},
-{id:'alerting',name:'告警',en:'Alerting',domain:'observability',lifecycle:['ops'],tags:['可观测','响应','运维'],def:'基于指标或日志规则在系统异常时通知责任人，驱动故障快速响应。',enums:[{k:'阈值告警',v:'超过预设阈值触发'},{k:'智能告警',v:'基于异常检测动态触发'},{k:'告警分级',v:'按严重程度路由'}],tools:['Alertmanager','PagerDuty','Grafana Alerting','钉钉机器人'],role:'SRE / 运维',goal:'让问题被及时发现并响应',ai:'AI 可抑制告警风暴、收敛告警并关联根因。',related:['metrics','shift-right','ai-log']},
-{id:'apm',name:'APM 应用性能管理',en:'APM',domain:'observability',lifecycle:['ops'],tags:['可观测','应用','诊断'],def:'从用户端到服务端全链路监控应用性能，涵盖真实体验、事务追踪与代码级诊断。',enums:[{k:'RUM 真实用户监控',v:'前端真实体验数据'},{k:'服务端监控',v:'事务与调用性能'},{k:'代码级诊断',v:'方法级耗时剖析'}],tools:['SkyWalking','Pinpoint','Dynatrace','New Relic','听云'],role:'SRE / 性能测试',goal:'持续掌握应用性能与用户体验',ai:'AI 可做智能根因分析，自动关联性能问题与代码变更。',related:['tracing','perf-monitor','metrics']},
-{id:'synthetic',name:'拨测',en:'Synthetic Monitoring',domain:'observability',lifecycle:['ops'],tags:['可观测','主动','体验'],def:'用模拟脚本主动持续地从多地探测关键业务可用性，先于用户发现问题。',enums:[{k:'可用性探测',v:'定时检查接口与页面'},{k:'多地探测',v:'不同地域与运营商'},{k:'事务拨测',v:'模拟关键业务流程'}],tools:['Pingdom','Synthetic Playwright','GAF','云拨测服务'],role:'SRE / 测试开发',goal:'主动发现线上问题，先于用户感知',ai:'AI 可智能选择拨测路径与频率，并分析异常根因。',related:['shift-right','alerting','canary']},
-{id:'defect',name:'缺陷管理',en:'Defect Management',domain:'metrics',lifecycle:['test','release','ops'],tags:['度量','流程','追踪'],def:'对缺陷的发现、记录、分级、修复、验证与关闭进行全生命周期管理。',enums:[{k:'严重级别',v:'致命/严重/一般/建议'},{k:'优先级',v:'修复顺序'},{k:'状态流转',v:'New→Open→Fixed→Verified→Closed'}],tools:['Jira','禅道','Bugzilla','TAPD','Linear'],role:'测试工程师 / 全员',goal:'让缺陷可追踪、可分析，驱动改进',ai:'AI 可自动去重、分类、分派缺陷并预测严重级别。',related:['quality-profile','coverage','ai-defect']},
-{id:'coverage',name:'测试覆盖率',en:'Test Coverage',domain:'metrics',lifecycle:['code','test'],tags:['度量','指标','充分性'],def:'衡量测试对代码或需求的覆盖程度，反映测试充分性。',enums:[{k:'语句覆盖',v:'执行到的代码行比例'},{k:'分支覆盖',v:'覆盖的判断分支比例'},{k:'需求覆盖',v:'已测需求占比'},{k:'变异测试',v:'检验发现缺陷的能力'}],tools:['JaCoCo','Istanbul','Coverage.py','SonarQube'],role:'测试开发 / 开发',goal:'量化测试充分性，发现测试盲区',ai:'AI 可识别高价值未覆盖路径，生成针对性测试。',related:['unit','risk-based','quality-gate']},
-{id:'quality-gate',name:'质量门禁',en:'Quality Gate',domain:'metrics',lifecycle:['test','release'],tags:['度量','准入','卡点'],def:'在流水线关键节点设置准入标准，不达标则阻断发布。',enums:[{k:'代码门禁',v:'静态扫描与规范'},{k:'测试门禁',v:'通过率与覆盖率'},{k:'性能门禁',v:'性能指标达标'},{k:'安全门禁',v:'无高危漏洞'}],tools:['SonarQube','Jenkins','GitLab CI','Checkmarx'],role:'测试负责人 / DevOps',goal:'把质量标准固化到流程，防止带病发布',ai:'AI 可动态调整门禁阈值，做更智能的放行决策。',related:['continuous','benchmark','security','defect']},
-{id:'dora',name:'DORA 指标',en:'DORA Metrics',domain:'metrics',lifecycle:['ops'],tags:['度量','效能','研发'],def:'衡量 DevOps 效能的四个关键指标：部署频率、变更前置时间、变更失败率、服务恢复时间。',enums:[{k:'部署频率',v:'单位时间部署次数'},{k:'变更前置时间',v:'提交到上线时长'},{k:'变更失败率',v:'导致故障的发布占比'},{k:'恢复时间',v:'故障恢复平均时长'}],tools:['Grafana','Datadog','Pluralsight Flow','自研看板'],role:'研发管理者 / 测试负责人',goal:'用行业公认指标衡量交付效能',ai:'AI 可分析 DORA 趋势，识别效能瓶颈。',related:['cicd','quality-profile','shift-right']},
-{id:'test-report',name:'测试报告',en:'Test Report',domain:'metrics',lifecycle:['test','release'],tags:['度量','沟通','交付物'],def:'汇总测试范围、执行情况、缺陷分布与质量结论的文档，为发布决策提供依据。',enums:[{k:'执行摘要',v:'用例执行与通过率'},{k:'缺陷分析',v:'分布、趋势与遗留风险'},{k:'质量结论',v:'可否发布的建议'}],tools:['Allure','ExtentReports','TestRail','自研看板'],role:'测试负责人',goal:'清晰传递质量状态，支撑发布决策',ai:'AI 可自动生成测试报告并提炼关键结论。',related:['defect','quality-gate','quality-profile']},
-{id:'quality-profile',name:'质量画像',en:'Quality Profile',domain:'metrics',lifecycle:['ops'],tags:['度量','综合','洞察'],def:'综合多维指标构建质量全景视图，呈现质量趋势、短板与改进方向。',enums:[{k:'趋势视图',v:'质量随时间变化'},{k:'维度雷达',v:'多维度质量评分'},{k:'团队对比',v:'跨团队横向对标'}],tools:['SonarQube','Grafana','自研质量平台','BI 工具'],role:'测试负责人 / 管理层',goal:'让质量状态可视化、可对比、可决策',ai:'AI 可自动生成质量画像并预测质量走势。',related:['defect','dora','test-report','test-platform']},
-{id:'cicd',name:'CI/CD 持续集成交付',en:'CI/CD',domain:'engineering',lifecycle:['code','test','release'],tags:['效能','流水线','自动化'],def:'通过自动化流水线实现集成、构建、测试与部署，缩短周期并提升反馈速度。',enums:[{k:'CI 持续集成',v:'频繁合并并自动构建测试'},{k:'CD 持续交付',v:'随时可发布'},{k:'CD 持续部署',v:'自动发布到生产'}],tools:['Jenkins','GitLab CI','GitHub Actions','Argo CD','Tekton'],role:'DevOps / 测试开发',goal:'让交付快速稳定可重复，测试内嵌其中',ai:'AI 可优化流水线编排，预测构建失败并自动修复。',related:['continuous','quality-gate','canary','test-platform']},
-{id:'test-platform',name:'测试平台',en:'Test Platform',domain:'engineering',lifecycle:['test'],tags:['效能','平台','工程'],def:'把测试能力产品化、平台化，提供用例管理、执行调度、报告分析等自助服务。',enums:[{k:'用例管理',v:'集中管理用例与场景'},{k:'任务调度',v:'分布式执行与资源调度'},{k:'报告中心',v:'结果聚合与分析'}],tools:['自研平台','MeterSphere','TestOps','Jenkins'],role:'测试开发工程师',goal:'把重复劳动平台化，让能力可复用自助化',ai:'AI 可赋予平台智能用例生成与自然语言交互能力。',related:['framework','quality-profile','api-auto']},
-{id:'mock',name:'Mock / Stub',en:'Mock & Stub',domain:'engineering',lifecycle:['code','test'],tags:['效能','隔离','依赖'],def:'用模拟对象替代真实依赖，隔离外部系统，让测试更稳定、快速、可控。',enums:[{k:'Mock',v:'模拟调用与验证交互'},{k:'Stub',v:'提供预设响应'},{k:'Fake',v:'轻量级可用实现'},{k:'流量录制回放',v:'用真实流量做 mock'}],tools:['Mockito','WireMock','Mountebank','YApi','Charles'],role:'开发 / 测试开发',goal:'解除依赖阻塞，让测试独立稳定可重复',ai:'AI 可自动生成 mock 服务并保持与契约同步。',related:['unit','test-data','traffic-replay']},
-{id:'test-env',name:'测试环境',en:'Test Environment',domain:'engineering',lifecycle:['test'],tags:['效能','环境','基础设施'],def:'为测试提供独立、稳定、可管理的环境，涵盖搭建、部署、隔离与治理。',enums:[{k:'环境类型',v:'开发/测试/预发/生产'},{k:'环境隔离',v:'多版本并行'},{k:'环境治理',v:'按需创建与自动回收'}],tools:['Docker','Kubernetes','Terraform','Helm'],role:'测试开发 / 运维',goal:'提供稳定可控的测试环境',ai:'AI 可实现环境自愈、智能巡检与资源优化。',related:['container','test-data','cicd']},
-{id:'traffic-replay',name:'流量回放',en:'Traffic Replay',domain:'engineering',lifecycle:['test','ops'],tags:['效能','流量','对比'],def:'录制生产流量并在测试环境回放，对比新旧版本响应差异，验证变更正确性。',enums:[{k:'流量录制',v:'采集生产请求'},{k:'流量回放',v:'测试环境重放'},{k:'差异对比',v:'对比响应找回归'}],tools:['jvm-sandbox-repeater','GoReplay','TrafficMirror','自研平台'],role:'测试开发工程师',goal:'用真实流量提升测试真实性',ai:'AI 可智能筛选高价值流量并分析差异原因。',related:['e2e','mock','test-data','shift-right']},
-{id:'container',name:'容器化',en:'Containerization',domain:'engineering',lifecycle:['code','test','release'],tags:['效能','基础设施','标准化'],def:'用容器封装应用与环境，保证开发、测试、生产环境一致性。',enums:[{k:'镜像构建',v:'环境与应用打包'},{k:'编排调度',v:'Kubernetes 管理'},{k:'环境一致性',v:'消除环境差异'}],tools:['Docker','Kubernetes','Helm','Podman'],role:'DevOps / 测试开发',goal:'统一环境、加速交付、提升资源利用率',ai:'AI 可优化资源调度与容量配置。',related:['test-env','cicd','capacity']},
-{id:'static-scan',name:'静态代码扫描',en:'Static Code Analysis',domain:'engineering',lifecycle:['code'],tags:['效能','白盒','质量内建'],def:'在不运行程序的情况下分析源码，发现规范问题、潜在缺陷与安全漏洞。',enums:[{k:'代码规范',v:'风格与约定检查'},{k:'潜在缺陷',v:'空指针、资源泄漏'},{k:'安全扫描',v:'SAST 漏洞检测'}],tools:['SonarQube','Checkmarx','ESLint','Fortify','Semgrep'],role:'开发 / 测试',goal:'在编码阶段低成本发现代码问题',ai:'AI 可显著降低误报率并给出精准修复建议。',related:['shift-left','unit','quality-gate']},
-{id:'canary',name:'灰度发布',en:'Canary Release',domain:'engineering',lifecycle:['release','ops'],tags:['效能','发布','风险控制'],def:'先向小比例用户发布新版本，观察指标正常后逐步扩大范围，控制发布风险。',enums:[{k:'按比例灰度',v:'小流量逐步放大'},{k:'按用户灰度',v:'特定用户群先行'},{k:'A/B 测试',v:'多版本对比效果'}],tools:['Argo Rollouts','Istio','Nginx','Feature Flag 平台'],role:'DevOps / SRE',goal:'把发布风险控制在最小范围，快速回滚',ai:'AI 可自动分析灰度指标，决定放量或回滚。',related:['shift-right','synthetic','cicd','alerting']},
-{id:'cloud-device',name:'云真机 / 设备农场',en:'Device Farm',domain:'engineering',lifecycle:['test'],tags:['效能','设备','云端'],def:'通过云端提供真实设备与浏览器环境，供远程测试与兼容性验证。',enums:[{k:'云真机',v:'远程真实手机'},{k:'云浏览器',v:'多版本浏览器矩阵'},{k:'远程调试',v:'实时操作与日志'}],tools:['BrowserStack','Sauce Labs','AWS Device Farm','阿里云真机'],role:'测试工程师',goal:'低成本覆盖海量设备与环境组合',ai:'AI 可智能推荐测试设备组合，优先覆盖高风险环境。',related:['compatibility','ui-auto']},
-{id:'ai-case',name:'AI 用例生成',en:'AI Test Case Generation',domain:'ai',lifecycle:['design','test'],tags:['AI','生成','效率'],def:'利用大模型基于需求、文档或代码自动生成测试用例，覆盖正常、边界与异常场景。',enums:[{k:'需求生成',v:'从 PRD 生成场景'},{k:'代码生成',v:'从代码生成单测'},{k:'变异增强',v:'生成边界与异常用例'}],tools:['GitHub Copilot','通义灵码','testRigor','Functionize'],role:'测试工程师 + AI',goal:'大幅提升用例编写效率与覆盖广度',ai:'AI 原生能力：从人工编写升级为 AI 生成 + 人工评审，质量重心前移。',related:['bdd','unit','self-healing']},
-{id:'self-healing',name:'自愈测试',en:'Self-Healing Tests',domain:'ai',lifecycle:['test'],tags:['AI','维护','自动化'],def:'自动化脚本在元素定位失效时，由 AI 基于多属性与视觉相似度自动修复定位。',enums:[{k:'定位器自愈',v:'多属性匹配替代失效定位'},{k:'视觉自愈',v:'基于图像识别定位'},{k:'流程自适应',v:'步骤变化时自动调整'}],tools:['Healenium','testRigor','Functionize','Mabl','Playwright + AI'],role:'测试开发 + AI',goal:'解决 UI 自动化脆弱易失效的痛点',ai:'AI 持续学习 UI 变化模式，从脚本失效即失败升级为自动修复并持续运行。',related:['ui-auto','page-object','ai-case']},
-{id:'ai-defect',name:'智能缺陷分析',en:'AI Defect Analytics',domain:'ai',lifecycle:['test','ops'],tags:['AI','分析','根因'],def:'用 AI 对缺陷自动分类、去重、预测与根因定位，并辅助分派与修复建议。',enums:[{k:'智能去重',v:'合并重复缺陷'},{k:'根因定位',v:'关联日志与代码'},{k:'缺陷预测',v:'预测模块缺陷密度'}],tools:['Bug 分析平台','LLM + RAG','Sentry','自研模型'],role:'测试工程师 + AI',goal:'从海量缺陷中快速提炼洞察',ai:'从人工排查升级为 AI 自动聚类 + 根因推荐 + 修复建议。',related:['defect','ai-log','quality-profile']},
-{id:'ai-perf',name:'智能压测',en:'AI-Driven Performance',domain:'ai',lifecycle:['test','ops'],tags:['AI','性能','智能'],def:'用 AI 自动生成负载模型、动态调节施压策略、识别性能拐点并定位瓶颈。',enums:[{k:'智能建模',v:'基于真实流量生成模型'},{k:'自适应施压',v:'动态调节负载'},{k:'瓶颈定位',v:'AI 关联多维指标'}],tools:['AI 压测平台','k6 + ML','PTS 智能压测','自研'],role:'性能测试 + AI',goal:'让压测更真实、更智能、更能定位',ai:'从人工设场景升级为 AI 建模 + 自动执行 + 智能诊断，压测成为持续能力。',related:['load','stress','perf-monitor','capacity']},
-{id:'ai-log',name:'智能日志分析',en:'AI Log Analytics',domain:'ai',lifecycle:['ops'],tags:['AI','运维','根因'],def:'用 AI 对海量日志与告警做异常检测、模式聚类与根因分析，实现 AIOps。',enums:[{k:'异常检测',v:'识别异常日志模式'},{k:'日志聚类',v:'归并重复日志'},{k:'根因关联',v:'关联告警与变更'}],tools:['ELK + ML','Datadog','Splunk ITSI','AIOps 平台'],role:'SRE + AI',goal:'从人工翻日志升级为 AI 自动洞察，压缩 MTTR',ai:'AI 实现从告警到根因的自动推理，甚至自动触发自愈。',related:['logging','alerting','ai-defect','apm']},
-{id:'ai-analysis',name:'AI 质量洞察',en:'AI Quality Insights',domain:'ai',lifecycle:['req','test','ops'],tags:['AI','决策','全景'],def:'用 AI 聚合需求、代码、测试、线上多维数据，生成质量画像、风险预测与改进建议。',enums:[{k:'风险预测',v:'预测发布风险'},{k:'质量画像',v:'自动生成质量报告'},{k:'决策建议',v:'推荐测试与发布策略'}],tools:['LLM + 数据中台','质量平台 + AI','BI + AI'],role:'测试负责人 + AI',goal:'从看数据升级为 AI 给结论与建议',ai:'测试角色从执行者升级为质量策略官，AI 承担分析执行，人聚焦判断决策。',related:['quality-profile','risk-based','ai-case','dora']}
+const CATS=[
+ {id:'strategy',name:'需求与策略增强',short:'需求策略',color:'#5B8DEF'},
+ {id:'design',name:'测试设计生成',short:'测试设计',color:'#8B7CF6'},
+ {id:'exec',name:'测试执行增强',short:'执行增强',color:'#2BB6A8'},
+ {id:'diagnose',name:'缺陷与诊断增强',short:'缺陷诊断',color:'#E8913A'},
+ {id:'insight',name:'质量洞察与表达',short:'质量洞察',color:'#D4576B'}
 ];
-const CALIBRATION = {
-  'pyramid': { name:'测试金字塔', decision:'keep', quality:['function','efficiency'], object:['org'], method:['strategy'], exec:['manual'], asset:['process'], maturity:'mature', evidence:'行业模型稳定，主流团队普遍采用', reason:'保留：测试分层投入的经典决策模型' },
-  'shift-left': { name:'测试左移', decision:'keep', quality:['function','efficiency'], object:['org','pipeline'], method:['strategy','practice'], exec:['manual','auto'], asset:['process'], maturity:'mature', evidence:'需求评审/静态扫描已大规模落地', reason:'保留：预防型质量策略主名词' },
-  'shift-right': { name:'测试右移', decision:'keep', quality:['reliability','observability'], object:['system','env'], method:['strategy','observe'], exec:['auto'], asset:['process','platform'], maturity:'usable', evidence:'灰度/拨测/混沌逐步普及但组织差异大', reason:'保留：线上质量反馈闭环主名词' },
-  'tdd': { name:'TDD 测试驱动开发', decision:'keep', quality:['function'], object:['unit'], method:['practice','level'], exec:['auto'], asset:['tool','process'], maturity:'mature', evidence:'JUnit/pytest/Jest 等生态成熟', reason:'保留：开发侧质量内建核心实践' },
-  'bdd': { name:'BDD 行为驱动开发', decision:'keep', quality:['function'], object:['business'], method:['practice','strategy'], exec:['manual','auto'], asset:['process','tool'], maturity:'mature', evidence:'Cucumber/SpecFlow 成熟，协作场景明确', reason:'保留：需求到用例的协作实践' },
-  'exploratory': { name:'探索式测试', decision:'keep', quality:['function'], object:['system','business'], method:['explore'], exec:['manual'], asset:['process'], maturity:'mature', evidence:'会话式测试长期存在且不可替代', reason:'保留：发现未知问题的手工实践' },
-  'risk-based': { name:'风险驱动测试', decision:'keep', quality:['function','efficiency'], object:['org'], method:['strategy','metric'], exec:['manual'], asset:['process'], maturity:'mature', evidence:'风险矩阵广泛但若落地需数据支撑', reason:'保留：资源分配与优先级决策模型' },
-  'unit': { name:'单元测试', decision:'keep', quality:['function'], object:['unit'], method:['level','practice'], exec:['auto'], asset:['tool','process'], maturity:'mature', evidence:'开发生态最成熟', reason:'保留：最小粒度测试层级' },
-  'integration': { name:'集成测试', decision:'keep', quality:['function','reliability'], object:['api','unit'], method:['level','contract'], exec:['auto'], asset:['tool','process'], maturity:'mature', evidence:'接口/契约工具成熟', reason:'保留：模块协作验证层级' },
-  'system': { name:'系统测试', decision:'keep', quality:['function','reliability'], object:['system','business'], method:['level','type'], exec:['manual','auto'], asset:['tool','process'], maturity:'mature', evidence:'端到端验证体系成熟', reason:'保留：完整系统验证层级' },
-  'acceptance': { name:'验收测试', decision:'keep', quality:['function'], object:['business','system'], method:['level','type'], exec:['manual'], asset:['process'], maturity:'mature', evidence:'UAT/合同验收长期存在', reason:'保留：交付确认关口' },
-  'smoke': { name:'冒烟测试', decision:'keep', quality:['function','reliability'], object:['system','pipeline'], method:['type','practice'], exec:['auto'], asset:['tool','process'], maturity:'mature', evidence:'CI 首道门禁普遍使用', reason:'保留：快速准入检查' },
-  'regression': { name:'回归测试', decision:'keep', quality:['function','reliability'], object:['system','api','ui'], method:['type','practice'], exec:['auto'], asset:['tool','process'], maturity:'mature', evidence:'自动化回归是持续交付安全网', reason:'保留：变更保障核心名词' },
-  'api-test': { name:'接口测试', decision:'keep', quality:['function','security'], object:['api'], method:['type','contract'], exec:['manual','auto'], asset:['tool'], maturity:'mature', evidence:'Postman/REST Assured 等成熟', reason:'保留：业务验证主战场' },
-  'contract': { name:'契约测试', decision:'keep', quality:['function','compatibility'], object:['api'], method:['contract'], exec:['auto'], asset:['tool','process'], maturity:'mature', evidence:'Pact/Spring Cloud Contract 成熟', reason:'保留：微服务兼容性专项' },
-  'ui-test': { name:'UI 测试', decision:'keep', quality:['function','usability','compatibility'], object:['ui'], method:['type'], exec:['manual','auto'], asset:['tool'], maturity:'mature', evidence:'浏览器/移动端工具成熟', reason:'保留：用户可见层验证' },
-  'e2e': { name:'端到端测试', decision:'keep', quality:['function','reliability'], object:['system','business'], method:['type','practice'], exec:['manual','auto'], asset:['tool','process'], maturity:'mature', evidence:'Playwright/Cypress 支撑完整旅程', reason:'保留：与系统测试区分在“场景链路”视角' },
-  'ui-auto': { name:'UI 自动化', decision:'keep', quality:['function','usability'], object:['ui'], method:['type','practice'], exec:['auto'], asset:['tool','platform'], maturity:'mature', evidence:'框架成熟但维护成本高', reason:'保留：执行方式明确的自动化分支' },
-  'api-auto': { name:'接口自动化', decision:'keep', quality:['function','efficiency'], object:['api'], method:['type','practice'], exec:['auto'], asset:['tool','platform'], maturity:'mature', evidence:'投入产出比高，CI 集成成熟', reason:'保留：高性价比自动化分支' },
-  'framework': { name:'自动化框架', decision:'keep', quality:['efficiency'], object:['org','pipeline'], method:['platform','practice'], exec:['auto'], asset:['platform','tool'], maturity:'mature', evidence:'pytest/TestNG/Robot 生态成熟', reason:'保留：承载 page-object 的上位名词' },
-  'continuous': { name:'持续测试', decision:'keep', quality:['efficiency','function'], object:['pipeline'], method:['strategy','practice'], exec:['auto'], asset:['platform','process'], maturity:'mature', evidence:'CI/CD 内普遍实践', reason:'保留：流水线内测试总称' },
-  'test-data': { name:'测试数据管理', decision:'keep', quality:['efficiency','function'], object:['data','env'], method:['practice'], exec:['auto'], asset:['data','platform'], maturity:'mature', evidence:'脱敏/构造工具成熟', reason:'保留：稳定性与合规关键资产' },
-  'page-object': { name:'Page Object 模式', decision:'merge', quality:['function','efficiency'], object:['ui'], method:['practice'], exec:['auto'], asset:['process','tool'], maturity:'mature', evidence:'属于框架设计模式而非独立能力', reason:'合并到 framework：避免与自动化框架重复' },
-  'load': { name:'负载测试', decision:'keep', quality:['performance'], object:['system','api'], method:['type','metric'], exec:['auto'], asset:['tool','metric'], maturity:'mature', evidence:'JMeter/k6 成熟', reason:'保留：预期负载验证' },
-  'stress': { name:'压力测试', decision:'keep', quality:['performance','reliability'], object:['system'], method:['type','chaos'], exec:['auto'], asset:['tool','metric'], maturity:'mature', evidence:'极限与降级验证成熟', reason:'保留：超预期负载验证' },
-  'concurrency': { name:'并发测试', decision:'keep', quality:['performance','reliability'], object:['api','data'], method:['type','practice'], exec:['auto'], asset:['tool','metric'], maturity:'mature', evidence:'竞态/死锁验证工具成熟', reason:'保留：一致性风险独立成项' },
-  'benchmark': { name:'基准测试', decision:'keep', quality:['performance'], object:['system'], method:['type','metric'], exec:['auto'], asset:['tool','metric'], maturity:'mature', evidence:'基线与回归对比成熟', reason:'保留：性能标尺' },
-  'capacity': { name:'容量测试', decision:'keep', quality:['performance','efficiency'], object:['system','env'], method:['type','metric'], exec:['auto'], asset:['metric','platform'], maturity:'mature', evidence:'容量规划实践成熟', reason:'保留：扩容与成本决策' },
-  'stability': { name:'稳定性测试', decision:'keep', quality:['performance','reliability'], object:['system'], method:['type','practice'], exec:['auto'], asset:['tool','metric'], maturity:'mature', evidence:'长时间运行验证成熟', reason:'保留：耐久与泄漏发现' },
-  'perf-monitor': { name:'性能监控', decision:'merge', quality:['performance','observability'], object:['system'], method:['observe','metric'], exec:['auto'], asset:['metric','tool'], maturity:'mature', evidence:'APM 已覆盖该能力', reason:'合并到 apm：避免与 APM/指标重复' },
-  'security': { name:'安全测试', decision:'keep', quality:['security'], object:['system','api'], method:['type','practice'], exec:['manual','auto'], asset:['tool','process'], maturity:'mature', evidence:'SAST/DAST/SCA 生态成熟', reason:'保留：安全质量属性主名词' },
-  'compatibility': { name:'兼容性测试', decision:'keep', quality:['compatibility'], object:['ui','env'], method:['type','practice'], exec:['manual','auto'], asset:['tool','platform'], maturity:'mature', evidence:'云真机/云浏览器成熟', reason:'保留：环境覆盖主名词' },
-  'reliability': { name:'可靠性测试', decision:'keep', quality:['reliability'], object:['system'], method:['type','practice'], exec:['auto'], asset:['tool','process'], maturity:'mature', evidence:'容错/恢复验证成熟', reason:'保留：韧性质量属性主名词' },
-  'chaos': { name:'混沌工程', decision:'keep', quality:['reliability'], object:['env','system'], method:['chaos','practice'], exec:['auto'], asset:['tool','platform'], maturity:'emerging', evidence:'工具成熟但组织采用仍在增长', reason:'保留：主动故障注入实践，挂在可靠性下' },
-  'usability': { name:'易用性测试', decision:'keep', quality:['usability'], object:['ui','business'], method:['type','practice'], exec:['manual'], asset:['process'], maturity:'mature', evidence:'任务模型与问卷成熟', reason:'保留：体验质量属性' },
-  'accessibility': { name:'无障碍测试', decision:'keep', quality:['usability','compatibility'], object:['ui'], method:['type','practice'], exec:['manual','auto'], asset:['tool','process'], maturity:'mature', evidence:'WCAG/axe 标准成熟', reason:'保留：合规属性独立成项' },
-  'logging': { name:'日志', decision:'keep', quality:['observability'], object:['env','system'], method:['observe'], exec:['auto'], asset:['tool','data'], maturity:'mature', evidence:'ELK/Loki 成熟', reason:'保留：可观测基础能力' },
-  'metrics': { name:'指标监控', decision:'rename', quality:['observability','efficiency'], object:['system','org'], method:['observe','metric'], exec:['auto'], asset:['metric','tool'], maturity:'mature', evidence:'Prometheus/Grafana 成熟', reason:'改名：原“指标”与维度轴混淆，改为“指标监控”' },
-  'tracing': { name:'链路追踪', decision:'keep', quality:['observability','performance'], object:['system'], method:['observe'], exec:['auto'], asset:['tool','metric'], maturity:'mature', evidence:'OpenTelemetry/Jaeger 成熟', reason:'保留：分布式定位主名词' },
-  'alerting': { name:'告警', decision:'keep', quality:['observability','reliability'], object:['env','system'], method:['observe','practice'], exec:['auto'], asset:['platform','process'], maturity:'mature', evidence:'Alertmanager/PagerDuty 成熟', reason:'保留：响应闭环主名词' },
-  'apm': { name:'APM 应用性能管理', decision:'keep', quality:['observability','performance'], object:['system'], method:['observe','metric'], exec:['auto'], asset:['tool','platform'], maturity:'mature', evidence:'SkyWalking/Dynatrace 等成熟', reason:'保留：吸收性能监控后的上位名词' },
-  'synthetic': { name:'拨测', decision:'keep', quality:['observability','function','reliability'], object:['system','business'], method:['observe','type'], exec:['auto'], asset:['tool','platform'], maturity:'mature', evidence:'主动探测产品成熟', reason:'保留：线上主动体验验证' },
-  'defect': { name:'缺陷管理', decision:'keep', quality:['function','efficiency'], object:['org'], method:['metric','process'], exec:['manual','auto'], asset:['process','tool'], maturity:'mature', evidence:'Jira/禅道成熟', reason:'保留：质量过程核心对象' },
-  'coverage': { name:'测试覆盖率', decision:'keep', quality:['function','efficiency'], object:['unit','api','system'], method:['metric'], exec:['auto'], asset:['metric','tool'], maturity:'mature', evidence:'JaCoCo/Istanbul 成熟', reason:'保留：充分性度量主名词' },
-  'quality-gate': { name:'质量门禁', decision:'keep', quality:['function','efficiency','security'], object:['pipeline'], method:['metric','strategy'], exec:['auto'], asset:['process','platform'], maturity:'mature', evidence:'SonarQube/CI 门禁成熟', reason:'保留：流程卡点主名词' },
-  'dora': { name:'DORA 指标', decision:'keep', quality:['efficiency','observability'], object:['org','pipeline'], method:['metric'], exec:['auto'], asset:['metric','process'], maturity:'mature', evidence:'行业公认四指标', reason:'保留：研发效能度量标准' },
-  'test-report': { name:'测试报告', decision:'keep', quality:['efficiency'], object:['org'], method:['metric','process'], exec:['manual','auto'], asset:['process'], maturity:'mature', evidence:'报告工具成熟', reason:'保留：发布决策沟通产物' },
-  'quality-profile': { name:'质量画像', decision:'keep', quality:['efficiency','observability'], object:['org'], method:['metric','observe'], exec:['auto'], asset:['metric','platform'], maturity:'emerging', evidence:'需要数据平台支撑，普及度提升中', reason:'保留：综合洞察产物' },
-  'cicd': { name:'CI/CD 持续集成交付', decision:'keep', quality:['efficiency'], object:['pipeline'], method:['platform','practice'], exec:['auto'], asset:['platform','tool'], maturity:'mature', evidence:'Jenkins/GitHub Actions 成熟', reason:'保留：交付流水线主名词' },
-  'test-platform': { name:'测试平台', decision:'keep', quality:['efficiency'], object:['org','pipeline'], method:['platform'], exec:['auto'], asset:['platform','tool'], maturity:'mature', evidence:'MeterSphere/TestOps 等成熟', reason:'保留：能力产品化主名词' },
-  'mock': { name:'Mock / Stub', decision:'keep', quality:['function','efficiency'], object:['api','data','env'], method:['practice'], exec:['auto'], asset:['tool','data'], maturity:'mature', evidence:'Mockito/WireMock 成熟', reason:'保留：隔离依赖基础设施' },
-  'test-env': { name:'测试环境', decision:'keep', quality:['efficiency','compatibility'], object:['env'], method:['platform','practice'], exec:['auto'], asset:['platform','env'], maturity:'mature', evidence:'K8s/Terraform 成熟', reason:'保留：吸收容器化后的上位名词' },
-  'traffic-replay': { name:'流量回放', decision:'keep', quality:['function','reliability'], object:['data','system'], method:['practice','type'], exec:['auto'], asset:['data','platform'], maturity:'emerging', evidence:'工具可用但落地门槛较高', reason:'保留：真实流量验证实践' },
-  'container': { name:'容器化', decision:'merge', quality:['efficiency','compatibility'], object:['env'], method:['platform'], exec:['auto'], asset:['platform','tool'], maturity:'mature', evidence:'属于环境实现方式', reason:'合并到 test-env：不作为独立测试能力名词' },
-  'static-scan': { name:'静态代码扫描', decision:'keep', quality:['function','security','efficiency'], object:['unit','pipeline'], method:['practice','strategy'], exec:['auto'], asset:['tool','process'], maturity:'mature', evidence:'SonarQube/Semgrep 成熟', reason:'保留：左移质量内建核心实践' },
-  'canary': { name:'灰度发布', decision:'keep', quality:['reliability','efficiency'], object:['env','system'], method:['strategy','practice'], exec:['auto'], asset:['platform','process'], maturity:'mature', evidence:'Argo Rollouts/Istio 成熟', reason:'保留：发布风险控制主名词' },
-  'cloud-device': { name:'云真机 / 设备农场', decision:'keep', quality:['compatibility'], object:['env','ui'], method:['type','platform'], exec:['auto'], asset:['platform','tool'], maturity:'mature', evidence:'BrowserStack/阿里云真机成熟', reason:'保留：兼容性基础设施' },
-  'ai-case': { name:'AI 用例生成', decision:'keep', quality:['function','efficiency'], object:['business','unit','api'], method:['practice'], exec:['ai','auto'], asset:['tool','platform'], maturity:'emerging', evidence:'LLM 生成能力可用但需人工评审', reason:'保留：AI 原生能力入口' },
-  'self-healing': { name:'自愈测试', decision:'keep', quality:['function','efficiency'], object:['ui'], method:['practice'], exec:['ai','auto'], asset:['tool','platform'], maturity:'emerging', evidence:'Healenium/Mabl 等可用', reason:'保留：解决 UI 自动化脆弱性' },
-  'ai-defect': { name:'智能缺陷分析', decision:'keep', quality:['function','efficiency'], object:['org'], method:['practice','metric'], exec:['ai','auto'], asset:['platform','tool'], maturity:'emerging', evidence:'去重/分类可用，根因仍在演进', reason:'保留：AI 增强缺陷治理' },
-  'ai-perf': { name:'智能压测', decision:'keep', quality:['performance','efficiency'], object:['system'], method:['practice','metric'], exec:['ai','auto'], asset:['tool','platform'], maturity:'emerging', evidence:'智能建模与归因早期可用', reason:'保留：AI 增强性能测试' },
-  'ai-log': { name:'智能日志分析', decision:'keep', quality:['observability','reliability'], object:['env','system'], method:['observe','practice'], exec:['ai','auto'], asset:['platform','tool'], maturity:'emerging', evidence:'AIOps 工具逐步成熟', reason:'保留：AI 增强可观测' },
-  'ai-analysis': { name:'AI 质量洞察', decision:'keep', quality:['efficiency','function'], object:['org'], method:['metric','strategy'], exec:['ai','auto'], asset:['platform','metric'], maturity:'concept', evidence:'多为平台愿景，标准化不足', reason:'保留：AI 决策层愿景名词，标为概念级' },
-};
+const CAPS=[
+ {id:'ambiguity',cat:'strategy',name:'需求歧义识别',stage:'需求',maturity:'可用',role:'分析',
+  def:'用 AI 找出需求文档里不清楚、前后矛盾或缺少验收条件的地方。',
+  ai:'扫描需求文本，标出模糊词、缺失条件和潜在冲突，并给出需要澄清的问题。',
+  human:'确认哪些歧义真正影响测试，补充业务背景并推动需求方澄清。',
+  example:'“系统应快速响应”会被标为模糊，并建议改成明确响应时间。',
+  why:'低风险，能直接减少因需求不清导致的返工。'},
+ {id:'acceptance',cat:'strategy',name:'验收标准生成',stage:'需求 / 设计',maturity:'可用',role:'生成',
+  def:'把用户故事或需求描述转成可验证的验收标准。',
+  ai:'根据需求草拟 Given-When-Then 或清单式验收标准，并补上边界条件。',
+  human:'评审验收标准是否符合业务规则，删掉不准确或过度推断的内容。',
+  example:'“支持企业登录”被转成 SSO 成功、失败、权限不足等验收场景。',
+  why:'适合作为 AI 测试入门，因为产出容易检查、价值直接。'},
+ {id:'casegen',cat:'design',name:'测试用例生成',stage:'设计 / 测试',maturity:'成熟',role:'生成',
+  def:'根据需求、用户故事或接口说明自动生成测试点和测试用例草稿。',
+  ai:'生成正向、边界、异常和回归用例，并给出覆盖意图。',
+  human:'判断用例优先级，补充业务规则，删除不合理用例。',
+  example:'输入登录需求后，生成密码错误、锁定、验证码失败等用例。',
+  why:'见效快，是最容易让团队感知 AI 价值的起点。'},
+ {id:'boundary',cat:'design',name:'边界与异常路径生成',stage:'设计 / 测试',maturity:'可用',role:'生成',
+  def:'针对输入边界、异常状态和依赖失败生成测试路径。',
+  ai:'识别参数边界、空值、超长、并发、超时等异常组合。',
+  human:'确认哪些异常路径有业务意义，避免生成无价值组合爆炸。',
+  example:'金额字段自动生成 0、负数、最大值、小数位超限等场景。',
+  why:'能补足人工容易遗漏的异常场景，且结果可快速评审。'},
+ {id:'explore',cat:'design',name:'探索式测试线索推荐',stage:'测试',maturity:'可用',role:'推荐',
+  def:'基于历史缺陷、变更和模块风险，推荐探索式测试方向。',
+  ai:'生成 charter、启发式问题和值得探索的高风险区域。',
+  human:'依靠经验选择线索，执行探索并记录发现。',
+  example:'支付模块近期缺陷多，AI 推荐从优惠券叠加和退款链路探索。',
+  why:'能激活经验型测试，比“全量遍历”更适合复杂系统。'},
+ {id:'selfheal',cat:'exec',name:'自愈测试',stage:'测试',maturity:'可用',role:'修复',
+  def:'当页面元素或定位方式变化时，由 AI 尝试自动修正测试脚本。',
+  ai:'识别失效定位符，推荐新定位策略并生成修复建议。',
+  human:'确认修复没有改变断言语义，防止“修到能通过但测错对象”。',
+  example:'按钮 id 变化后，AI 改用可访问名称和邻近文本重新定位。',
+  why:'直接降低 UI 自动化维护成本，但需要强评审。'},
+ {id:'regression',cat:'exec',name:'智能回归选择',stage:'测试 / 发布',maturity:'可用',role:'推荐',
+  def:'根据代码变更、历史缺陷和用例关联，推荐本轮该跑哪些回归用例。',
+  ai:'缩小回归范围，给出高相关用例集合和遗漏风险提示。',
+  human:'结合发布风险决定是否扩大范围。',
+  example:'只改了订单状态机，AI 推荐订单、支付、退款相关回归集。',
+  why:'能减少等待时间，但必须控制漏测风险。'},
+ {id:'failure',cat:'diagnose',name:'失败归因',stage:'测试',maturity:'可用',role:'分析',
+  def:'自动分析测试失败原因，区分产品缺陷、脚本问题和环境问题。',
+  ai:'聚合报错、堆栈、日志和最近变更，给出可能原因排序。',
+  human:'确认根因并记录结论，避免误把脚本问题当产品缺陷。',
+  example:'接口超时被归因到测试环境数据库慢查询，而非业务功能缺陷。',
+  why:'能明显减少失败排查时间，适合作为诊断类能力入口。'},
+ {id:'defect',cat:'diagnose',name:'智能缺陷分析',stage:'测试 / 发布',maturity:'成熟',role:'分析',
+  def:'对缺陷进行去重、分类、优先级建议和趋势分析。',
+  ai:'识别重复缺陷，聚类相似问题，估算影响范围。',
+  human:'最终判断严重程度和修复优先级。',
+  example:'50 条崩溃日志被聚成 3 类根因，减少重复分派。',
+  why:'成熟度高，容易在已有缺陷流程中验证效果。'},
+ {id:'logs',cat:'diagnose',name:'日志异常分析',stage:'测试 / 运维',maturity:'可用',role:'分析',
+  def:'从大量日志中识别异常模式、关键报错和关联事件。',
+  ai:'提炼异常摘要，定位高频错误和时间线关联。',
+  human:'结合业务上下文确认是否是真实问题。',
+  example:'从压测日志中发现某接口 5xx 与连接池耗尽相关。',
+  why:'适合处理人工难以快速扫完的大体量日志。'},
+ {id:'report',cat:'insight',name:'测试报告摘要',stage:'测试 / 发布',maturity:'成熟',role:'总结',
+  def:'把测试执行结果压缩成面向决策的摘要。',
+  ai:'生成通过率、失败类型、风险点和待决策事项摘要。',
+  human:'确认措辞准确，补充 AI 不知道的业务风险。',
+  example:'把 20 页测试报告压缩成 1 页发布风险摘要。',
+  why:'低风险、高频、易展示，是团队沟通场景的好起点。'},
+ {id:'risk',cat:'insight',name:'质量风险摘要',stage:'发布 / 运维',maturity:'演进中',role:'预测',
+  def:'结合缺陷、变更和测试结果，输出当前版本的主要质量风险。',
+  ai:'汇总多源信号，给出风险等级和需要关注的范围。',
+  human:'做最终发布判断，并为高风险项安排验证或缓解。',
+  example:'AI 提示订单链路因近期改动多、回归失败集中而风险偏高。',
+  why:'价值高但成熟度较低，适合作为进阶尝试。'}
+];
 
-const QUALITY=[
- {id:'function',name:'功能',color:'#5B8DEF'},
- {id:'performance',name:'性能',color:'#E8913A'},
- {id:'security',name:'安全',color:'#E4665E'},
- {id:'compatibility',name:'兼容',color:'#B07CC6'},
- {id:'reliability',name:'可靠',color:'#3FA37A'},
- {id:'usability',name:'易用',color:'#D4576B'},
- {id:'efficiency',name:'效能',color:'#5B6FA8'},
- {id:'observability',name:'可观测',color:'#2BB6A8'}
-];
-const MATURITY={mature:{name:'成熟',color:'#3FA37A'},usable:{name:'可用',color:'#5B8DEF'},emerging:{name:'演进中',color:'#E8913A'},concept:{name:'概念',color:'#B07CC6'}};
-CONCEPTS.forEach(c=>{
-  const cal=CALIBRATION[c.id];
-  if(cal){if(cal.name)c.name=cal.name;c.quality=cal.quality;c.object=cal.object;c.method=cal.method;c.exec=cal.exec;c.asset=cal.asset;c.maturity=cal.maturity;c.decision=cal.decision;c.evidence=cal.evidence;c.reason=cal.reason;}
-  else{c.quality=['function'];c.object=['business'];c.method=['practice'];c.exec=['manual'];c.asset=['process'];c.maturity='mature';c.decision='keep';}
-});
-const byId={};CONCEPTS.forEach(c=>byId[c.id]=c);
-const qById=Object.fromEntries(QUALITY.map(q=>[q.id,q]));
-const domById=Object.fromEntries(DOMAINS.map(d=>[d.id,d]));
-const lifeById=Object.fromEntries(LIFECYCLE.map(l=>[l.id,l]));
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
-const S={focus:'root',q:'',ai:false};
-const active=()=>CONCEPTS.filter(c=>c.decision!=='merge');
-const isAI=c=>c.domain==='ai'||(c.exec||[]).includes('ai')||(c.tags||[]).includes('AI');
-const qColor=c=>qById[c.quality&&c.quality[0]]?qById[c.quality[0]].color:'#8B7CF6';
-const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const catById=Object.fromEntries(CATS.map(c=>[c.id,c]));
+const capById=Object.fromEntries(CAPS.map(c=>[c.id,c]));
+const stageIds=['hero','graph','detail','list'];
+const stageNames=['价值','图谱','详情','清单'];
+const params=new URLSearchParams(location.search);
+const initialStage=stageIds.includes(params.get('stage'))?params.get('stage'):'hero';
+const state={stage:initialStage,focus:null,current:params.get('cap')&&capById[params.get('cap')]?params.get('cap'):'casegen',selected:[]};
 
-function layout(count,radius,cx=500,cy=360){
-  return Array.from({length:count},(_,i)=>{const a=-Math.PI/2+i*Math.PI*2/Math.max(count,1);return {x:cx+radius*Math.cos(a),y:cy+radius*Math.sin(a),a};});
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800)}
+function renderProgress(){const current=stageIds.indexOf(state.stage);$('#progress').innerHTML=stageIds.map((id,i)=>'<div class="step '+(i===current?'on':'')+'"><span>'+(i+1)+'</span>'+stageNames[i]+'</div>').join('')}
+function showStage(name){
+  state.stage=name;
+  $$('.stage').forEach(s=>s.classList.remove('active'));
+  $('#stage-'+name).classList.add('active');
+  renderProgress();
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(name==='graph')renderGraph();
+  if(name==='list')renderList();
 }
-function edge(x1,y1,x2,y2,strong=false){return '<line class="edge'+(strong?' strong':'')+'" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"/>'}
-function rootNode(x,y){return '<g class="node root" data-focus="root"><circle class="halo" cx="'+x+'" cy="'+y+'" r="58" fill="#1d1d1f"/><circle cx="'+x+'" cy="'+y+'" r="43"/><text x="'+x+'" y="'+(y+5)+'">测试全景</text></g>'}
-function hubNode(q,x,y,count){return '<g class="node hub" data-hub="'+q.id+'"><circle class="halo" cx="'+x+'" cy="'+y+'" r="48" fill="'+q.color+'"/><circle cx="'+x+'" cy="'+y+'" r="31" fill="'+q.color+'"/><text x="'+x+'" y="'+(y+2)+'">'+q.name+'</text><text class="sub" x="'+x+'" y="'+(y+17)+'">'+count+'</text></g>'}
-function conceptNode(c,x,y,center=false){
-  const w=Math.max(86,c.name.length*13+24),h=center?34:28,color=qColor(c),mat=MATURITY[c.maturity]||MATURITY.mature;
-  return '<g class="node concept'+(S.ai&&isAI(c)?' ai':'')+'" data-c="'+c.id+'"><rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="10" stroke="'+color+'"/><text x="'+x+'" y="'+(y+4)+'">'+esc(c.name)+'</text><circle class="dot" cx="'+(x+w/2-7)+'" cy="'+(y-h/2+7)+'" r="4" fill="'+mat.color+'"/></g>';
-}
-function bindGraph(svg){
-  $$('[data-hub]',svg).forEach(el=>el.onclick=()=>{S.focus='hub:'+el.dataset.hub;render()});
-  $$('[data-c]',svg).forEach(el=>el.onclick=()=>{S.focus='concept:'+el.dataset.c;openDetail(el.dataset.c);render()});
-  $$('[data-focus]',svg).forEach(el=>el.onclick=()=>{S.focus='root';render()});
-}
-function render(){
-  const svg=$('#graph');let s='';
-  const concepts=active();
-  if(S.focus==='root'){
-    const hubs=QUALITY,pos=layout(hubs.length,205);
-    s+=rootNode(500,360);
-    hubs.forEach((q,i)=>{
-      const p=pos[i],list=concepts.filter(c=>(c.quality||[]).includes(q.id)).slice(0,3);
-      s+=edge(500,360,p.x,p.y,true)+hubNode(q,p.x,p.y,concepts.filter(c=>(c.quality||[]).includes(q.id)).length);
-      list.forEach((c,j)=>{
-        const span=Math.PI*2/hubs.length,base=-Math.PI/2+i*span,a=base+span*(j+1)/(list.length+1),x=500+335*Math.cos(a),y=360+335*Math.sin(a);
-        s+=edge(p.x,p.y,x,y)+conceptNode(c,x,y);
-      });
-    });
-    $('#tip').textContent='全景：8 个质量属性，每个领域展示 3 个代表名词';
-  }else if(S.focus.startsWith('hub:')){
-    const id=S.focus.slice(4),q=qById[id],list=concepts.filter(c=>(c.quality||[]).includes(id)),pos=layout(list.length,245);
-    s+=hubNode(q,500,360,list.length);
-    list.forEach((c,i)=>{const p=pos[i];s+=edge(500,360,p.x,p.y,true)+conceptNode(c,p.x,p.y)});
-    $('#tip').textContent=q.name+' 领域：共 '+list.length+' 个名词，点击名词看详情';
-  }else{
-    const id=S.focus.slice(8),c=byId[id],hub=qById[(c.quality||[])[0]],rels=(c.related||[]).map(r=>byId[r]).filter(x=>x&&x.decision!=='merge').slice(0,8),neighbors=[hub,...rels].filter(Boolean),pos=layout(neighbors.length,235);
-    s+=conceptNode(c,500,360,true);
-    neighbors.forEach((n,i)=>{const p=pos[i];s+=edge(500,360,p.x,p.y,true);s+=n.id===hub.id?hubNode(hub,p.x,p.y,0):conceptNode(n,p.x,p.y)});
-    $('#tip').textContent='已聚焦「'+c.name+'」：中心是当前名词，周围是相关名词与所属领域';
-  }
+function updateNav(){ $('#navCount').textContent=state.selected.length }
+function edge(x1,y1,x2,y2,hot){return '<line class="edge'+(hot?' hot':'')+'" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(hot?'#5b8def':'#d0d0d8')+'"/>'}
+function renderGraph(){
+  const svg=$('#graph'),cx=500,cy=320,R1=175,R2=300;
+  let s='',positions={};
+  CATS.forEach((cat,i)=>{
+    const a=-Math.PI/2+i*Math.PI*2/CATS.length;
+    positions[cat.id]={x:cx+R1*Math.cos(a),y:cy+R1*Math.sin(a),a};
+  });
+  CAPS.forEach(cap=>{
+    const base=positions[cap.cat],list=CAPS.filter(c=>c.cat===cap.cat),j=list.findIndex(c=>c.id===cap.id),span=.30;
+    const a=base.a+(j-(list.length-1)/2)*span;
+    positions[cap.id]={x:Math.max(90,Math.min(910,cx+R2*Math.cos(a))),y:Math.max(36,Math.min(604,cy+R2*Math.sin(a))),a};
+  });
+  s+=edge(cx,cy,positions.strategy.x,positions.strategy.y,false);
+  CATS.forEach(cat=>{const p=positions[cat.id],active=!state.focus||state.focus===cat.id;
+    s+='<g class="hub '+(active?'':'dim')+'" data-cat="'+cat.id+'"><circle cx="'+p.x+'" cy="'+p.y+'" r="31" fill="'+cat.color+'"/><text x="'+p.x+'" y="'+(p.y-1)+'">'+cat.short+'</text><text class="count" x="'+p.x+'" y="'+(p.y+14)+'">'+CAPS.filter(c=>c.cat===cat.id).length+' 个</text></g>';
+  });
+  CAPS.forEach(cap=>{
+    const p=positions[cap.id],c=catById[cap.cat],active=!state.focus||state.focus===cap.cat,w=Math.max(86,cap.name.length*12+22),sel=state.selected.includes(cap.id);
+    s+=edge(positions[cap.cat].x,positions[cap.cat].y,p.x,p.y,active&&state.focus===cap.cat);
+    s+='<g class="cap '+(active?'':'dim')+'" data-cap="'+cap.id+'"><rect x="'+(p.x-w/2)+'" y="'+(p.y-14)+'" width="'+w+'" height="28" rx="10" stroke="'+c.color+'"/><text x="'+p.x+'" y="'+(p.y+4)+'">'+cap.name+'</text>'+(sel?'<circle class="check" cx="'+(p.x+w/2-8)+'" cy="'+(p.y-14+8)+'" r="4"/>':'')+'</g>';
+  });
+  s+='<g><circle cx="'+cx+'" cy="'+cy+'" r="47" fill="#1d1d1f"/><text x="'+cx+'" y="'+(cy-3)+'" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">AI 测试</text><text x="'+cx+'" y="'+(cy+16)+'" fill="#fff" font-size="10" text-anchor="middle" opacity=".8">能力全景</text></g>';
   svg.innerHTML=s;
-  if(S.ai)$$('.concept:not(.ai)',svg).forEach(el=>el.classList.add('dim'));
-  bindGraph(svg);
-  const crumb=[['测试全景','root']];
-  if(S.focus.startsWith('hub:')){const q=qById[S.focus.slice(4)];crumb.push([q.name,'hub:'+q.id]);}
-  if(S.focus.startsWith('concept:')){const c=byId[S.focus.slice(8)];crumb.push([c.name,'concept:'+c.id]);}
-  $('#crumb').innerHTML=crumb.map((x,i)=>(i?'<span>›</span>':'')+'<button data-go="'+x[1]+'">'+esc(x[0])+'</button>').join('');
-  $$('[data-go]').forEach(b=>b.onclick=()=>{S.focus=b.dataset.go;render()});
-  $('#count').textContent='当前 '+concepts.length+' 个有效名词';
+  $('#focusText').textContent=state.focus?catById[state.focus].name:'全部能力';
+  $('#focusBadge').textContent=state.focus?catById[state.focus].name+' · '+CAPS.filter(c=>c.cat===state.focus).length+' 个能力':'5 类能力 · 12 个核心能力点';
+  $$('[data-cat]',svg).forEach(el=>el.onclick=()=>{state.focus=state.focus===el.dataset.cat?null:el.dataset.cat;renderGraph()});
+  $$('[data-cap]',svg).forEach(el=>el.onclick=()=>openDetail(el.dataset.cap));
 }
+function renderLegend(){$('#legend').innerHTML=CATS.map(c=>'<span><i style="background:'+c.color+'"></i>'+c.short+'</span>').join('')}
 function openDetail(id){
-  const c=byId[id];if(!c)return;
-  const d=domById[c.domain]||{name:'未知',color:'#888'};
-  $('#drhead').innerHTML='<button class="drclose" id="dclose">✕</button><span class="badge"><i style="background:'+d.color+'"></i>旧领域：'+d.name+'</span><span class="badge">成熟度：'+(MATURITY[c.maturity]||MATURITY.mature).name+'</span><div class="drtitle">'+esc(c.name)+'</div><div class="dren">'+esc(c.en)+'</div>';
-  $('#drbody').innerHTML=
-   '<div class="sec"><h4>定义</h4><div class="def">'+esc(c.def)+'</div></div>'+
-   '<div class="sec"><h4>生命周期</h4><div class="tags">'+c.lifecycle.map(l=>'<span class="tag">'+lifeById[l].name+'</span>').join('')+'</div></div>'+
-   '<div class="sec"><h4>工具</h4><div class="tags">'+c.tools.map(t=>'<span class="tag">'+esc(t)+'</span>').join('')+'</div></div>'+
-   '<div class="sec"><h4>角色 / 目标</h4><div class="kv"><b>角色</b><span>'+esc(c.role)+'</span></div><div class="kv"><b>目标</b><span>'+esc(c.goal)+'</span></div></div>'+
-   '<div class="sec"><h4>相关名词</h4><div class="tags">'+((c.related||[]).filter(r=>byId[r]&&byId[r].decision!=='merge').map(r=>'<button class="tag" data-rel="'+r+'">'+esc(byId[r].name)+'</button>').join('')||'—')+'</div></div>'+
-   '<div class="sec"><h4>专家校准</h4><div class="mapping">'+esc(c.reason||'—')+'<br>证据：'+esc(c.evidence||'—')+'</div></div>';
-  $('#drawer').classList.add('open');$('#mask').classList.add('open');
-  $('#dclose').onclick=closeDetail;
-  $$('[data-rel]').forEach(b=>b.onclick=()=>{if(byId[b.dataset.rel]){S.focus='concept:'+b.dataset.rel;openDetail(b.dataset.rel);render();}});
+  state.current=id;const c=capById[id],cat=catById[c.cat];
+  $('#detailBadge').textContent=cat.name;$('#detailBadge').style.background=cat.color;
+  $('#detailTitle').textContent=c.name;$('#detailDef').textContent=c.def;
+  $('#detailAI').textContent=c.ai;$('#detailHuman').textContent=c.human;$('#detailExample').textContent=c.example;$('#detailWhy').textContent=c.why;
+  $('#detailStage').textContent=c.stage;$('#detailMaturity').textContent=c.maturity;$('#detailRole').textContent=c.role;
+  updateAddBtn();showStage('detail');
 }
-function closeDetail(){$('#drawer').classList.remove('open');$('#mask').classList.remove('open')}
-$('#reset').onclick=()=>{S.focus='root';render()};
-$('#ai').onclick=()=>{S.ai=!S.ai;$('#ai').classList.toggle('on',S.ai);render()};
-$('#q').onkeydown=e=>{if(e.key==='Enter'){const v=$('#q').value.trim().toLowerCase();const c=active().find(x=>x.name.toLowerCase().includes(v)||x.en.toLowerCase().includes(v));if(c){S.focus='concept:'+c.id;openDetail(c.id);render();}}};
-$('#mask').onclick=closeDetail;
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail()});
-$('#legend').innerHTML=QUALITY.map(q=>'<span><i style="background:'+q.color+'"></i>'+q.name+'</span>').join('')+Object.entries(MATURITY).map(([k,v])=>'<span><i style="background:'+v.color+'"></i>'+v.name+'</span>').join('');
-render();
+function updateAddBtn(){$('#addBtn').textContent=state.selected.includes(state.current)?'从清单移出':'加入优先清单'}
+function toggleSelected(){
+  const id=state.current;
+  if(state.selected.includes(id)){state.selected=state.selected.filter(x=>x!==id);toast('已从清单移出')}
+  else{if(state.selected.length>=3){toast('最多选择 3 个能力');return}state.selected.push(id);toast('已加入优先清单')}
+  updateNav();updateAddBtn();
+}
+function renderList(){
+  const slots=$('#slots');
+  slots.innerHTML=[0,1,2].map(i=>{
+    const id=state.selected[i],c=id?capById[id]:null;
+    return '<div class="slot '+(c?'filled':'')+'"><div class="num">0'+(i+1)+'</div>'+(c?'<h3>'+c.name+'</h3><p><b>'+c.stage+'</b> · '+c.why+'</p><button data-remove="'+c.id+'">移出</button>':'<h3>待选择</h3><p>回到图谱挑一个你想先尝试的能力。</p>')+'</div>';
+  }).join('');
+  $$('[data-remove]').forEach(b=>b.onclick=()=>{state.selected=state.selected.filter(x=>x!==b.dataset.remove);renderList();updateNav()});
+  const lines=['我的 AI 测试优先尝试清单',''];
+  if(!state.selected.length)lines.push('尚未选择能力。');
+  state.selected.forEach((id,i)=>{const c=capById[id];lines.push((i+1)+'. '+c.name,'   阶段：'+c.stage,'   为什么先试：'+c.why,'')});
+  $('#listText').value=lines.join('\n');
+}
+function recommend(){state.selected=['casegen','failure','report'];updateNav();renderList();toast('已使用推荐组合')}
+function copyList(){
+  const text=$('#listText').value;
+  navigator.clipboard?.writeText(text).then(()=>toast('清单已复制')).catch(()=>{$('#listText').select();document.execCommand('copy');toast('清单已复制')});
+}
+
+$('#startBtn').onclick=()=>showStage('graph');
+$('#heroListBtn').onclick=()=>showStage('list');
+$('#navList').onclick=()=>showStage('list');
+$('#graphBack').onclick=()=>showStage('hero');
+$('#graphList').onclick=()=>showStage('list');
+$('#detailBack').onclick=()=>showStage('graph');
+$('#listBack').onclick=()=>showStage('graph');
+$('#clearFocus').onclick=()=>{state.focus=null;renderGraph()};
+$('#addBtn').onclick=toggleSelected;
+$('#nextBtn').onclick=()=>{const i=CAPS.findIndex(c=>c.id===state.current);openDetail(CAPS[(i+1)%CAPS.length].id)};
+$('#recommendBtn').onclick=recommend;
+$('#copyBtn').onclick=copyList;
+
+renderLegend();updateNav();
+if(initialStage==='detail')openDetail(state.current);else showStage(initialStage);
 </script>
 </body>
 </html>
