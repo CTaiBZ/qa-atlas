@@ -5,24 +5,24 @@
 | 更新日期 | 文档 | 职责 | 状态 |
 |---|---|---|---|
 | 2026-12-04 | `QA-OWNER-ROLE-VIEW.md` | 角色视角方案：测试质量 Owner 画像、机会-方案树、7 天上手路径、指标与分阶段落地 | **方案稿 / 未落地** |
-| 2026-12-04 | `AI-CAPABILITY-RESEARCH.md` | 能力分类与论据：六阶段、A/B/C 口径细化、B/C 与 Top3 推导关系、14 项能力映射 | 现行 |
-| 2026-12-04 | `VISUAL-REVIEW-qa-atlas.md` | 视觉评审：A/B 决策、定稿增强、本轮证据迁移复评与验收 | 现行 |
-| 2026-12-04 | `REQUIREMENT-ANALYSIS.md` | 需求分析：用户问题、主链路、功能优先级、新增验收标准 | 现行 |
-| 2026-12-04 | `PRD-ai-test-capability-atlas.md` | 产品需求：目标、用户、功能范围、方案区与证据悬停提示定义 | 现行 |
-| 2026-12-04 | `DEMO-PLAN-ai-test-capability-atlas.md` | Demo 叙事、首页降噪与详情阅读链、演示脚本、完成标准 | 现行 |
+| 2026-12-04 | `AI-CAPABILITY-RESEARCH.md` | 能力分类与论据：ISTQB CTFL v4.0 依据、STLC 贯穿 SDLC 关系、A/B/C 口径、14 项能力新归属 | 现行 |
+| 2026-12-04 | `VISUAL-REVIEW-qa-atlas.md` | 视觉评审：A/B 决策、定稿增强、八轮复评（ISTQB 主轴与关系矩阵）与验收 | 现行 |
+| 2026-12-04 | `REQUIREMENT-ANALYSIS.md` | 需求分析：用户问题、主链路、功能优先级、矩阵与 tips 验收标准 | 现行 |
+| 2026-12-04 | `PRD-ai-test-capability-atlas.md` | 产品需求：目标、用户、ISTQB 主轴与关系矩阵、功能范围与证据悬停提示定义 | 现行 |
+| 2026-12-04 | `DEMO-PLAN-ai-test-capability-atlas.md` | Demo 叙事、关系矩阵演示点、首页降噪与详情阅读链、演示脚本、完成标准 | 现行 |
 | 2026-12-04 | `METRICS-ai-test-capability-atlas.md` | 北极星指标、输入/护栏指标、事件建议、验证实验 | 现行 |
 | 2026-12-04 | `OUTCOME-ROADMAP-ai-test-capability-atlas.md` | 结果导向路线图：研究→验证→定稿→上线 | 现行 |
 
 ## 阅读顺序建议
 
 1. `REQUIREMENT-ANALYSIS.md` — 先看为什么做、做什么、不做什么。
-2. `AI-CAPABILITY-RESEARCH.md` — 看能力分类依据与证据口径。
+2. `AI-CAPABILITY-RESEARCH.md` — 看 ISTQB 依据、STLC 贯穿 SDLC 关系与证据口径。
 3. `PRD-ai-test-capability-atlas.md` — 看产品定义与功能范围。
-4. `VISUAL-REVIEW-qa-atlas.md` — 看视觉决策、定稿与本轮证据迁移复评。
+4. `VISUAL-REVIEW-qa-atlas.md` — 看视觉决策、定稿与第八轮 ISTQB 主轴复评。
 5. `DEMO-PLAN-ai-test-capability-atlas.md` — 看 Demo 叙事与演示脚本。
 6. `METRICS-ai-test-capability-atlas.md` — 看如何衡量成功。
 7. `OUTCOME-ROADMAP-ai-test-capability-atlas.md` — 看阶段路径。
-8. `QA-OWNER-ROLE-VIEW.md` — 看生命周期之上的角色视角提案（尚未落地）。
+8. `QA-OWNER-ROLE-VIEW.md` — 看 ISTQB 测试过程主轴之上的角色视角提案（尚未落地）。
 
 ## 为什么不做合并
 
@@ -32,6 +32,7 @@
 
 | 日期 | 变更 |
 |---|---|
+| 2026-12-04 | **结构性变更**：图谱主轴由 SDLC 生命周期重构为 ISTQB CTFL v4.0 测试过程六阶段；14 项能力重新归属；新增 SDLC × STLC 关系矩阵（6×6 热力格 + 贯穿行）直观表达 STLC 贯穿 SDLC；Boehm 图注明确为 SDLC 成本视角；首页节点 tips 去掉证据摘要只留定义，证据入口仅在详情抽屉；同步 8 份文档与第八轮视觉复评。 |
 | 2026-12-04 | Hero 装饰图换为 Boehm 1981 权威修复成本曲线（六阶段 1×→100×），加宽容器解决截断；同步 Demo/视觉评审。 |
 | 2026-12-04 | 首屏文案与 SVG 补全：Hero 装饰图补「编码/发布」至 6 阶段；lead 拆句优化排版；顶部 pill 改 `6 阶段 · 14 能力`、eyebrow 改引导语；统一固定文案术语。 |
 | 2026-12-04 | 详情头部重排 + 首页/详情浅色质感升级：删除顶部导航，成熟度/AI 角色移到固定头部右侧并与首页标签一致，证据精简为分级名称；首页 Hero、轨道、节点与详情抽屉整体质感升级。 |

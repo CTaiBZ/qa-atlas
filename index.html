@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="以软件生命周期为主轴的 AI 测试能力图谱，一屏看清 AI 在各阶段对测试的影响。">
-<title>AI 测试能力图谱 · 软件生命周期视角</title>
+<meta name="description" content="以 ISTQB 测试过程为主轴的 AI 测试能力图谱，一屏看清 AI 在测试全过程中的作用，以及测试活动如何贯穿软件生命周期。">
+<title>AI 测试能力图谱 · ISTQB 测试过程视角</title>
 <style>
 :root{
   --bg:#F7F7F8;--surface:#FFF;--ink:#111114;--sub:#6E6E73;--faint:#A1A1A6;
@@ -76,6 +76,41 @@ h1{font-size:35px;font-weight:680;letter-spacing:-.042em;line-height:1.16;margin
 .maphead .title::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(91,141,239,.14)}
 .maphead .hint{font-size:10px;color:var(--faint)}
 
+/* SDLC × STLC 关系矩阵 */
+.relation-matrix{position:relative;border:.5px solid var(--line-soft);border-radius:14px;background:linear-gradient(150deg,rgba(247,247,250,.92),rgba(255,255,255,.72));padding:14px 14px 12px;margin-bottom:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.rm-title{display:flex;align-items:baseline;gap:10px;margin-bottom:11px;flex-wrap:wrap}
+.rm-title-main{font-size:11.5px;font-weight:650;color:var(--ink)}
+.rm-title-sub{font-size:9px;color:var(--faint);letter-spacing:.05em}
+.rm-title-sub::before{content:"";display:inline-block;width:14px;height:1px;background:var(--faint);vertical-align:middle;margin-right:6px}
+.rm-scroll{overflow-x:auto;padding-bottom:2px}
+.rm-grid{display:grid;grid-template-columns:104px repeat(6,minmax(78px,1fr));gap:5px;min-width:620px;align-items:center}
+.rm-corner{font-size:8.5px;color:var(--faint);line-height:1.5;letter-spacing:.02em;display:flex;flex-direction:column;justify-content:center}
+.rm-corner b{font-size:9px;color:var(--sub);font-weight:650}
+.rm-colhead{text-align:center;font-size:10px;font-weight:600;color:var(--sub);padding-bottom:2px}
+.rm-rowhead{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:600;color:var(--ink);white-space:nowrap}
+.rm-rowhead::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sc);flex:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--sc) 14%,transparent)}
+.rm-cell{height:26px;border-radius:6px;display:grid;place-items:center;transition:transform .14s,filter .14s,box-shadow .14s;cursor:help}
+.rm-cell.lv2{background:color-mix(in srgb,var(--sc) 82%,#fff);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 6px color-mix(in srgb,var(--sc) 24%,transparent)}
+.rm-cell.lv2::after{content:"";width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.rm-cell.lv1{background:color-mix(in srgb,var(--sc) 26%,#fff)}
+.rm-cell.lv1::after{content:"";width:5px;height:5px;border-radius:50%;background:color-mix(in srgb,var(--sc) 70%,#fff)}
+.rm-cell.lv0{background:rgba(17,17,20,.035)}
+.rm-cell.lv0::after{content:"";width:8px;height:1px;background:color-mix(in srgb,var(--sc) 22%,transparent);opacity:.7}
+.rm-cell:hover{transform:translateY(-1px) scale(1.04);filter:saturate(1.1) brightness(.97);box-shadow:0 3px 10px color-mix(in srgb,var(--sc) 32%,transparent);z-index:2}
+.rm-monitor-head{display:flex;align-items:center;gap:5px;font-size:9.5px;font-weight:650;color:var(--ink);white-space:nowrap}
+.rm-monitor-head::before{content:"";width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#5B8DEF,#2BB6A8);flex:none}
+.rm-monitor-band{grid-column:2/-1;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(90deg,#5B8DEF,#8B7CF6,#2BB6A8,#E8913A,#D4576B,#4A90D9);color:#fff;font-size:9.5px;font-weight:600;letter-spacing:.02em;box-shadow:0 2px 8px rgba(91,141,239,.2);position:relative;overflow:hidden}
+.rm-monitor-band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transform:translateX(-100%);animation:flowshine 5s linear infinite}
+.rm-monitor-band span{position:relative;z-index:1}
+.rm-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:9px;color:var(--sub)}
+.rm-legend span{display:inline-flex;align-items:center;gap:5px}
+.rm-legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.rm-legend .lg2{background:#5B8DEF;box-shadow:inset 0 0 0 3px rgba(255,255,255,.55)}
+.rm-legend .lg1{background:#B9CFF6}
+.rm-legend .lg0{background:#EEE;position:relative}
+.rm-legend .lg0::after{content:"";position:absolute;left:2px;right:2px;top:5px;height:1px;background:#B9BBC2}
+.rm-legend .lgm{background:linear-gradient(90deg,#5B8DEF,#2BB6A8)}
+
 /* 生命周期轨道 */
 .flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;position:relative}
 .track{position:absolute;left:6%;right:6%;top:19px;height:3px;border-radius:3px;background:linear-gradient(90deg,#5B8DEF,#8B7CF6,#2BB6A8,#E8913A,#D4576B,#4A90D9);opacity:.9;z-index:0;box-shadow:0 0 14px rgba(91,141,239,.32);overflow:hidden}
@@ -89,6 +124,8 @@ h1{font-size:35px;font-weight:680;letter-spacing:-.042em;line-height:1.16;margin
 .stagenum::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid color-mix(in srgb,var(--sc) 18%,transparent);pointer-events:none}
 .stagename{font-size:13px;font-weight:680;margin-top:10px;letter-spacing:-.01em}
 .stageimpact{font-size:9.5px;color:var(--sub);margin-top:3px;line-height:1.5;min-height:28px;padding:0 4px}
+.stagecontext{font-size:8.5px;color:var(--faint);margin-top:5px;padding:0 4px;letter-spacing:.01em}
+.stagecontext b{font-weight:650;color:var(--sub)}
 .nodes{display:flex;flex-direction:column;gap:8px;margin-top:4px}
 .node{width:100%;text-align:left;border:1px solid rgba(255,255,255,.9);border-radius:12px;padding:10px 11px 9px;background:linear-gradient(150deg,rgba(255,255,255,.96) 28%,color-mix(in srgb,var(--sc) 5%,#fff));transition:transform .2s cubic-bezier(.22,.61,.36,1),box-shadow .2s,border-color .2s;position:relative;overflow:visible;box-shadow:var(--shadow-sm),inset 0 1px 0 rgba(255,255,255,.95)}
 .node::before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--sc),color-mix(in srgb,var(--sc) 45%,#fff));box-shadow:0 0 8px color-mix(in srgb,var(--sc) 30%,transparent)}
@@ -209,7 +246,7 @@ h1{font-size:35px;font-weight:680;letter-spacing:-.042em;line-height:1.16;margin
 <body>
 <header>
   <div class="logo">AI</div>
-  <div class="brand">AI 测试能力图谱 <small>软件生命周期视角</small></div>
+  <div class="brand">AI 测试能力图谱 <small>ISTQB 测试过程视角</small></div>
   <div class="spacer"></div>
   <span class="abpill">6 阶段 · 14 能力</span>
 </header>
@@ -217,11 +254,11 @@ h1{font-size:35px;font-weight:680;letter-spacing:-.042em;line-height:1.16;margin
 <main class="wrap">
   <section class="hero">
     <div class="hero-l">
-      <div class="eyebrow">从需求到运维 · 看见 AI 如何改变测试</div>
-      <h1>AI 在软件生命周期中，如何改变测试</h1>
-      <p class="lead">沿需求 → 设计 → 编码 → 测试 → 发布 → 运维，一屏看清各阶段 AI 对测试的影响。<br>点击能力节点，查看 AI 做什么、人做什么、成熟度如何。</p>
+      <div class="eyebrow">测试活动贯穿软件生命周期 · ISTQB 测试过程视角</div>
+      <h1>AI 在测试全过程中，如何改变质量工作</h1>
+      <p class="lead">以 ISTQB 测试过程为主轴，看清 AI 在计划、分析、设计、实现、执行、完成各阶段的作用，以及这些测试活动如何贯穿 SDLC。<br>点击能力节点，查看 AI 做什么、人做什么、成熟度与证据依据。</p>
       <div class="stats">
-        <div class="stat" style="--sc:#5B8DEF"><b>6</b><span>生命周期阶段</span></div>
+        <div class="stat" style="--sc:#5B8DEF"><b>6</b><span>ISTQB 测试阶段</span></div>
         <div class="stat" style="--sc:#2BB6A8"><b>14</b><span>AI 测试能力</span></div>
         <div class="stat" style="--sc:#8B7CF6"><b>6</b><span>AI 角色类型</span></div>
       </div>
@@ -249,7 +286,7 @@ h1{font-size:35px;font-weight:680;letter-spacing:-.042em;line-height:1.16;margin
           <text x="206" y="111">测试</text><text x="266" y="80">发布</text><text x="318" y="42">运维</text>
         </g>
       </svg>
-      <p class="art-caption">问题发现越晚，修复成本越高（1× → 5× → 20× → 100×）</p>
+      <p class="art-caption">按 SDLC 阶段，问题发现越晚，修复成本越高（1× → 5× → 20× → 100×）</p>
     </div>
   </section>
 
@@ -267,8 +304,21 @@ h1{font-size:35px;font-weight:680;letter-spacing:-.042em;line-height:1.16;margin
 
   <section class="mapwrap">
     <div class="maphead">
-      <div class="title">生命周期 × AI 测试影响图</div>
-      <div class="hint">横轴为软件生命周期 · 节点为 AI 测试能力 · 悬停看简介，点击展开详情</div>
+      <div class="title">ISTQB 测试过程 × AI 能力图</div>
+      <div class="hint">纵看 ISTQB 测试阶段，横看 SDLC 软件生命周期 · 点击节点查看详情</div>
+    </div>
+    <div class="relation-matrix" aria-label="SDLC 与 STLC 关系矩阵">
+      <div class="rm-title">
+        <span class="rm-title-main">测试活动贯穿软件生命周期</span>
+        <span class="rm-title-sub">SDLC × STLC 关系矩阵</span>
+      </div>
+      <div class="rm-scroll"><div class="rm-grid" id="relationGrid"></div></div>
+      <div class="rm-legend">
+        <span><i class="lg2"></i>主要发生</span>
+        <span><i class="lg1"></i>参与 / 支持</span>
+        <span><i class="lg0"></i>无直接活动</span>
+        <span><i class="lgm"></i>测试监控与控制 · 贯穿全程</span>
+      </div>
     </div>
     <div class="flow" id="flow"><div class="track"></div></div>
     <div class="empty" id="empty" hidden>
@@ -326,28 +376,28 @@ h1{font-size:35px;font-weight:680;letter-spacing:-.042em;line-height:1.16;margin
 
 <script>
 const STAGES=[
- {id:'req',name:'需求',color:'#5B8DEF',bg:'rgba(91,141,239,.10)',impact:'让需求更可测',evidence:'ISTQB CT-GenAI 明确覆盖需求分析；行业实践支持 LLM 理解需求并生成验证要点。',level:'A'},
- {id:'design',name:'设计',color:'#8B7CF6',bg:'rgba(139,124,246,.10)',impact:'把测试设计做出来',evidence:'CT-GenAI 明确覆盖测试设计；AI 用例与测试数据生成已产品化。',level:'A'},
- {id:'code',name:'编码',color:'#2BB6A8',bg:'rgba(43,182,168,.10)',impact:'让测试更早介入',evidence:'Shift-left 行业定义支持代码/集成早期测试；具体 AI 映射为内部推演。',level:'B'},
- {id:'test',name:'测试',color:'#E8913A',bg:'rgba(232,145,58,.10)',impact:'执行更快、诊断更准',evidence:'CT-GenAI 明确覆盖自动化与报告；自愈、缺陷聚类、日志分析为主流工具能力。',level:'A'},
- {id:'release',name:'发布',color:'#D4576B',bg:'rgba(212,87,107,.10)',impact:'给发布一个判断依据',evidence:'Shift-right 灰度/受控发布实践；风险摘要为内部归纳。',level:'B'},
- {id:'ops',name:'运维',color:'#4A90D9',bg:'rgba(74,144,217,.10)',impact:'线上反馈回到测试',evidence:'CT-GenAI 明确覆盖持续改进与 LLMOps；生产监控为成熟行业实践。',level:'A'}
+ {id:'testplan',name:'测试计划',color:'#5B8DEF',bg:'rgba(91,141,239,.10)',impact:'确定测试范围与资源',evidence:'ISTQB CTFL v4.0 测试过程：测试计划贯穿全程，明确目标、范围与资源。',level:'A'},
+ {id:'testanalysis',name:'测试分析',color:'#8B7CF6',bg:'rgba(139,124,246,.10)',impact:'识别测试条件',evidence:'ISTQB CTFL v4.0 测试过程：基于需求与设计识别测试条件。',level:'A'},
+ {id:'testdesign',name:'测试设计',color:'#2BB6A8',bg:'rgba(43,182,168,.10)',impact:'设计测试用例',evidence:'ISTQB CT-AI 明确覆盖 AI 辅助测试设计。',level:'A'},
+ {id:'testimpl',name:'测试实现',color:'#E8913A',bg:'rgba(232,145,58,.10)',impact:'准备运行条件与测试数据',evidence:'ISTQB CTFL v4.0 测试过程：实现测试用例与测试环境。',level:'B'},
+ {id:'testexec',name:'测试执行',color:'#D4576B',bg:'rgba(212,87,107,.10)',impact:'执行用例并记录结果',evidence:'ISTQB CT-AI 覆盖自动化执行与结果评估。',level:'A'},
+ {id:'testclosure',name:'测试完成',color:'#4A90D9',bg:'rgba(74,144,217,.10)',impact:'总结经验与归档产物',evidence:'ISTQB CTFL v4.0 测试过程：收尾、归档与经验总结。',level:'A'}
 ];
 const CAPS=[
- {id:'ambiguity',stage:'req',name:'需求歧义识别',role:'分析',maturity:'可用',level:'A',def:'用 AI 找出需求里不清楚、前后矛盾或缺少验收条件的地方。',ai:'扫描需求文本，标出模糊词、缺失条件和潜在冲突，生成待澄清问题。',human:'判断哪些歧义真正影响测试，补充业务背景并推动澄清。',example:'“系统应快速响应”被标为模糊，建议改为“95% 请求在 2 秒内返回”。',tip:'先让 AI 标出可疑点，再由人筛选高影响项；不要直接把 AI 问题当成需求结论。',keywords:['需求','歧义','模糊','澄清'],related:['acceptance']},
- {id:'acceptance',stage:'req',name:'验收标准生成',role:'生成',maturity:'成熟',level:'A',def:'把用户故事或需求描述转成可验证的验收标准。',ai:'草拟 Given-When-Then 或条目式验收标准，并补上边界条件。',human:'评审是否符合业务规则，删掉不准确或过度推断内容。',example:'“支持企业登录”被转成 SSO 成功、失败、权限不足等验收场景。',tip:'把需求原文和已有验收标准一起给 AI，产出更贴合团队格式。',keywords:['验收','AC','用户故事','需求'],related:['ambiguity','casegen']},
- {id:'casegen',stage:'design',name:'测试用例生成',role:'生成',maturity:'成熟',level:'A',def:'根据需求、用户故事或接口说明生成测试点和用例草稿。',ai:'生成正向、边界、异常与回归用例，并给出覆盖意图。',human:'判断优先级，补充业务规则，删除不合理用例。',example:'输入登录需求后，生成密码错误、账号锁定、验证码失败等用例。',tip:'提供越完整上下文（需求+接口+历史缺陷），生成质量越高；务必人工评审。',keywords:['用例','测试用例','生成','覆盖'],related:['boundary','testdata']},
- {id:'boundary',stage:'design',name:'边界与异常路径生成',role:'生成',maturity:'可用',level:'A',def:'针对输入边界、异常状态和依赖失败生成测试路径。',ai:'识别参数边界、空值、超长、并发、超时等异常组合。',human:'确认哪些异常路径有业务意义，避免组合爆炸。',example:'金额字段自动生成 0、负数、最大值、小数位超限等场景。',tip:'限定字段和依赖范围再生成，重点评审与业务规则冲突的异常项。',keywords:['边界','异常','空值','并发'],related:['casegen','explore']},
- {id:'testdata',stage:'design',name:'测试数据生成',role:'生成',maturity:'可用',level:'B',def:'根据字段规则和约束生成合法值与非法值数据集。',ai:'依据字段类型、格式和依赖关系构造数据集。',human:'确认数据符合业务规则与合规要求。',example:'为身份证字段生成合法号码、校验位错误、格式错误等多组数据。',tip:'涉及个人信息只用脱敏或合成数据；先小批量验证格式。',keywords:['测试数据','造数','脱敏','字段'],related:['casegen','boundary']},
- {id:'explore',stage:'design',name:'探索式测试线索推荐',role:'推荐',maturity:'演进中',level:'B',def:'基于历史缺陷和变更，推荐值得探索的方向和启发式问题。',ai:'生成探索 charter、启发式问题和高风险区域。',human:'依靠经验选择线索，执行探索并记录发现。',example:'支付模块近期缺陷多，AI 推荐从优惠券叠加和退款链路探索。',tip:'当作“灵感来源”而非测试结论；结合模块历史与变更记录使用。',keywords:['探索式','charter','启发式','线索'],related:['boundary','risk']},
- {id:'change',stage:'code',name:'变更影响分析',role:'分析',maturity:'演进中',level:'C',def:'根据代码变更识别潜在受影响的功能与测试范围。',ai:'解析 diff、依赖关系和历史缺陷，给出可能影响点。',human:'结合架构知识确认影响范围，决定是否加测。',example:'订单状态机改动后，AI 提示支付回调和退款链路可能受影响。',tip:'证据等级较低，作为辅助判断；关键发布仍需人工架构评审。',keywords:['变更','diff','影响','依赖'],related:['regression']},
- {id:'regression',stage:'code',name:'智能回归选择',role:'推荐',maturity:'可用',level:'B',def:'根据变更和历史缺陷推荐本轮该跑哪些回归用例。',ai:'缩小回归范围，给出高相关用例集合和遗漏风险提示。',human:'结合发布风险决定是否扩大范围。',example:'只改了订单状态机，AI 推荐订单、支付、退款相关回归集。',tip:'高风险发布不要只信推荐结果；保留一条全量回归作为安全网。',keywords:['回归','选择','变更','范围'],related:['change','selfheal']},
- {id:'selfheal',stage:'test',name:'自愈测试',role:'修复',maturity:'可用',level:'B',def:'页面元素变化时，由 AI 尝试自动修正测试脚本定位。',ai:'识别失效定位符，推荐新定位策略并生成修复建议。',human:'确认修复没有改变断言语义。',example:'按钮 id 变化后，AI 改用可访问名称和邻近文本重新定位。',tip:'务必人工评审每次自动修复，核对断言是否仍指向同一业务对象。',keywords:['自愈','定位符','UI 自动化','脚本'],related:['regression']},
- {id:'failure',stage:'test',name:'失败归因',role:'分析',maturity:'可用',level:'B',def:'分析测试失败原因，区分产品缺陷、脚本问题和环境问题。',ai:'聚合报错、堆栈、日志和最近变更，给出原因排序。',human:'确认根因并记录结论，避免误判。',example:'接口超时被归因到测试环境数据库慢查询，而非业务缺陷。',tip:'把最近变更记录一起提供给 AI，能显著提升归因准确率。',keywords:['失败','归因','排查','根因'],related:['defect','logs']},
- {id:'defect',stage:'test',name:'智能缺陷分析',role:'分析',maturity:'成熟',level:'B',def:'对缺陷进行去重、分类、优先级建议和趋势分析。',ai:'识别重复缺陷，聚类相似问题，估算影响范围。',human:'最终判断严重程度和修复优先级。',example:'50 条崩溃日志被聚成 3 类根因，减少重复分派。',tip:'先用历史缺陷校准聚类口径，再逐步扩大范围。',keywords:['缺陷','去重','分类','聚类'],related:['failure','logs']},
- {id:'report',stage:'release',name:'测试报告摘要',role:'总结',maturity:'成熟',level:'A',def:'把测试执行结果压缩成面向决策的摘要。',ai:'生成通过率、失败类型、风险点和待决策事项摘要。',human:'确认措辞准确，补充业务侧风险。',example:'把 20 页测试报告压缩成 1 页发布风险摘要。',tip:'明确摘要受众，AI 输出后再人工补充业务风险判断。',keywords:['报告','摘要','通过率','发布'],related:['risk']},
- {id:'risk',stage:'release',name:'质量风险摘要',role:'预测',maturity:'演进中',level:'C',def:'结合缺陷、变更和测试结果，输出当前版本的主要质量风险。',ai:'汇总多源信号，给出风险等级和关注范围。',human:'做最终发布判断，为高风险项安排验证或缓解。',example:'AI 提示订单链路因改动多、回归失败集中而风险偏高。',tip:'作为辅助判断而非发布依据；高风险提示需人工验证。',keywords:['风险','预测','发布','质量'],related:['report','regression']},
- {id:'logs',stage:'ops',name:'日志异常分析',role:'分析',maturity:'可用',level:'A',def:'从大量日志中识别异常模式、关键报错和关联事件。',ai:'提炼异常摘要，定位高频错误和时间线关联。',human:'结合业务上下文确认是否是真实问题。',example:'从压测日志中发现某接口 5xx 与连接池耗尽相关。',tip:'限定时间窗口和服务范围再分析，对 AI 标记的高频项人工复核。',keywords:['日志','异常','报错','运维','关联'],related:['failure','defect']}
+ {id:'ambiguity',stage:'testanalysis',name:'需求歧义识别',role:'分析',maturity:'可用',level:'A',def:'用 AI 找出需求里不清楚、前后矛盾或缺少验收条件的地方。',ai:'扫描需求文本，标出模糊词、缺失条件和潜在冲突，生成待澄清问题。',human:'判断哪些歧义真正影响测试，补充业务背景并推动澄清。',example:'“系统应快速响应”被标为模糊，建议改为“95% 请求在 2 秒内返回”。',tip:'先让 AI 标出可疑点，再由人筛选高影响项；不要直接把 AI 问题当成需求结论。',keywords:['需求','歧义','模糊','澄清'],related:['acceptance']},
+ {id:'acceptance',stage:'testanalysis',name:'验收标准生成',role:'生成',maturity:'成熟',level:'A',def:'把用户故事或需求描述转成可验证的验收标准。',ai:'草拟 Given-When-Then 或条目式验收标准，并补上边界条件。',human:'评审是否符合业务规则，删掉不准确或过度推断内容。',example:'“支持企业登录”被转成 SSO 成功、失败、权限不足等验收场景。',tip:'把需求原文和已有验收标准一起给 AI，产出更贴合团队格式。',keywords:['验收','AC','用户故事','需求'],related:['ambiguity','casegen']},
+ {id:'casegen',stage:'testdesign',name:'测试用例生成',role:'生成',maturity:'成熟',level:'A',def:'根据需求、用户故事或接口说明生成测试点和用例草稿。',ai:'生成正向、边界、异常与回归用例，并给出覆盖意图。',human:'判断优先级，补充业务规则，删除不合理用例。',example:'输入登录需求后，生成密码错误、账号锁定、验证码失败等用例。',tip:'提供越完整上下文（需求+接口+历史缺陷），生成质量越高；务必人工评审。',keywords:['用例','测试用例','生成','覆盖'],related:['boundary','testdata']},
+ {id:'boundary',stage:'testdesign',name:'边界与异常路径生成',role:'生成',maturity:'可用',level:'A',def:'针对输入边界、异常状态和依赖失败生成测试路径。',ai:'识别参数边界、空值、超长、并发、超时等异常组合。',human:'确认哪些异常路径有业务意义，避免组合爆炸。',example:'金额字段自动生成 0、负数、最大值、小数位超限等场景。',tip:'限定字段和依赖范围再生成，重点评审与业务规则冲突的异常项。',keywords:['边界','异常','空值','并发'],related:['casegen','explore']},
+ {id:'testdata',stage:'testimpl',name:'测试数据生成',role:'生成',maturity:'可用',level:'B',def:'根据字段规则和约束生成合法值与非法值数据集。',ai:'依据字段类型、格式和依赖关系构造数据集。',human:'确认数据符合业务规则与合规要求。',example:'为身份证字段生成合法号码、校验位错误、格式错误等多组数据。',tip:'涉及个人信息只用脱敏或合成数据；先小批量验证格式。',keywords:['测试数据','造数','脱敏','字段'],related:['casegen','boundary']},
+ {id:'explore',stage:'testdesign',name:'探索式测试线索推荐',role:'推荐',maturity:'演进中',level:'B',def:'基于历史缺陷和变更，推荐值得探索的方向和启发式问题。',ai:'生成探索 charter、启发式问题和高风险区域。',human:'依靠经验选择线索，执行探索并记录发现。',example:'支付模块近期缺陷多，AI 推荐从优惠券叠加和退款链路探索。',tip:'当作“灵感来源”而非测试结论；结合模块历史与变更记录使用。',keywords:['探索式','charter','启发式','线索'],related:['boundary','risk']},
+ {id:'change',stage:'testanalysis',name:'变更影响分析',role:'分析',maturity:'演进中',level:'C',def:'根据代码变更识别潜在受影响的功能与测试范围。',ai:'解析 diff、依赖关系和历史缺陷，给出可能影响点。',human:'结合架构知识确认影响范围，决定是否加测。',example:'订单状态机改动后，AI 提示支付回调和退款链路可能受影响。',tip:'证据等级较低，作为辅助判断；关键发布仍需人工架构评审。',keywords:['变更','diff','影响','依赖'],related:['regression']},
+ {id:'regression',stage:'testanalysis',name:'智能回归选择',role:'推荐',maturity:'可用',level:'B',def:'根据变更和历史缺陷推荐本轮该跑哪些回归用例。',ai:'缩小回归范围，给出高相关用例集合和遗漏风险提示。',human:'结合发布风险决定是否扩大范围。',example:'只改了订单状态机，AI 推荐订单、支付、退款相关回归集。',tip:'高风险发布不要只信推荐结果；保留一条全量回归作为安全网。',keywords:['回归','选择','变更','范围'],related:['change','selfheal']},
+ {id:'selfheal',stage:'testimpl',name:'自愈测试',role:'修复',maturity:'可用',level:'B',def:'页面元素变化时，由 AI 尝试自动修正测试脚本定位。',ai:'识别失效定位符，推荐新定位策略并生成修复建议。',human:'确认修复没有改变断言语义。',example:'按钮 id 变化后，AI 改用可访问名称和邻近文本重新定位。',tip:'务必人工评审每次自动修复，核对断言是否仍指向同一业务对象。',keywords:['自愈','定位符','UI 自动化','脚本'],related:['regression']},
+ {id:'failure',stage:'testexec',name:'失败归因',role:'分析',maturity:'可用',level:'B',def:'分析测试失败原因，区分产品缺陷、脚本问题和环境问题。',ai:'聚合报错、堆栈、日志和最近变更，给出原因排序。',human:'确认根因并记录结论，避免误判。',example:'接口超时被归因到测试环境数据库慢查询，而非业务缺陷。',tip:'把最近变更记录一起提供给 AI，能显著提升归因准确率。',keywords:['失败','归因','排查','根因'],related:['defect','logs']},
+ {id:'defect',stage:'testexec',name:'智能缺陷分析',role:'分析',maturity:'成熟',level:'B',def:'对缺陷进行去重、分类、优先级建议和趋势分析。',ai:'识别重复缺陷，聚类相似问题，估算影响范围。',human:'最终判断严重程度和修复优先级。',example:'50 条崩溃日志被聚成 3 类根因，减少重复分派。',tip:'先用历史缺陷校准聚类口径，再逐步扩大范围。',keywords:['缺陷','去重','分类','聚类'],related:['failure','logs']},
+ {id:'report',stage:'testclosure',name:'测试报告摘要',role:'总结',maturity:'成熟',level:'A',def:'把测试执行结果压缩成面向决策的摘要。',ai:'生成通过率、失败类型、风险点和待决策事项摘要。',human:'确认措辞准确，补充业务侧风险。',example:'把 20 页测试报告压缩成 1 页发布风险摘要。',tip:'明确摘要受众，AI 输出后再人工补充业务风险判断。',keywords:['报告','摘要','通过率','发布'],related:['risk']},
+ {id:'risk',stage:'testplan',name:'质量风险摘要',role:'预测',maturity:'演进中',level:'C',def:'结合缺陷、变更和测试结果，输出当前版本的主要质量风险。',ai:'汇总多源信号，给出风险等级和关注范围。',human:'做最终发布判断，为高风险项安排验证或缓解。',example:'AI 提示订单链路因改动多、回归失败集中而风险偏高。',tip:'作为辅助判断而非发布依据；高风险提示需人工验证。',keywords:['风险','预测','发布','质量'],related:['report','regression']},
+ {id:'logs',stage:'testexec',name:'日志异常分析',role:'分析',maturity:'可用',level:'A',def:'从大量日志中识别异常模式、关键报错和关联事件。',ai:'提炼异常摘要，定位高频错误和时间线关联。',human:'结合业务上下文确认是否是真实问题。',example:'从压测日志中发现某接口 5xx 与连接池耗尽相关。',tip:'限定时间窗口和服务范围再分析，对 AI 标记的高频项人工复核。',keywords:['日志','异常','报错','运维','关联'],related:['failure','defect']}
 ];
 const TECH={
  ambiguity:{steps:['需求文本 / 用户故事','语义一致性检查 + LLM 澄清提问','歧义点与待澄清问题'],mech:'先做术语归一与指代消解，再用规则检测模糊词（如“快速”“适当”），最后让 LLM 生成可回答的澄清问题；只标记不确定项，不替需求方下结论。',refs:[{n:'蚂蚁 CodeFuse-TestGPT / TestAgent',t:'蚂蚁开源',d:'测试领域大模型，支持需求可测性分析与测试点拆解。'},{n:'京东零售 LangChain 方案',t:'京东实践',d:'文档解析 + 智能切割 + 记忆增强，从需求文档提取测试点。'},{n:'百度 QAMate + 文心',t:'百度实践',d:'融合需求文档与知识库，把模糊需求转成结构化测试脑图。'}]},
@@ -404,11 +454,29 @@ const capById=Object.fromEntries(CAPS.map(c=>[c.id,c]));
 const ROLES=['生成','分析','推荐','修复','总结','预测'];
 const state={q:'',stage:'all',role:'all',current:null,lastFocus:null};
 const evLabel=l=>l==='A'?'权威标准':l==='B'?'行业实践':'内部推演';
-const evTip=id=>{
-  const c=capById[id],e=EVIDENCE[id]||{};
-  if(c.level==='A')return '权威标准：'+((e.links||[])[0]||{n:'ISTQB CT-AI 官方大纲'}).n;
-  return c.level==='B'?'行业实践：由 Top3 国内大厂信号支撑':'内部推演：基于 Top3 信号推导';
-};
+const SDLC=['需求','设计','编码','测试','发布','运维'];
+const RELATION=[
+ {stage:'testplan',cells:[2,1,0,0,0,0]},
+ {stage:'testanalysis',cells:[2,2,1,0,0,0]},
+ {stage:'testdesign',cells:[0,2,2,1,0,0]},
+ {stage:'testimpl',cells:[0,1,2,1,0,0]},
+ {stage:'testexec',cells:[0,0,1,2,2,1]},
+ {stage:'testclosure',cells:[0,0,0,1,2,1]}
+];
+const LEVEL_TEXT=['无直接活动','参与 / 支持','主要发生'];
+function renderRelation(){
+  let html='<div class="rm-corner"><b>测试过程 ↓</b><span>软件生命周期 →</span></div>';
+  html+=SDLC.map(p=>'<div class="rm-colhead">'+p+'</div>').join('');
+  RELATION.forEach(row=>{
+    const s=stageById[row.stage];
+    html+='<div class="rm-rowhead" style="--sc:'+s.color+'">'+s.name+'</div>';
+    row.cells.forEach((lv,i)=>{
+      html+='<div class="rm-cell lv'+lv+'" style="--sc:'+s.color+'" title="'+s.name+' × '+SDLC[i]+'：'+LEVEL_TEXT[lv]+'"></div>';
+    });
+  });
+  html+='<div class="rm-monitor-head">测试监控与控制</div><div class="rm-monitor-band"><span>贯穿全部 SDLC 阶段 · 持续监控与调整测试活动</span></div>';
+  $('#relationGrid').innerHTML=html;
+}
 const buildEvPop=id=>{
   const c=capById[id],e=EVIDENCE[id]||{},l=(e.links||[])[0]||{n:'ISTQB CT-AI 官方大纲',u:ISTQB_URL};
   if(c.level==='A')return '<span class="epl">权威标准 · 直接支撑</span><span class="ept">'+l.n+'</span><a class="eplink" href="'+l.u+'" target="_blank" rel="noopener noreferrer">查看标准 ↗</a>';
@@ -432,12 +500,13 @@ function render(){
   const q=state.q.trim().toLowerCase();
   const cols=STAGES.map((s,i)=>{
     const items=CAPS.filter(c=>c.stage===s.id);
+    const ctx=RELATION.find(r=>r.stage===s.id).cells.map((lv,k)=>lv===2?SDLC[k]:null).filter(Boolean).join(' · ');
     const nodes=items.map(c=>{
       const dim=!ids.has(c.id),hit=q&&c.name.toLowerCase().includes(q);
-      const tip=c.def.replace(/"/g,'&quot;')+'&#10;'+evTip(c.id);
+      const tip=c.def.replace(/"/g,'&quot;');
       return '<button class="node '+(dim?'dim':'')+' '+(hit?'hit':'')+'" data-cap="'+c.id+'" data-tip="'+tip+'" style="--sc:'+s.color+'"><div class="nodetop"><span class="nodename">'+c.name+'</span><span class="mtag '+c.maturity+'">'+c.maturity+'</span></div><div class="nodefoot"><span class="pill">AI '+c.role+'</span></div></button>';
     }).join('');
-    return '<div class="stage" style="--sc:'+s.color+';--delay:'+(i*.045)+'s"><div class="stagehead"><div class="stagenum">'+(i+1)+'</div><div class="stagename">'+s.name+'</div><div class="stageimpact">'+s.impact+'</div></div><div class="nodes">'+nodes+'</div></div>';
+    return '<div class="stage" style="--sc:'+s.color+';--delay:'+(i*.045)+'s"><div class="stagehead"><div class="stagenum">'+(i+1)+'</div><div class="stagename">'+s.name+'</div><div class="stageimpact">'+s.impact+'</div><div class="stagecontext"><b>SDLC</b> '+ctx+'</div></div><div class="nodes">'+nodes+'</div></div>';
   }).join('');
   $('#flow').innerHTML='<div class="track"></div>'+cols;
   $$('#flow .node').forEach(b=>b.onclick=()=>openDetail(b.dataset.cap,b));
@@ -478,7 +547,7 @@ $('#resetBtn').onclick=()=>{state.q='';state.stage='all';state.role='all';$('#se
 $('#mask').onclick=closeDetail;$('#dclose').onclick=closeDetail;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.current)closeDetail()});
 window.addEventListener('popstate',()=>{const id=new URL(location.href).searchParams.get('cap');if(id&&capById[id])openDetail(id,null);else if(state.current)closeDetail()});
-buildFilters();render();
+renderRelation();buildFilters();render();
 const init=new URL(location.href).searchParams.get('cap');if(init&&capById[init])openDetail(init,null);
 </script>
 </body>
