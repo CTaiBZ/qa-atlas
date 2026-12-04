@@ -22,7 +22,7 @@
 
 ### 状态 1：总览图谱（最终 `index.html`）
 
-- 顶部导航：产品名 + 定位 + LIFECYCLE ATLAS 标识 + B 版入口。
+- 顶部导航：产品名 + 定位 + LIFECYCLE ATLAS 标识。
 - Hero：价值表达 + 6/14/3 统计 + AI 影响轨迹装饰图。
 - 工具栏：关键词搜索 + 阶段筛选 + 角色筛选 + 结果计数。
 - 图谱区：六阶段横向泳道，渐变轨道 + 发光阶段节点 + 能力节点。
@@ -39,14 +39,14 @@
 - 阶段论据：ISTQB / Shift-left / 主流工具来源摘要。
 - 关闭：遮罩 / 关闭按钮 / Esc，焦点回到原节点。
 
-## A/B 对比流程（已完成）
+## 图谱形态决策（已完成）
 
-| 版本 | 文件 | 结果 |
-|---|---|---|
-| A 横向泳道 | `preview-lifecycle-lane.html` | 用户选定为最终版本 |
-| B 中心辐射 | `preview-radial.html` | 保留作演示封面备选 |
+| 候选 | 结果 |
+|---|---|
+| A 横向泳道 | 用户选定为最终版本（`index.html`） |
+| B 中心辐射 | A/B 对比后未采用，按用户要求移除 |
 
-评审与截图见 `VISUAL-REVIEW-qa-atlas.md`。
+`preview-lifecycle-lane.html` 保留为 A 版预览。评审过程与截图见 `VISUAL-REVIEW-qa-atlas.md`。
 
 ## 视觉规范
 

@@ -144,6 +144,28 @@ h1{font-size:34px;font-weight:650;letter-spacing:-.04em;line-height:1.18;margin:
 .relcard:hover{border-color:var(--brand);box-shadow:var(--shadow-sm);transform:translateY(-1px)}
 .evnote{font-size:9.5px;color:var(--faint);margin-top:12px;line-height:1.7;background:var(--bg);padding:9px 11px;border-radius:8px}
 
+/* 技术原理图例 */
+.techsec,.refsec{margin-top:22px;padding-top:18px;border-top:.5px solid var(--line)}
+.techsec h3,.refsec h3{font-size:11px;font-weight:650;margin-bottom:12px;display:flex;align-items:center;gap:7px;color:var(--ink)}
+.techsec h3::before,.refsec h3::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--dc)}
+.techflow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:5px;align-items:stretch}
+.tstep{background:linear-gradient(150deg,#fff,color-mix(in srgb,var(--dc) 5%,#fff));border:.5px solid var(--line);border-radius:10px;padding:10px 9px;position:relative;min-width:0}
+.tstep .tnum{position:absolute;top:-6px;left:8px;width:16px;height:16px;border-radius:50%;background:var(--dc);color:#fff;font-size:9px;font-weight:750;display:grid;place-items:center;box-shadow:0 2px 6px color-mix(in srgb,var(--dc) 35%,transparent)}
+.tstep .tlabel{display:block;font-size:8.5px;color:var(--faint);letter-spacing:.06em;margin:2px 0 5px;text-transform:uppercase}
+.tstep .ttext{font-size:10.5px;line-height:1.55;color:var(--ink);font-weight:550;word-break:break-word}
+.tarrow{display:grid;place-items:center;color:var(--dc);font-size:13px;font-weight:700;opacity:.55}
+.tmech{margin-top:10px;font-size:10.5px;line-height:1.75;color:var(--sub);background:var(--bg);border-radius:9px;padding:10px 12px;border-left:2px solid var(--dc)}
+.tmech b{color:var(--ink);font-weight:650}
+.reflist{list-style:none;display:flex;flex-direction:column;gap:7px}
+.reflist li{display:flex;gap:9px;background:#fff;border:.5px solid var(--line);border-radius:10px;padding:9px 10px;transition:border-color .16s,box-shadow .16s}
+.reflist li:hover{border-color:color-mix(in srgb,var(--dc) 40%,var(--line));box-shadow:var(--shadow-sm)}
+.refrank{flex:none;width:18px;height:18px;border-radius:6px;background:color-mix(in srgb,var(--dc) 12%,#fff);color:var(--dc);font-size:10px;font-weight:750;display:grid;place-items:center}
+.refbody{min-width:0;flex:1}
+.refhead{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.refhead b{font-size:11px;font-weight:650;word-break:break-word}
+.reftag{font-size:8px;color:var(--sub);background:var(--bg);border-radius:5px;padding:1px 5px;white-space:nowrap}
+.refbody p{font-size:10px;line-height:1.6;color:var(--sub);margin-top:3px}
+
 @media(max-width:1100px){
   .flow{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
   .track{display:none}
@@ -166,7 +188,6 @@ h1{font-size:34px;font-weight:650;letter-spacing:-.04em;line-height:1.18;margin:
   <div class="brand">AI 测试能力图谱 <small>软件生命周期视角</small></div>
   <div class="spacer"></div>
   <span class="abpill">LIFECYCLE ATLAS</span>
-  <a class="linkbtn" href="preview-radial.html">看 B 版 →</a>
 </header>
 
 <main class="wrap">
@@ -246,6 +267,15 @@ h1{font-size:34px;font-weight:650;letter-spacing:-.04em;line-height:1.18;margin:
     <div class="box"><h4>人做什么</h4><p id="dHuman"></p></div>
     <div class="box"><h4>具体例子</h4><p id="dExample"></p></div>
     <div class="box tipbox"><h4>怎么用更稳</h4><p id="dTip"></p></div>
+    <section class="techsec">
+      <h3>技术原理 · 统一三步图例</h3>
+      <div class="techflow" id="dTechFlow"></div>
+      <p class="tmech" id="dTechMech"></p>
+    </section>
+    <section class="refsec">
+      <h3>业界 AI 应用参考 · Top 3</h3>
+      <ol class="reflist" id="dRefs"></ol>
+    </section>
     <div class="related">
       <h3>相关能力</h3>
       <div class="relrow" id="dRelated"></div>
@@ -279,6 +309,22 @@ const CAPS=[
  {id:'risk',stage:'release',name:'质量风险摘要',role:'预测',maturity:'演进中',level:'C',def:'结合缺陷、变更和测试结果，输出当前版本的主要质量风险。',ai:'汇总多源信号，给出风险等级和关注范围。',human:'做最终发布判断，为高风险项安排验证或缓解。',example:'AI 提示订单链路因改动多、回归失败集中而风险偏高。',tip:'作为辅助判断而非发布依据；高风险提示需人工验证。',keywords:['风险','预测','发布','质量'],related:['report','regression']},
  {id:'logs',stage:'ops',name:'日志异常分析',role:'分析',maturity:'可用',level:'A',def:'从大量日志中识别异常模式、关键报错和关联事件。',ai:'提炼异常摘要，定位高频错误和时间线关联。',human:'结合业务上下文确认是否是真实问题。',example:'从压测日志中发现某接口 5xx 与连接池耗尽相关。',tip:'限定时间窗口和服务范围再分析，对 AI 标记的高频项人工复核。',keywords:['日志','异常','报错','运维','关联'],related:['failure','defect']}
 ];
+const TECH={
+ ambiguity:{steps:['需求文本 / 用户故事','语义一致性检查 + LLM 澄清提问','歧义点与待澄清问题'],mech:'先做术语归一与指代消解，再用规则检测模糊词（如“快速”“适当”），最后让 LLM 生成可回答的澄清问题；只标记不确定项，不替需求方下结论。',refs:[{n:'蚂蚁 CodeFuse-TestGPT / TestAgent',t:'蚂蚁开源',d:'测试领域大模型，支持需求可测性分析与测试点拆解。'},{n:'京东零售 LangChain 方案',t:'京东实践',d:'文档解析 + 智能切割 + 记忆增强，从需求文档提取测试点。'},{n:'百度 QAMate + 文心',t:'百度实践',d:'融合需求文档与知识库，把模糊需求转成结构化测试脑图。'}]},
+ acceptance:{steps:['用户故事 / 需求','Few-shot 提示 + Gherkin 模板约束','Given-When-Then 验收标准'],mech:'用少量样例固定输出结构，要求每条验收标准绑定需求来源；模型补全边界条件，人工核对业务规则与可验证性。',refs:[{n:'蚂蚁 TestAgent',t:'蚂蚁开源',d:'测试大模型 + 工程化框架，覆盖需求到验收标准的生成链路。'},{n:'字节 Midscene Test',t:'字节开源',d:'YAML 组织 E2E 用例，自然语言描述动作，代码节点定义业务校验。'},{n:'ISTQB CT-GenAI',t:'标准框架',d:'测试设计与提示工程章节覆盖验收标准生成。'}]},
+ casegen:{steps:['需求 + 接口 + 历史缺陷','LLM 生成 + 覆盖意图标注 + 机械过滤','候选测试用例集'],mech:'把需求/接口/历史用例作为上下文，LLM 生成候选后经编译、稳定性、覆盖率等机械过滤，再由工程师判断是否值得合入基线。',refs:[{n:'蚂蚁 CodeFuse-TestGPT-7B',t:'蚂蚁开源',d:'国内开源测试大模型，支持 Java/Python/JS 多语言用例生成与 Assert 补全。'},{n:'阿里 Markov 智能测试平台',t:'阿里开源',d:'github.com/alibaba/intelligent-test-platform，智能用例生成与膨胀。'},{n:'字节 NxtUnit',t:'字节研究',d:'EASE 2023 论文，面向 Go 的自动化单元测试生成。'}]},
+ boundary:{steps:['字段约束 / 参数模型','边界值分析 + 组合测试（Pairwise）','异常与边界路径集'],mech:'把字段类型、范围、依赖关系建模，先用启发式枚举边界值，再用成对组合压缩爆炸空间，模型补充业务异常场景。',refs:[{n:'百度 AV-FUZZER',t:'百度实践',d:'遗传算法 + 局部模糊器生成极端场景，在 Apollo 上发现碰撞风险。'},{n:'阿里 Markov 智能用例',t:'阿里开源',d:'面向功能测试的用例膨胀与异常场景扩充。'},{n:'华为 OMNI-TEST',t:'华为实践',d:'多模态用例生成，公开数据准确率由 78% 提升至 93%。'}]},
+ testdata:{steps:['字段规则 / 数据约束','规则合成 + 脱敏 + 生成模型','合法与非法测试数据集'],mech:'规则引擎保证格式合法，脱敏组件阻断真实个人信息，生成模型补足长尾分布；先小样本校验再批量生成。',refs:[{n:'蚂蚁 SOFAACTS',t:'蚂蚁开源',d:'自动化测试框架，精细化校验与测试数据精简，内部实践效率提升 80%。'},{n:'字节 Midscene defineNode',t:'字节开源',d:'把造数据与校验定义为代码节点，不经过 UI 直接准备测试数据。'},{n:'阿里 Markov 平台',t:'阿里开源',d:'功能测试数据与用例一体化生成的工程实践。'}]},
+ explore:{steps:['缺陷历史 + 变更记录','风险信号聚合 + LLM 启发式提问','探索 Charter 与线索'],mech:'从历史缺陷密度、变更热点与模块依赖中定位高风险区，模型生成 charter 与启发式问题，人决定实际探索方向。',refs:[{n:'阿里 Markov 失败智能归因',t:'阿里开源',d:'相似用例覆盖的高嫌疑代码行推送给用户，作为探索定位参考。'},{n:'字节 DeerFlow 2.0',t:'字节开源',d:'多智能体按需求拆功能、生成用例与覆盖分析，适合探索性拆解。'},{n:'腾讯 GameAISDK',t:'腾讯开源',d:'基于深度学习的游戏 AI 自动化测试，可覆盖复杂交互探索。'}]},
+ change:{steps:['代码 diff / 依赖图','变更影响分析（静态 + 语义）','受影响功能与测试范围'],mech:'静态依赖图找调用链，语义 diff 理解行为变化，历史缺陷加权；输出候选影响点而非最终结论。',refs:[{n:'阿里 Markov 精准测试覆盖',t:'阿里开源',d:'代码级缺陷定位与用例-代码关联，支撑变更影响判断。'},{n:'字节 NxtUnit',t:'字节研究',d:'从代码语义出发生成单元测试，体现变更驱动的测试思路。'},{n:'华为 CodeArts TestPlan',t:'华为实践',d:'结合需求与代码变更的测试用例自动生成与规划。'}]},
+ regression:{steps:['变更文件 + 历史结果','依赖跟踪 / ML 排序（PTS）','本轮回归用例子集'],mech:'用变更-测试关联与历史失败训练选择模型，配合动态依赖跟踪缩小范围；高风险发布仍保留全量门禁。',refs:[{n:'阿里 Markov 智能回归',t:'阿里开源',d:'面向功能测试的智能回归选择，已用于阿里妈妈基础设施。'},{n:'字节电商回归实践',t:'字节实践',d:'风险模型 + UI 自愈，公开数据称 UI 自愈省 72% 维护成本。'},{n:'阿里 SREWorks',t:'阿里开源',d:'感知-决策-执行的云原生运维体系，支撑发布阶段风险判断。'}]},
+ selfheal:{steps:['失败的定位符 / DOM','相似度打分 + LLM 语义重定位','候选新定位符 + 修复建议'],mech:'保存成功定位为基线，失败时用 DOM 树相似度与元素属性打分；视觉/语义方案按“元素在做什么”重定位，人工核对断言语义。',refs:[{n:'字节 Midscene',t:'字节开源',d:'以截图 + 自然语言执行 UI 动作，选择器变化不直接导致用例失败。'},{n:'百度 QAMate UI 回放',t:'百度实践',d:'YOLOv5 + OCR 视觉识别替代 XPath，公开数据回放稳定性 90%+。'},{n:'腾讯 QTA / QT4A',t:'腾讯开源',d:'跨平台自动化测试框架，支撑大规模 UI 自动化与稳定性治理。'}]},
+ failure:{steps:['报错 + 堆栈 + 日志 + 变更','多源证据聚合 + 相似性检索','失败原因排序'],mech:'把报错、堆栈、日志时间线与最近变更拼成证据包，检索历史相似失败并给出原因排序；人确认根因。',refs:[{n:'阿里 Markov 失败智能归因',t:'阿里开源',d:'基于用例覆盖与代码嫌疑度给出失败定位参考。'},{n:'腾讯 Metis 智能运维',t:'腾讯开源',d:'github.com/Tencent/Metis，时序异常检测与根因分析学件平台。'},{n:'字节 DeerFlow',t:'字节开源',d:'读取日志分析异常路径并自动构造复现步骤。'}]},
+ defect:{steps:['新缺陷描述 + 历史缺陷库','文本向量化 + 近邻检索 + 聚类','重复缺陷与根因分组'],mech:'用文本向量化把缺陷描述编码，近邻检索找重复，再聚类相似根因；严重程度与修复优先级由人判定。',refs:[{n:'腾讯 Metis 告警聚类',t:'腾讯开源',d:'运维场景的告警聚合与关联分析，可迁移到缺陷聚类。'},{n:'阿里 SREWorks',t:'阿里开源',d:'智能告警与根因分析体系，支撑多源信号归纳。'},{n:'百度 QAMate',t:'百度实践',d:'用例与缺陷数据结合的质量洞察，发现人工未覆盖测试点。'}]},
+ report:{steps:['测试结果 + 缺陷数据','LLM 摘要 + 结构化模板','面向决策的报告摘要'],mech:'先按模板聚合通过率与失败类型，再让模型生成自然语言摘要；AI 不知道的业务风险由人补充。',refs:[{n:'阿里 SREWorks',t:'阿里开源',d:'交付、监测、运营一体化平台，提供质量数据与报告基础设施。'},{n:'腾讯 QTA 报告体系',t:'腾讯开源',d:'跨平台自动化测试报告，沉淀大规模项目的结果数据。'},{n:'字节 Midscene 可视化报告',t:'字节开源',d:'E2E 测试可视化报告，便于摘要通过率与失败类型。'}]},
+ risk:{steps:['缺陷 + 变更 + 测试结果','多源信号融合 + 风险评分','版本质量风险与关注范围'],mech:'把缺陷密度、变更规模、回归失败率等信号融合为风险等级，给出关注范围；只作辅助判断，不替代发布决策。',refs:[{n:'阿里 SREWorks',t:'阿里开源',d:'感知-决策-执行体系，公开资料强调智能告警与风险控制。'},{n:'腾讯 Metis',t:'腾讯开源',d:'AIOps 学件平台，做异常检测与根因分析，可辅助发布风险判断。'},{n:'字节电商风险模型',t:'字节实践',d:'风险模型 + 用例生成，公开数据称电商场景采纳率 79%。'}]},
+ logs:{steps:['海量日志','模板挖掘 + 异常检测 + LLM 研判','异常摘要与关联事件'],mech:'先把日志聚成模板，再用统计或树模型找异常模式，模型补充时间线关联研判；高频项人工复核。',refs:[{n:'腾讯 Metis',t:'腾讯开源',d:'github.com/Tencent/Metis，智能运维学件平台，主打异常检测与根因分析。'},{n:'阿里 SREWorks',t:'阿里开源',d:'云原生运维平台，覆盖监测、控制与智能告警。'},{n:'logpai/loghub',t:'国内学术开源',d:'MSRA 维护的日志异常检测基准数据集（含 HDFS/BGL 等）。'}]}
+};
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
 const stageById=Object.fromEntries(STAGES.map(s=>[s.id,s]));
 const capById=Object.fromEntries(CAPS.map(c=>[c.id,c]));
@@ -325,6 +371,11 @@ function openDetail(id,trigger){
   $('#dRelated').innerHTML=rel.map(r=>'<button class="relcard" data-rel="'+r.id+'">'+r.name+' →</button>').join('');
   $$('#dRelated .relcard').forEach(b=>b.onclick=()=>openDetail(b.dataset.rel,null));
   $('#dEvidence').textContent='阶段论据：'+s.evidence;
+  const t=TECH[id]||{steps:['—','—','—'],mech:'暂无分析。',refs:[]};
+  const labels=['输入信号','核心机制','输出产物'];
+  $('#dTechFlow').innerHTML=t.steps.map((x,i)=>(i?'<span class="tarrow">→</span>':'')+'<div class="tstep"><span class="tnum">'+(i+1)+'</span><span class="tlabel">'+labels[i]+'</span><span class="ttext">'+x+'</span></div>').join('');
+  $('#dTechMech').innerHTML='<b>关键机制：</b>'+t.mech;
+  $('#dRefs').innerHTML=t.refs.map((r,i)=>'<li><span class="refrank">'+(i+1)+'</span><div class="refbody"><div class="refhead"><b>'+r.n+'</b><span class="reftag">'+r.t+'</span></div><p>'+r.d+'</p></div></li>').join('');
   $('#mask').classList.add('show');card.classList.add('show');document.body.classList.add('drawer-open');
   $('#dclose').focus();
   const u=new URL(location.href);u.searchParams.set('cap',id);history.replaceState({},'',u);
