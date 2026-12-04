@@ -3,370 +3,447 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="一张可搜索、可点击的 AI 测试能力地图，帮测试从业者看懂 AI 如何增强测试。">
 <title>AI 测试能力图谱 · 一张图看懂 AI 如何增强测试</title>
 <style>
-:root{--bg:#f5f5f7;--surface:#fff;--ink:#1d1d1f;--sub:#6e6e73;--faint:#a1a1a6;--line:#e5e5ea;--brand:#5b8def;--violet:#8b7cf6;--teal:#2bb6a8;--amber:#e8913a;--rose:#d4576b;--shadow:0 12px 36px rgba(0,0,0,.07);--font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+:root{
+  --bg:#F7F7F8; --surface:#FFFFFF; --ink:#111114; --sub:#6E6E73; --faint:#A1A1A6;
+  --line:#E5E5EA; --line-soft:#EFEFF2; --brand:#5B8DEF; --ink-soft:#1D1D1F;
+  --mature:#2BB6A8; --usable:#5B8DEF; --emerging:#E8913A;
+  --shadow:0 1px 2px rgba(0,0,0,.03),0 10px 30px rgba(0,0,0,.04);
+  --shadow-hover:0 2px 6px rgba(0,0,0,.05),0 18px 44px rgba(0,0,0,.09);
+  --font:"PingFang SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh}
-button,textarea{font-family:inherit}
-header{position:sticky;top:0;z-index:40;height:56px;background:rgba(250,250,252,.88);backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid rgba(0,0,0,.08);display:flex;align-items:center;padding:0 24px;gap:12px}
-.logo{width:27px;height:27px;border-radius:8px;background:linear-gradient(135deg,var(--violet),var(--brand) 45%,var(--teal));color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px}
-.brand{font-weight:650;font-size:14px}
-.brand small{font-weight:500;color:var(--sub);margin-left:8px;font-size:11px}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.6;min-height:100vh}
+button,input{font-family:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+
+/* 顶部导航 */
+header{position:sticky;top:0;z-index:40;height:60px;background:rgba(247,247,248,.82);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:.5px solid var(--line);display:flex;align-items:center;padding:0 26px;gap:11px}
+.logo{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,#5B8DEF,#2BB6A8);color:#fff;display:grid;place-items:center;font-weight:700;font-size:11px;letter-spacing:.02em}
+.brand{font-weight:650;font-size:14px;letter-spacing:-.01em}
+.brand small{color:var(--sub);font-weight:450;font-size:11px;margin-left:10px}
 .spacer{flex:1}
-.navbtn{font-size:11px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-weight:600}
-.navbtn:hover{border-color:#c8c8ce;color:var(--ink)}
-.navbtn b{display:inline-grid;place-items:center;min-width:16px;height:16px;padding:0 4px;margin-left:5px;border-radius:8px;background:var(--ink);color:#fff;font-size:9px}
-.wrap{max-width:1200px;margin:0 auto;padding:22px 20px 60px}
-.progress{display:flex;gap:8px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
-.step{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--faint)}
-.step span{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#e8e8ee;color:#8b8b93;font-size:9px;font-weight:700}
-.step.on span{background:var(--ink);color:#fff}
-.step.on{color:var(--ink)}
-.step::after{content:"";width:24px;height:1px;background:var(--line);margin-left:4px}
-.step:last-child::after{display:none}
-.stage{display:none}
-.stage.active{display:block}
-.hero{background:var(--surface);border:.5px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:56px 56px 42px;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-80px;top:-100px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(91,141,239,.18),transparent 66%)}
-.eyebrow{font-size:11px;letter-spacing:.12em;color:var(--brand);font-weight:800;text-transform:uppercase}
-h1{font-size:44px;line-height:1.12;letter-spacing:-.045em;margin:16px 0 14px;max-width:780px}
-.lead{font-size:15px;line-height:1.8;color:var(--sub);max-width:690px}
-.actions{display:flex;gap:10px;margin-top:28px;position:relative;z-index:1}
-.btn{font-size:12px;font-weight:650;border-radius:11px;padding:11px 16px;border:1px solid var(--line);background:#fff;color:var(--ink)}
-.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
-.btn.ghost{background:transparent;color:var(--sub)}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:46px;position:relative;z-index:1}
-.metric{background:#fafafa;border:.5px solid var(--line);border-radius:16px;padding:18px}
-.metric b{display:block;font-size:22px;letter-spacing:-.02em}
-.metric span{font-size:11px;color:var(--sub)}
-.card{background:var(--surface);border:.5px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
-.stagehead{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:.5px solid var(--line);font-size:11px;color:var(--sub)}
-.stagehead b{color:var(--ink)}
-.stagehead .right{display:flex;gap:8px;align-items:center}
-.mini{font-size:10px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 8px;color:var(--sub)}
-.canvas{height:620px;position:relative;background-image:radial-gradient(#ececf2 .7px,transparent .7px);background-size:18px 18px}
-svg{width:100%;height:100%;display:block}
-.edge{stroke:#d0d0d8;stroke-width:1.3;opacity:.55}
-.edge.hot{stroke-width:2;opacity:.9}
-.hub{cursor:pointer}
-.hub circle{filter:drop-shadow(0 8px 14px rgba(0,0,0,.12))}
-.hub text{fill:#fff;font-size:11px;font-weight:700;text-anchor:middle}
-.hub .count{font-size:9px;opacity:.85}
-.cap{cursor:pointer}
-.cap rect{fill:#fff;stroke-width:1.3}
-.cap text{font-size:10.5px;font-weight:600;fill:#34343b;text-anchor:middle}
-.cap .check{fill:#2bb6a8}
-.focusbadge{position:absolute;left:16px;top:16px;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:10px;color:var(--sub);backdrop-filter:blur(8px)}
-.legend{position:absolute;left:16px;bottom:16px;display:flex;gap:12px;flex-wrap:wrap;background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:9.5px;color:var(--sub);backdrop-filter:blur(8px)}
-.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}
-.detail{display:grid;grid-template-columns:1fr 320px;gap:16px}
-.detail-main{padding:34px}
-.back{font-size:11px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 10px}
-.badge{display:inline-block;font-size:10px;padding:5px 9px;border-radius:100px;color:#fff;font-weight:700;margin:20px 0 10px}
-h2{font-size:32px;letter-spacing:-.035em;line-height:1.2}
-.def{font-size:13px;line-height:1.8;color:var(--sub);margin-top:14px;max-width:700px}
-.sections{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
-.box{background:#fafafa;border:.5px solid var(--line);border-radius:14px;padding:18px}
-.box h4{font-size:10px;color:var(--faint);letter-spacing:.08em;text-transform:uppercase;margin-bottom:9px}
-.box p{font-size:12px;line-height:1.7;color:#3a3a3c}
-.side{padding:24px;border-left:.5px solid var(--line)}
-.side h3{font-size:14px;margin-bottom:14px}
-.field{margin-bottom:16px}
-.field span{display:block;font-size:10px;color:var(--faint);margin-bottom:5px}
-.field b{font-size:12px}
-.add{width:100%;margin-top:8px}
-.alt{width:100%;margin-top:8px;background:#fff}
-.shortlist{padding:36px}
-.shortgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
-.slot{min-height:168px;border:1px dashed #d6d6dd;border-radius:16px;padding:18px;background:#fafafa}
-.slot.filled{border-style:solid;background:#fff}
-.slot .num{font-size:10px;color:var(--faint);font-weight:700}
-.slot h3{font-size:15px;margin:14px 0 8px}
-.slot p{font-size:11px;line-height:1.6;color:var(--sub)}
-.slot button{font-size:10px;color:var(--faint);margin-top:12px;background:none;border:none;text-decoration:underline}
-.out{background:#f7f7fa;border:.5px solid var(--line);border-radius:14px;padding:16px}
-.out textarea{width:100%;min-height:180px;border:none;background:transparent;resize:vertical;outline:none;font-size:11.5px;line-height:1.7;color:#3a3a3c}
-.outbar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:10px;padding:9px 14px;font-size:11px;opacity:0;pointer-events:none;transition:.22s;z-index:80}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.dim{opacity:.14}
-@media(max-width:900px){h1{font-size:34px}.hero{padding:38px 26px}.metrics,.shortgrid,.sections{grid-template-columns:1fr}.detail{grid-template-columns:1fr}.side{border-left:none;border-top:.5px solid var(--line)}.canvas{height:560px}.brand small{display:none}}
+.navhint{font-size:11px;color:var(--faint)}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 72px}
+
+/* 视图切换动画 */
+.view:not([hidden]){animation:viewIn .24s cubic-bezier(.22,.61,.36,1) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* 总览 - 标题区 */
+.hero{padding:62px 0 40px;max-width:820px}
+.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--brand);font-weight:750;text-transform:uppercase}
+h1{font-size:36px;line-height:1.22;letter-spacing:-.035em;font-weight:650;margin:18px 0 16px}
+.lead{font-size:15px;line-height:1.9;color:var(--sub);max-width:680px}
+.stats{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
+.stat b{font-size:22px;font-weight:650;letter-spacing:-.02em;display:block}
+.stat span{font-size:11px;color:var(--faint)}
+
+/* 搜索与筛选 */
+.toolbar{position:sticky;top:60px;z-index:30;background:rgba(247,247,248,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:16px 0 14px;border-bottom:.5px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.searchrow{display:flex;align-items:center;gap:12px}
+.searchbox{position:relative;flex:1;max-width:520px}
+.searchbox svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:var(--faint)}
+.searchbox input{width:100%;height:40px;border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:0 36px 0 38px;font-size:13px;color:var(--ink);outline:none;transition:border-color .18s,box-shadow .18s}
+.searchbox input::placeholder{color:var(--faint)}
+.searchbox input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(91,141,239,.12)}
+.searchbox .clear{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:20px;height:20px;border:none;background:var(--line-soft);color:var(--sub);border-radius:50%;font-size:12px;line-height:20px;text-align:center}
+.resultcount{font-size:12px;color:var(--sub);white-space:nowrap}
+.resultcount b{color:var(--ink);font-weight:650}
+.filters{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.filtergroup{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.filtergroup .flabel{font-size:10px;color:var(--faint);margin-right:2px;letter-spacing:.04em}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--sub);border-radius:8px;padding:5px 10px;font-size:11px;font-weight:550;transition:all .16s}
+.chip:hover{border-color:#c9c9d1;color:var(--ink)}
+.chip.on{background:var(--ink-soft);border-color:var(--ink-soft);color:#fff}
+.chip .dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;vertical-align:1px}
+
+/* 能力分组 */
+.groups{margin-top:32px;display:flex;flex-direction:column;gap:26px}
+.group{background:var(--surface);border:.5px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:24px 24px 26px}
+.grouphead{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;padding-left:12px;position:relative}
+.grouphead::before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:3px;border-radius:3px;background:var(--cat-color)}
+.grouphead h2{font-size:18px;font-weight:600;letter-spacing:-.015em}
+.grouphead p{font-size:11px;color:var(--faint)}
+.grouphead .gcount{margin-left:auto;font-size:11px;color:var(--faint)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(244px,1fr));gap:12px}
+.node{text-align:left;background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 15px 14px;transition:transform .18s cubic-bezier(.22,.61,.36,1),box-shadow .18s,border-color .18s;display:flex;flex-direction:column;gap:9px;min-height:132px}
+.node:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);border-color:var(--cat-color)}
+.node:active{transform:translateY(-1px)}
+.nodetop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nodename{font-size:14px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.nodename .cdot{width:7px;height:7px;border-radius:50%;flex:none}
+.mtag{font-size:10px;font-weight:650;padding:3px 7px;border-radius:100px;white-space:nowrap}
+.mtag.成熟{color:var(--mature);background:rgba(43,182,168,.1)}
+.mtag.可用{color:var(--usable);background:rgba(91,141,239,.1)}
+.mtag.演进中{color:var(--emerging);background:rgba(232,145,58,.12)}
+.nodedef{font-size:11.5px;line-height:1.7;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nodefoot{display:flex;gap:6px;margin-top:auto;flex-wrap:wrap}
+.pill{font-size:10px;color:var(--faint);background:var(--bg);border-radius:6px;padding:2px 7px}
+
+.empty{margin-top:40px;background:var(--surface);border:.5px solid var(--line);border-radius:18px;padding:64px 24px;text-align:center;box-shadow:var(--shadow)}
+.empty h3{font-size:16px;font-weight:600;margin-bottom:8px}
+.empty p{font-size:13px;color:var(--sub);margin-bottom:20px}
+.empty button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 14px;font-size:12px;color:var(--ink)}
+.empty button:hover{border-color:var(--brand)}
+
+/* 底部状态条 */
+.statusbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:30px;padding:14px 18px;background:var(--surface);border:.5px solid var(--line);border-radius:13px;flex-wrap:wrap}
+.statusbar .left{font-size:11px;color:var(--faint)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:10px;color:var(--sub)}
+.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
+
+/* 详情页 */
+.detailhead{padding:34px 0 0}
+.back{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:7px 11px;font-size:12px;color:var(--sub);transition:all .16s}
+.back:hover{border-color:#c9c9d1;color:var(--ink)}
+.detailcard{background:var(--surface);border:.5px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:38px 40px 40px;margin-top:18px}
+.dbadge{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:650;color:var(--cat-color);background:var(--cat-bg);padding:5px 11px;border-radius:100px}
+.dbadge .cdot{width:6px;height:6px;border-radius:50%;background:var(--cat-color)}
+h2.dtitle{font-size:32px;font-weight:650;letter-spacing:-.035em;line-height:1.25;margin:18px 0 12px}
+.ddef{font-size:14px;line-height:1.9;color:var(--sub);max-width:760px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;padding-bottom:24px;border-bottom:.5px solid var(--line-soft)}
+.metaitem{background:var(--bg);border-radius:9px;padding:8px 12px}
+.metaitem span{display:block;font-size:10px;color:var(--faint);margin-bottom:2px}
+.metaitem b{font-size:12px;font-weight:600}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.box{background:var(--bg);border-radius:13px;padding:20px 20px 18px}
+.box h4{font-size:11px;letter-spacing:.08em;color:var(--faint);font-weight:650;text-transform:uppercase;margin-bottom:10px}
+.box p{font-size:13px;line-height:1.85;color:var(--ink-soft)}
+.box .role-ico{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--surface);font-size:10px;margin-right:7px}
+.related{margin-top:32px;padding-top:26px;border-top:.5px solid var(--line-soft)}
+.related h3{font-size:13px;font-weight:600;margin-bottom:14px}
+.relrow{display:flex;gap:10px;flex-wrap:wrap}
+.relcard{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;font-size:12px;color:var(--ink-soft);transition:all .16s;text-align:left}
+.relcard:hover{border-color:var(--brand);transform:translateY(-2px)}
+.relcard .rarr{color:var(--faint);margin-left:8px}
+.detailfoot{margin-top:24px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.detailfoot .note{font-size:11px;color:var(--faint)}
+
+@media(max-width:900px){
+  h1{font-size:30px}.hero{padding:44px 0 30px}
+  .brand small{display:none}
+  .detailcard{padding:28px 24px 32px}
+  h2.dtitle{font-size:27px}
+  .explain{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .wrap{padding:0 16px 56px}
+  header{padding:0 16px}
+  .toolbar{top:60px}
+  h1{font-size:26px}
+  .stats{gap:18px}
+  .group{padding:20px 16px}
+  .grid{grid-template-columns:1fr}
+  .filters{gap:12px}
+  .resultcount{width:100%}
+  .statusbar{padding:12px 14px}
+}
 </style>
 </head>
 <body>
+
 <header>
   <div class="logo">AI</div>
   <div class="brand">AI 测试能力图谱 <small>一张图看懂 AI 如何增强测试</small></div>
   <div class="spacer"></div>
-  <button class="navbtn" id="navList">优先清单 <b id="navCount">0</b></button>
+  <div class="navhint" id="navHint">5 类 · 13 项能力</div>
 </header>
 
 <main class="wrap">
-  <div class="progress" id="progress"></div>
 
-  <section class="stage active" id="stage-hero">
+  <!-- 视图一：总览 -->
+  <section class="view" id="viewOverview">
     <div class="hero">
-      <div class="eyebrow">AI Test Capability Map</div>
+      <div class="eyebrow">AI Test Capability Atlas</div>
       <h1>一张图看懂<br>AI 如何增强测试</h1>
-      <p class="lead">把 AI 在测试中的作用拆成 5 类能力、12 个核心能力点。先看全景，再看细节，最后生成你的优先尝试清单。</p>
-      <div class="actions">
-        <button class="btn primary" id="startBtn">开始看地图</button>
-        <button class="btn ghost" id="heroListBtn">直接生成清单</button>
-      </div>
-      <div class="metrics">
-        <div class="metric"><b>5 类</b><span>能力方向</span></div>
-        <div class="metric"><b>12 个</b><span>核心能力点</span></div>
-        <div class="metric"><b>3 个</b><span>优先尝试能力</span></div>
+      <p class="lead">这不是测试平台或工具目录，而是一张能力地图：把 AI 在测试流程中真正能做的事，整理成 5 类、13 项能力。先看到全景，再搜索定位，点开任意一项看懂它的边界与成熟度。</p>
+      <div class="stats">
+        <div class="stat"><b>5 类</b><span>能力方向</span></div>
+        <div class="stat"><b>13 项</b><span>核心能力</span></div>
+        <div class="stat"><b>4 级</b><span>成熟度口径</span></div>
       </div>
     </div>
-  </section>
 
-  <section class="stage" id="stage-graph">
-    <div class="card">
-      <div class="stagehead">
-        <div><b>能力图谱</b> · 点击分类聚焦，点击能力看详情</div>
-        <div class="right"><span id="focusText">全部能力</span><button class="mini" id="clearFocus">清除聚焦</button></div>
-      </div>
-      <div class="canvas">
-        <svg id="graph" viewBox="0 0 1000 640"></svg>
-        <div class="focusbadge" id="focusBadge">5 类能力 · 12 个核心能力点</div>
-        <div class="legend" id="legend"></div>
-      </div>
-    </div>
-    <div class="actions">
-      <button class="btn" id="graphBack">返回首页</button>
-      <button class="btn primary" id="graphList">生成优先清单</button>
-    </div>
-  </section>
-
-  <section class="stage" id="stage-detail">
-    <div class="card detail">
-      <div class="detail-main">
-        <button class="back" id="detailBack">← 返回图谱</button>
-        <div class="badge" id="detailBadge">类别</div>
-        <h2 id="detailTitle">能力名称</h2>
-        <p class="def" id="detailDef"></p>
-        <div class="sections">
-          <div class="box"><h4>AI 做什么</h4><p id="detailAI"></p></div>
-          <div class="box"><h4>人做什么</h4><p id="detailHuman"></p></div>
-          <div class="box"><h4>具体例子</h4><p id="detailExample"></p></div>
-          <div class="box"><h4>为什么值得先试</h4><p id="detailWhy"></p></div>
+    <div class="toolbar">
+      <div class="searchrow">
+        <div class="searchbox">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="search" type="text" placeholder="搜索能力名称或关键词，例如：回归、缺陷、用例" autocomplete="off">
+          <button class="clear" id="clearSearch" title="清除搜索" hidden>×</button>
         </div>
+        <div class="resultcount" id="resultCount">显示 <b>13</b> / 13 项能力</div>
       </div>
-      <aside class="side">
-        <h3>能力信息</h3>
-        <div class="field"><span>适用阶段</span><b id="detailStage"></b></div>
-        <div class="field"><span>成熟度</span><b id="detailMaturity"></b></div>
-        <div class="field"><span>AI 角色</span><b id="detailRole"></b></div>
-        <button class="btn primary add" id="addBtn">加入优先清单</button>
-        <button class="btn alt" id="nextBtn">看另一个能力</button>
-      </aside>
+      <div class="filters">
+        <div class="filtergroup" id="catFilters"><span class="flabel">分类</span></div>
+        <div class="filtergroup" id="stageFilters"><span class="flabel">阶段</span></div>
+      </div>
+    </div>
+
+    <div class="groups" id="groups"></div>
+
+    <div class="empty" id="emptyState" hidden>
+      <h3>没有匹配的能力</h3>
+      <p>试试更短的关键词，或清除筛选条件。</p>
+      <button id="resetFilters">清除全部筛选</button>
+    </div>
+
+    <div class="statusbar">
+      <div class="left">按测试工作流分类 · 点击任意能力查看详情 · 链接可直接分享</div>
+      <div class="legend" id="legend"></div>
     </div>
   </section>
 
-  <section class="stage" id="stage-list">
-    <div class="card shortlist">
-      <div class="eyebrow">Your Starter List</div>
-      <h1>从这 3 个能力开始</h1>
-      <p class="lead">选择最想先尝试的 3 个能力。清单会告诉你为什么先试，以及适合在哪个阶段用。</p>
-      <div class="shortgrid" id="slots"></div>
-      <div class="out">
-        <textarea id="listText" readonly></textarea>
-        <div class="outbar">
-          <button class="btn primary" id="copyBtn">复制清单</button>
-          <button class="btn" id="recommendBtn">使用推荐组合</button>
-          <button class="btn ghost" id="listBack">返回图谱</button>
-        </div>
-      </div>
+  <!-- 视图二：详情 -->
+  <section class="view" id="viewDetail" hidden>
+    <div class="detailhead">
+      <button class="back" id="backBtn">← 返回总览</button>
     </div>
+    <article class="detailcard">
+      <div class="dbadge" id="dBadge"><span class="cdot"></span><span id="dBadgeText">分类</span></div>
+      <h2 class="dtitle" id="dTitle">能力名称</h2>
+      <p class="ddef" id="dDef"></p>
+      <div class="meta" id="dMeta"></div>
+      <div class="explain">
+        <div class="box"><h4><span class="role-ico">✦</span>AI 做什么</h4><p id="dAI"></p></div>
+        <div class="box"><h4><span class="role-ico">◎</span>人做什么</h4><p id="dHuman"></p></div>
+        <div class="box"><h4><span class="role-ico">▸</span>具体例子</h4><p id="dExample"></p></div>
+        <div class="box"><h4><span class="role-ico">◈</span>怎么用更稳</h4><p id="dTip"></p></div>
+      </div>
+      <div class="related">
+        <h3>相关能力</h3>
+        <div class="relrow" id="dRelated"></div>
+      </div>
+      <div class="detailfoot">
+        <span class="note">成熟度按“效果稳定性 + 落地广度”判断，不代表技术新颖度。</span>
+        <button class="back" id="backBtn2">← 返回总览</button>
+      </div>
+    </article>
   </section>
+
 </main>
-
-<div class="toast" id="toast"></div>
 
 <script>
 const CATS=[
- {id:'strategy',name:'需求与策略增强',short:'需求策略',color:'#5B8DEF'},
- {id:'design',name:'测试设计生成',short:'测试设计',color:'#8B7CF6'},
- {id:'exec',name:'测试执行增强',short:'执行增强',color:'#2BB6A8'},
- {id:'diagnose',name:'缺陷与诊断增强',short:'缺陷诊断',color:'#E8913A'},
- {id:'insight',name:'质量洞察与表达',short:'质量洞察',color:'#D4576B'}
+  {id:'strategy',name:'需求与策略增强',desc:'先弄明白要测什么',color:'#5B8DEF',bg:'rgba(91,141,239,.10)'},
+  {id:'design',name:'测试设计生成',desc:'把要测的变成可执行',color:'#8B7CF6',bg:'rgba(139,124,246,.10)'},
+  {id:'exec',name:'测试执行增强',desc:'跑得更快、更准',color:'#2BB6A8',bg:'rgba(43,182,168,.10)'},
+  {id:'diagnose',name:'缺陷与诊断增强',desc:'出问题后快速定位',color:'#E8913A',bg:'rgba(232,145,58,.10)'},
+  {id:'insight',name:'质量洞察与表达',desc:'给决策一个清楚的交代',color:'#D4576B',bg:'rgba(212,87,107,.10)'}
 ];
 const CAPS=[
- {id:'ambiguity',cat:'strategy',name:'需求歧义识别',stage:'需求',maturity:'可用',role:'分析',
-  def:'用 AI 找出需求文档里不清楚、前后矛盾或缺少验收条件的地方。',
-  ai:'扫描需求文本，标出模糊词、缺失条件和潜在冲突，并给出需要澄清的问题。',
-  human:'确认哪些歧义真正影响测试，补充业务背景并推动需求方澄清。',
-  example:'“系统应快速响应”会被标为模糊，并建议改成明确响应时间。',
-  why:'低风险，能直接减少因需求不清导致的返工。'},
- {id:'acceptance',cat:'strategy',name:'验收标准生成',stage:'需求 / 设计',maturity:'可用',role:'生成',
-  def:'把用户故事或需求描述转成可验证的验收标准。',
-  ai:'根据需求草拟 Given-When-Then 或清单式验收标准，并补上边界条件。',
-  human:'评审验收标准是否符合业务规则，删掉不准确或过度推断的内容。',
-  example:'“支持企业登录”被转成 SSO 成功、失败、权限不足等验收场景。',
-  why:'适合作为 AI 测试入门，因为产出容易检查、价值直接。'},
- {id:'casegen',cat:'design',name:'测试用例生成',stage:'设计 / 测试',maturity:'成熟',role:'生成',
-  def:'根据需求、用户故事或接口说明自动生成测试点和测试用例草稿。',
-  ai:'生成正向、边界、异常和回归用例，并给出覆盖意图。',
-  human:'判断用例优先级，补充业务规则，删除不合理用例。',
-  example:'输入登录需求后，生成密码错误、锁定、验证码失败等用例。',
-  why:'见效快，是最容易让团队感知 AI 价值的起点。'},
- {id:'boundary',cat:'design',name:'边界与异常路径生成',stage:'设计 / 测试',maturity:'可用',role:'生成',
-  def:'针对输入边界、异常状态和依赖失败生成测试路径。',
-  ai:'识别参数边界、空值、超长、并发、超时等异常组合。',
-  human:'确认哪些异常路径有业务意义，避免生成无价值组合爆炸。',
-  example:'金额字段自动生成 0、负数、最大值、小数位超限等场景。',
-  why:'能补足人工容易遗漏的异常场景，且结果可快速评审。'},
- {id:'explore',cat:'design',name:'探索式测试线索推荐',stage:'测试',maturity:'可用',role:'推荐',
-  def:'基于历史缺陷、变更和模块风险，推荐探索式测试方向。',
-  ai:'生成 charter、启发式问题和值得探索的高风险区域。',
-  human:'依靠经验选择线索，执行探索并记录发现。',
-  example:'支付模块近期缺陷多，AI 推荐从优惠券叠加和退款链路探索。',
-  why:'能激活经验型测试，比“全量遍历”更适合复杂系统。'},
- {id:'selfheal',cat:'exec',name:'自愈测试',stage:'测试',maturity:'可用',role:'修复',
-  def:'当页面元素或定位方式变化时，由 AI 尝试自动修正测试脚本。',
-  ai:'识别失效定位符，推荐新定位策略并生成修复建议。',
-  human:'确认修复没有改变断言语义，防止“修到能通过但测错对象”。',
-  example:'按钮 id 变化后，AI 改用可访问名称和邻近文本重新定位。',
-  why:'直接降低 UI 自动化维护成本，但需要强评审。'},
- {id:'regression',cat:'exec',name:'智能回归选择',stage:'测试 / 发布',maturity:'可用',role:'推荐',
-  def:'根据代码变更、历史缺陷和用例关联，推荐本轮该跑哪些回归用例。',
-  ai:'缩小回归范围，给出高相关用例集合和遗漏风险提示。',
-  human:'结合发布风险决定是否扩大范围。',
-  example:'只改了订单状态机，AI 推荐订单、支付、退款相关回归集。',
-  why:'能减少等待时间，但必须控制漏测风险。'},
- {id:'failure',cat:'diagnose',name:'失败归因',stage:'测试',maturity:'可用',role:'分析',
-  def:'自动分析测试失败原因，区分产品缺陷、脚本问题和环境问题。',
-  ai:'聚合报错、堆栈、日志和最近变更，给出可能原因排序。',
-  human:'确认根因并记录结论，避免误把脚本问题当产品缺陷。',
-  example:'接口超时被归因到测试环境数据库慢查询，而非业务功能缺陷。',
-  why:'能明显减少失败排查时间，适合作为诊断类能力入口。'},
- {id:'defect',cat:'diagnose',name:'智能缺陷分析',stage:'测试 / 发布',maturity:'成熟',role:'分析',
-  def:'对缺陷进行去重、分类、优先级建议和趋势分析。',
-  ai:'识别重复缺陷，聚类相似问题，估算影响范围。',
-  human:'最终判断严重程度和修复优先级。',
-  example:'50 条崩溃日志被聚成 3 类根因，减少重复分派。',
-  why:'成熟度高，容易在已有缺陷流程中验证效果。'},
- {id:'logs',cat:'diagnose',name:'日志异常分析',stage:'测试 / 运维',maturity:'可用',role:'分析',
-  def:'从大量日志中识别异常模式、关键报错和关联事件。',
-  ai:'提炼异常摘要，定位高频错误和时间线关联。',
-  human:'结合业务上下文确认是否是真实问题。',
-  example:'从压测日志中发现某接口 5xx 与连接池耗尽相关。',
-  why:'适合处理人工难以快速扫完的大体量日志。'},
- {id:'report',cat:'insight',name:'测试报告摘要',stage:'测试 / 发布',maturity:'成熟',role:'总结',
-  def:'把测试执行结果压缩成面向决策的摘要。',
-  ai:'生成通过率、失败类型、风险点和待决策事项摘要。',
-  human:'确认措辞准确，补充 AI 不知道的业务风险。',
-  example:'把 20 页测试报告压缩成 1 页发布风险摘要。',
-  why:'低风险、高频、易展示，是团队沟通场景的好起点。'},
- {id:'risk',cat:'insight',name:'质量风险摘要',stage:'发布 / 运维',maturity:'演进中',role:'预测',
-  def:'结合缺陷、变更和测试结果，输出当前版本的主要质量风险。',
-  ai:'汇总多源信号，给出风险等级和需要关注的范围。',
-  human:'做最终发布判断，并为高风险项安排验证或缓解。',
-  example:'AI 提示订单链路因近期改动多、回归失败集中而风险偏高。',
-  why:'价值高但成熟度较低，适合作为进阶尝试。'}
+  {id:'ambiguity',cat:'strategy',name:'需求歧义识别',stage:'需求',maturity:'可用',role:'分析',
+   def:'用 AI 找出需求里不清楚、前后矛盾或缺少验收条件的地方，把模糊表述变成可澄清的问题。',
+   ai:'扫描需求文本，标出模糊词、缺失条件和潜在冲突，并生成需要澄清的问题条目。',
+   human:'判断哪些歧义真正影响测试，补充业务背景，推动需求方澄清并确认结论。',
+   example:'“系统应快速响应”被标为模糊，并建议改为“95% 请求在 2 秒内返回”。',
+   tip:'先让 AI 标出可疑点，再由人筛选高影响项；不要把 AI 的问题条目直接当成需求结论。',
+   keywords:['需求','歧义','模糊','澄清','评审'],related:['acceptance']},
+  {id:'acceptance',cat:'strategy',name:'验收标准生成',stage:'需求',maturity:'成熟',role:'生成',
+   def:'把用户故事或需求描述转成可验证的验收标准，让“做完没有”有明确判断依据。',
+   ai:'根据需求草拟 Given-When-Then 或条目式验收标准，并补上边界条件。',
+   human:'评审验收标准是否符合业务规则，删掉不准确或过度推断的内容。',
+   example:'“支持企业登录”被转成 SSO 成功、失败、权限不足等验收场景。',
+   tip:'把需求原文和已有验收标准一起给 AI，产出会更贴合团队既有格式。',
+   keywords:['验收标准','AC','Given When Then','用户故事','需求'],related:['ambiguity','casegen']},
+  {id:'casegen',cat:'design',name:'测试用例生成',stage:'设计',maturity:'成熟',role:'生成',
+   def:'根据需求、用户故事或接口说明，自动生成测试点和测试用例草稿。',
+   ai:'生成正向、边界、异常和回归用例，并给出每条用例的覆盖意图。',
+   human:'判断用例优先级，补充业务规则，删除不合理或重复的用例。',
+   example:'输入登录需求后，生成密码错误、账号锁定、验证码失败等用例。',
+   tip:'提供越完整的上下文（需求 + 接口 + 历史缺陷），生成质量越高；务必人工评审后再入库。',
+   keywords:['用例','测试用例','生成','覆盖','需求'],related:['boundary','testdata']},
+  {id:'boundary',cat:'design',name:'边界与异常路径生成',stage:'设计',maturity:'可用',role:'生成',
+   def:'针对输入边界、异常状态和依赖失败生成测试路径，补足人工容易遗漏的场景。',
+   ai:'识别参数边界、空值、超长、并发、超时等异常组合。',
+   human:'确认哪些异常路径有业务意义，避免生成无价值的组合爆炸。',
+   example:'金额字段自动生成 0、负数、最大值、小数位超限等场景。',
+   tip:'限定字段和依赖范围再生成，避免组合爆炸；重点评审与业务规则冲突的异常项。',
+   keywords:['边界','异常','空值','超长','并发','路径'],related:['casegen','testdata']},
+  {id:'testdata',cat:'design',name:'测试数据生成',stage:'设计',maturity:'可用',role:'生成',
+   def:'根据字段规则和约束生成符合要求的测试数据，同时覆盖合法值与非法值。',
+   ai:'依据字段类型、格式和依赖关系构造数据集，覆盖典型值、边界值与异常值。',
+   human:'确认数据符合业务规则与合规要求，补充真实场景数据。',
+   example:'为身份证字段生成合法号码、校验位错误、格式错误等多组数据。',
+   tip:'涉及个人信息时只用脱敏或合成数据；先小批量验证格式，再批量生成。',
+   keywords:['测试数据','造数','数据生成','字段','约束','脱敏'],related:['casegen','boundary']},
+  {id:'explore',cat:'design',name:'探索式测试线索推荐',stage:'执行',maturity:'演进中',role:'推荐',
+   def:'基于历史缺陷、变更和模块风险，推荐值得探索的方向和启发式问题。',
+   ai:'生成探索 charter、启发式问题和值得关注的高风险区域。',
+   human:'依靠经验选择线索，执行探索并记录发现。',
+   example:'支付模块近期缺陷多，AI 推荐从优惠券叠加和退款链路探索。',
+   tip:'把它当作“灵感来源”而非测试结论；结合模块历史与变更记录使用效果更好。',
+   keywords:['探索式','charter','启发式','线索','风险'],related:['boundary','risk']},
+  {id:'selfheal',cat:'exec',name:'自愈测试',stage:'执行',maturity:'可用',role:'修复',
+   def:'当页面元素或定位方式变化时，由 AI 尝试自动修正测试脚本。',
+   ai:'识别失效定位符，推荐新定位策略并生成修复建议。',
+   human:'确认修复没有改变断言语义，防止“修到能通过但测错对象”。',
+   example:'按钮 id 变化后，AI 改用可访问名称和邻近文本重新定位。',
+   tip:'务必人工评审每次自动修复，重点核对断言是否仍指向同一业务对象。',
+   keywords:['自愈','定位符','UI 自动化','脚本修复','维护'],related:['regression']},
+  {id:'regression',cat:'exec',name:'智能回归选择',stage:'执行',maturity:'可用',role:'推荐',
+   def:'根据代码变更、历史缺陷和用例关联，推荐本轮该跑哪些回归用例。',
+   ai:'缩小回归范围，给出高相关用例集合和遗漏风险提示。',
+   human:'结合发布风险决定是否扩大范围。',
+   example:'只改了订单状态机，AI 推荐订单、支付、退款相关回归集。',
+   tip:'高风险发布不要只信推荐结果；保留一条全量回归作为安全网。',
+   keywords:['回归','选择','变更','范围','优先级'],related:['selfheal','risk']},
+  {id:'failure',cat:'diagnose',name:'失败归因',stage:'诊断',maturity:'可用',role:'分析',
+   def:'自动分析测试失败原因，区分产品缺陷、脚本问题和环境问题。',
+   ai:'聚合报错、堆栈、日志和最近变更，给出可能原因排序。',
+   human:'确认根因并记录结论，避免误把脚本问题当产品缺陷。',
+   example:'接口超时被归因到测试环境数据库慢查询，而非业务功能缺陷。',
+   tip:'把最近变更记录一起提供给 AI，能显著提升归因准确率。',
+   keywords:['失败','归因','排查','根因','报错'],related:['defect','logs']},
+  {id:'defect',cat:'diagnose',name:'智能缺陷分析',stage:'诊断',maturity:'成熟',role:'分析',
+   def:'对缺陷进行去重、分类、优先级建议和趋势分析。',
+   ai:'识别重复缺陷，聚类相似问题，估算影响范围。',
+   human:'最终判断严重程度和修复优先级。',
+   example:'50 条崩溃日志被聚成 3 类根因，减少重复分派。',
+   tip:'先用历史缺陷校准聚类口径，再逐步扩大到新缺陷；定期清理误合并。',
+   keywords:['缺陷','去重','分类','聚类','优先级'],related:['failure','logs']},
+  {id:'logs',cat:'diagnose',name:'日志异常分析',stage:'诊断',maturity:'可用',role:'分析',
+   def:'从大量日志中识别异常模式、关键报错和关联事件。',
+   ai:'提炼异常摘要，定位高频错误和时间线关联。',
+   human:'结合业务上下文确认是否是真实问题。',
+   example:'从压测日志中发现某接口 5xx 与连接池耗尽相关。',
+   tip:'限定时间窗口和服务范围再分析，减少噪音；对 AI 标记的高频项做人工复核。',
+   keywords:['日志','异常','报错','分析','关联'],related:['failure','defect']},
+  {id:'report',cat:'insight',name:'测试报告摘要',stage:'发布',maturity:'成熟',role:'总结',
+   def:'把测试执行结果压缩成面向决策的摘要。',
+   ai:'生成通过率、失败类型、风险点和待决策事项摘要。',
+   human:'确认措辞准确，补充 AI 不知道的业务风险。',
+   example:'把 20 页测试报告压缩成 1 页发布风险摘要。',
+   tip:'明确摘要受众（开发 / 管理者），AI 输出后再人工补充业务侧风险判断。',
+   keywords:['报告','摘要','总结','通过率','发布'],related:['risk']},
+  {id:'risk',cat:'insight',name:'质量风险摘要',stage:'发布',maturity:'演进中',role:'预测',
+   def:'结合缺陷、变更和测试结果，输出当前版本的主要质量风险。',
+   ai:'汇总多源信号，给出风险等级和需要关注的范围。',
+   human:'做最终发布判断，并为高风险项安排验证或缓解。',
+   example:'AI 提示订单链路因近期改动多、回归失败集中而风险偏高。',
+   tip:'作为辅助判断而非发布依据；高风险提示需要人工验证后再决定是否加测。',
+   keywords:['风险','预测','发布','质量','摘要'],related:['report','regression']}
 ];
 
-const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const $=s=>document.querySelector(s);
 const catById=Object.fromEntries(CATS.map(c=>[c.id,c]));
 const capById=Object.fromEntries(CAPS.map(c=>[c.id,c]));
-const stageIds=['hero','graph','detail','list'];
-const stageNames=['价值','图谱','详情','清单'];
-const params=new URLSearchParams(location.search);
-const initialStage=stageIds.includes(params.get('stage'))?params.get('stage'):'hero';
-const state={stage:initialStage,focus:null,current:params.get('cap')&&capById[params.get('cap')]?params.get('cap'):'casegen',selected:[]};
+const STAGES=['需求','设计','执行','诊断','发布'];
+const state={view:'overview',q:'',cat:'all',stage:'all',current:null};
 
-function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800)}
-function renderProgress(){const current=stageIds.indexOf(state.stage);$('#progress').innerHTML=stageIds.map((id,i)=>'<div class="step '+(i===current?'on':'')+'"><span>'+(i+1)+'</span>'+stageNames[i]+'</div>').join('')}
-function showStage(name){
-  state.stage=name;
-  $$('.stage').forEach(s=>s.classList.remove('active'));
-  $('#stage-'+name).classList.add('active');
-  renderProgress();
-  window.scrollTo({top:0,behavior:'smooth'});
-  if(name==='graph')renderGraph();
-  if(name==='list')renderList();
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+function matColor(m){return m==='成熟'?'var(--mature)':m==='可用'?'var(--usable)':'var(--emerging)'}
+
+function buildFilters(){
+  $('#catFilters').insertAdjacentHTML('beforeend',CATS.map(c=>'<button class="chip" data-cat="'+c.id+'"><span class="dot" style="background:'+c.color+'"></span>'+c.name+'</button>').join(''));
+  $('#stageFilters').insertAdjacentHTML('beforeend',STAGES.map(s=>'<button class="chip" data-stage="'+s+'">'+s+'</button>').join(''));
+  $('#legend').innerHTML=CATS.map(c=>'<span><i style="background:'+c.color+'"></i>'+c.name+'</span>').join('');
+  $$('#catFilters .chip').forEach(b=>b.onclick=()=>{state.cat=state.cat===b.dataset.cat?'all':b.dataset.cat;syncChips();renderOverview()});
+  $$('#stageFilters .chip').forEach(b=>b.onclick=()=>{state.stage=state.stage===b.dataset.stage?'all':b.dataset.stage;syncChips();renderOverview()});
 }
-function updateNav(){ $('#navCount').textContent=state.selected.length }
-function edge(x1,y1,x2,y2,hot){return '<line class="edge'+(hot?' hot':'')+'" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(hot?'#5b8def':'#d0d0d8')+'"/>'}
-function renderGraph(){
-  const svg=$('#graph'),cx=500,cy=320,R1=175,R2=300;
-  let s='',positions={};
-  CATS.forEach((cat,i)=>{
-    const a=-Math.PI/2+i*Math.PI*2/CATS.length;
-    positions[cat.id]={x:cx+R1*Math.cos(a),y:cy+R1*Math.sin(a),a};
-  });
-  CAPS.forEach(cap=>{
-    const base=positions[cap.cat],list=CAPS.filter(c=>c.cat===cap.cat),j=list.findIndex(c=>c.id===cap.id),span=.30;
-    const a=base.a+(j-(list.length-1)/2)*span;
-    positions[cap.id]={x:Math.max(90,Math.min(910,cx+R2*Math.cos(a))),y:Math.max(36,Math.min(604,cy+R2*Math.sin(a))),a};
-  });
-  s+=edge(cx,cy,positions.strategy.x,positions.strategy.y,false);
-  CATS.forEach(cat=>{const p=positions[cat.id],active=!state.focus||state.focus===cat.id;
-    s+='<g class="hub '+(active?'':'dim')+'" data-cat="'+cat.id+'"><circle cx="'+p.x+'" cy="'+p.y+'" r="31" fill="'+cat.color+'"/><text x="'+p.x+'" y="'+(p.y-1)+'">'+cat.short+'</text><text class="count" x="'+p.x+'" y="'+(p.y+14)+'">'+CAPS.filter(c=>c.cat===cat.id).length+' 个</text></g>';
-  });
-  CAPS.forEach(cap=>{
-    const p=positions[cap.id],c=catById[cap.cat],active=!state.focus||state.focus===cap.cat,w=Math.max(86,cap.name.length*12+22),sel=state.selected.includes(cap.id);
-    s+=edge(positions[cap.cat].x,positions[cap.cat].y,p.x,p.y,active&&state.focus===cap.cat);
-    s+='<g class="cap '+(active?'':'dim')+'" data-cap="'+cap.id+'"><rect x="'+(p.x-w/2)+'" y="'+(p.y-14)+'" width="'+w+'" height="28" rx="10" stroke="'+c.color+'"/><text x="'+p.x+'" y="'+(p.y+4)+'">'+cap.name+'</text>'+(sel?'<circle class="check" cx="'+(p.x+w/2-8)+'" cy="'+(p.y-14+8)+'" r="4"/>':'')+'</g>';
-  });
-  s+='<g><circle cx="'+cx+'" cy="'+cy+'" r="47" fill="#1d1d1f"/><text x="'+cx+'" y="'+(cy-3)+'" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">AI 测试</text><text x="'+cx+'" y="'+(cy+16)+'" fill="#fff" font-size="10" text-anchor="middle" opacity=".8">能力全景</text></g>';
-  svg.innerHTML=s;
-  $('#focusText').textContent=state.focus?catById[state.focus].name:'全部能力';
-  $('#focusBadge').textContent=state.focus?catById[state.focus].name+' · '+CAPS.filter(c=>c.cat===state.focus).length+' 个能力':'5 类能力 · 12 个核心能力点';
-  $$('[data-cat]',svg).forEach(el=>el.onclick=()=>{state.focus=state.focus===el.dataset.cat?null:el.dataset.cat;renderGraph()});
-  $$('[data-cap]',svg).forEach(el=>el.onclick=()=>openDetail(el.dataset.cap));
+function $$(s,r){return Array.from((r||document).querySelectorAll(s))}
+function syncChips(){
+  $$('#catFilters .chip').forEach(b=>b.classList.toggle('on',b.dataset.cat===state.cat));
+  $$('#stageFilters .chip').forEach(b=>b.classList.toggle('on',b.dataset.stage===state.stage));
 }
-function renderLegend(){$('#legend').innerHTML=CATS.map(c=>'<span><i style="background:'+c.color+'"></i>'+c.short+'</span>').join('')}
-function openDetail(id){
-  state.current=id;const c=capById[id],cat=catById[c.cat];
-  $('#detailBadge').textContent=cat.name;$('#detailBadge').style.background=cat.color;
-  $('#detailTitle').textContent=c.name;$('#detailDef').textContent=c.def;
-  $('#detailAI').textContent=c.ai;$('#detailHuman').textContent=c.human;$('#detailExample').textContent=c.example;$('#detailWhy').textContent=c.why;
-  $('#detailStage').textContent=c.stage;$('#detailMaturity').textContent=c.maturity;$('#detailRole').textContent=c.role;
-  updateAddBtn();showStage('detail');
+function match(cap){
+  if(state.cat!=='all'&&cap.cat!==state.cat)return false;
+  if(state.stage!=='all'&&cap.stage!==state.stage)return false;
+  const q=state.q.trim().toLowerCase();
+  if(!q)return true;
+  const core=(cap.name+' '+cap.keywords.join(' ')).toLowerCase();
+  const rest=(cap.def+' '+cap.example+' '+cap.role).toLowerCase();
+  return core.includes(q)||rest.includes(q);
 }
-function updateAddBtn(){$('#addBtn').textContent=state.selected.includes(state.current)?'从清单移出':'加入优先清单'}
-function toggleSelected(){
-  const id=state.current;
-  if(state.selected.includes(id)){state.selected=state.selected.filter(x=>x!==id);toast('已从清单移出')}
-  else{if(state.selected.length>=3){toast('最多选择 3 个能力');return}state.selected.push(id);toast('已加入优先清单')}
-  updateNav();updateAddBtn();
+function score(cap){
+  const q=state.q.trim().toLowerCase();
+  if(!q)return 0;
+  return (cap.name.toLowerCase().includes(q)?0:1)+(cap.keywords.join(' ').toLowerCase().includes(q)?0:1);
 }
-function renderList(){
-  const slots=$('#slots');
-  slots.innerHTML=[0,1,2].map(i=>{
-    const id=state.selected[i],c=id?capById[id]:null;
-    return '<div class="slot '+(c?'filled':'')+'"><div class="num">0'+(i+1)+'</div>'+(c?'<h3>'+c.name+'</h3><p><b>'+c.stage+'</b> · '+c.why+'</p><button data-remove="'+c.id+'">移出</button>':'<h3>待选择</h3><p>回到图谱挑一个你想先尝试的能力。</p>')+'</div>';
+function renderOverview(){
+  const list=CAPS.filter(match).sort((a,b)=>score(a)-score(b));
+  $('#resultCount').innerHTML='显示 <b>'+list.length+'</b> / '+CAPS.length+' 项能力';
+  $('#clearSearch').hidden=!state.q;
+  const has=list.length>0;
+  $('#groups').hidden=!has;
+  $('#emptyState').hidden=has;
+  if(!has){$('#groups').innerHTML='';return}
+  const html=CATS.map(c=>{
+    const items=list.filter(x=>x.cat===c.id);
+    if(!items.length)return '';
+    const nodes=items.map(cap=>'<button class="node" data-cap="'+cap.id+'" style="--cat-color:'+c.color+'">'+
+      '<div class="nodetop"><span class="nodename"><span class="cdot" style="background:'+c.color+'"></span>'+esc(cap.name)+'</span>'+
+      '<span class="mtag '+cap.maturity+'">'+cap.maturity+'</span></div>'+
+      '<p class="nodedef">'+esc(cap.def)+'</p>'+
+      '<div class="nodefoot"><span class="pill">'+cap.stage+'</span><span class="pill">AI '+cap.role+'</span></div></button>').join('');
+    return '<section class="group" style="--cat-color:'+c.color+'">'+
+      '<div class="grouphead"><h2>'+c.name+'</h2><p>'+c.desc+'</p><span class="gcount">'+items.length+' 项</span></div>'+
+      '<div class="grid">'+nodes+'</div></section>';
   }).join('');
-  $$('[data-remove]').forEach(b=>b.onclick=()=>{state.selected=state.selected.filter(x=>x!==b.dataset.remove);renderList();updateNav()});
-  const lines=['我的 AI 测试优先尝试清单',''];
-  if(!state.selected.length)lines.push('尚未选择能力。');
-  state.selected.forEach((id,i)=>{const c=capById[id];lines.push((i+1)+'. '+c.name,'   阶段：'+c.stage,'   为什么先试：'+c.why,'')});
-  $('#listText').value=lines.join('\n');
+  $('#groups').innerHTML=html;
+  $$('#groups .node').forEach(b=>b.onclick=()=>openDetail(b.dataset.cap));
 }
-function recommend(){state.selected=['casegen','failure','report'];updateNav();renderList();toast('已使用推荐组合')}
-function copyList(){
-  const text=$('#listText').value;
-  navigator.clipboard?.writeText(text).then(()=>toast('清单已复制')).catch(()=>{$('#listText').select();document.execCommand('copy');toast('清单已复制')});
+function resetFilters(){state.q='';state.cat='all';state.stage='all';$('#search').value='';syncChips();renderOverview()}
+
+function openDetail(id,push){
+  const c=capById[id];if(!c){backToOverview();return}
+  state.current=id;
+  const cat=catById[c.cat];
+  const card=$('#viewDetail .detailcard');
+  card.style.setProperty('--cat-color',cat.color);
+  card.style.setProperty('--cat-bg',cat.bg);
+  $('#dBadgeText').textContent=cat.name;
+  $('#dTitle').textContent=c.name;
+  $('#dDef').textContent=c.def;
+  $('#dAI').textContent=c.ai;
+  $('#dHuman').textContent=c.human;
+  $('#dExample').textContent=c.example;
+  $('#dTip').textContent=c.tip;
+  $('#dMeta').innerHTML=[
+    ['所属分类',cat.name],['适用阶段',c.stage],['成熟度',c.maturity],['AI 角色',c.role]
+  ].map(([k,v])=>'<div class="metaitem"><span>'+k+'</span><b>'+v+'</b></div>').join('');
+  const rel=(c.related||[]).map(r=>capById[r]).filter(Boolean);
+  const same=CAPS.filter(x=>x.cat===c.cat&&x.id!==c.id&&!rel.some(r=>r.id===x.id));
+  const show=rel.concat(same).slice(0,4);
+  $('#dRelated').innerHTML=show.map(r=>'<button class="relcard" data-rel="'+r.id+'">'+esc(r.name)+'<span class="rarr">→</span></button>').join('');
+  $$('#dRelated .relcard').forEach(b=>b.onclick=()=>openDetail(b.dataset.rel,true));
+  switchView('detail');
+  document.title=c.name+' · AI 测试能力图谱';
+  if(push!==false)history.pushState({cap:id},'','?cap='+encodeURIComponent(id));
+}
+function backToOverview(push){
+  switchView('overview');
+  document.title='AI 测试能力图谱 · 一张图看懂 AI 如何增强测试';
+  if(push!==false)history.pushState({},'',location.pathname);
+}
+function switchView(v){
+  state.view=v;
+  $('#viewOverview').hidden=v!=='overview';
+  $('#viewDetail').hidden=v!=='detail';
+  $('#navHint').textContent=v==='detail'?'能力详情':'5 类 · 13 项能力';
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
-$('#startBtn').onclick=()=>showStage('graph');
-$('#heroListBtn').onclick=()=>showStage('list');
-$('#navList').onclick=()=>showStage('list');
-$('#graphBack').onclick=()=>showStage('hero');
-$('#graphList').onclick=()=>showStage('list');
-$('#detailBack').onclick=()=>showStage('graph');
-$('#listBack').onclick=()=>showStage('graph');
-$('#clearFocus').onclick=()=>{state.focus=null;renderGraph()};
-$('#addBtn').onclick=toggleSelected;
-$('#nextBtn').onclick=()=>{const i=CAPS.findIndex(c=>c.id===state.current);openDetail(CAPS[(i+1)%CAPS.length].id)};
-$('#recommendBtn').onclick=recommend;
-$('#copyBtn').onclick=copyList;
+$('#search').addEventListener('input',e=>{state.q=e.target.value;renderOverview()});
+$('#clearSearch').onclick=()=>{state.q='';$('#search').value='';renderOverview();$('#search').focus()};
+$('#resetFilters').onclick=resetFilters;
+$('#backBtn').onclick=()=>backToOverview();
+$('#backBtn2').onclick=()=>backToOverview();
+window.addEventListener('popstate',()=>{
+  const id=new URLSearchParams(location.search).get('cap');
+  if(id&&capById[id])openDetail(id,false);else backToOverview(false);
+});
 
-renderLegend();updateNav();
-if(initialStage==='detail')openDetail(state.current);else showStage(initialStage);
+buildFilters();
+renderOverview();
+const initCap=new URLSearchParams(location.search).get('cap');
+if(initCap&&capById[initCap])openDetail(initCap,false);
 </script>
 </body>
 </html>
