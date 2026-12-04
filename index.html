@@ -226,6 +226,11 @@ h1{font-size:35px;font-weight:680;letter-spacing:-.042em;line-height:1.16;margin
 .refhead b{font-size:10px;font-weight:650;word-break:break-word}
 .reftag{font-size:7.5px;color:var(--sub);background:var(--bg);border-radius:5px;padding:1px 4px;white-space:nowrap}
 .refbody p{font-size:9px;line-height:1.5;color:var(--sub);margin-top:2px}
+.ref-link{text-decoration:none;color:inherit;display:block;cursor:pointer}
+.ref-link:hover .refhead b,.ref-link:focus-visible .refhead b{color:var(--dc)}
+.ref-link:focus-visible{outline:2px solid var(--dc);outline-offset:2px;border-radius:6px}
+.refgo{margin-left:auto;flex:none;font-size:10px;color:var(--dc);opacity:.55;transition:opacity .16s,transform .16s}
+.ref-link:hover .refgo,.ref-link:focus-visible .refgo{opacity:1;transform:translate(1px,-1px)}
 
 @media(max-width:1100px){
   .flow{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -415,6 +420,43 @@ const TECH={
  risk:{steps:['缺陷 + 变更 + 测试结果','多源信号融合 + 风险评分','版本质量风险与关注范围'],mech:'把缺陷密度、变更规模、回归失败率等信号融合为风险等级，给出关注范围；只作辅助判断，不替代发布决策。',refs:[{n:'阿里 SREWorks',t:'阿里开源',d:'感知-决策-执行体系，公开资料强调智能告警与风险控制。'},{n:'腾讯 Metis',t:'腾讯开源',d:'AIOps 学件平台，做异常检测与根因分析，可辅助发布风险判断。'},{n:'字节电商风险模型',t:'字节实践',d:'风险模型 + 用例生成，公开数据称电商场景采纳率 79%。'}]},
  logs:{steps:['海量日志','模板挖掘 + 异常检测 + LLM 研判','异常摘要与关联事件'],mech:'先把日志聚成模板，再用统计或树模型找异常模式，模型补充时间线关联研判；高频项人工复核。',refs:[{n:'腾讯 Metis',t:'腾讯开源',d:'智能运维学件平台，主打异常检测与根因分析。'},{n:'阿里 SREWorks',t:'阿里开源',d:'云原生运维平台，覆盖监测、控制与智能告警。'},{n:'logpai/loghub',t:'国内学术开源',d:'MSRA 维护的日志异常检测基准数据集（含 HDFS/BGL 等）。'}]}
 };
+const REF_URLS={
+ '蚂蚁 CodeFuse-TestGPT / TestAgent':'https://github.com/codefuse-ai/Test-Agent',
+ '京东零售 LangChain 方案':'https://www.testerhome.com/topics/43131/show_wechat',
+ '百度 QAMate + 文心':'https://mp.weixin.qq.com/s?__biz=MzkxMTY4MTk1NA==&mid=2247483841&idx=1&sn=4f7f0b459c8964996e771deda3141978',
+ '蚂蚁 TestAgent':'https://github.com/codefuse-ai/Test-Agent',
+ '字节 Midscene Test':'https://github.com/web-infra-dev/midscene',
+ 'ISTQB CT-GenAI':'https://www.cstqb.cn/16/4/3120/show.html',
+ '蚂蚁 CodeFuse-TestGPT-7B':'https://huggingface.co/codefuse-ai/CodeFuse-TestGPT-7B',
+ '阿里 Markov 智能测试平台':'https://github.com/alibaba/intelligent-test-platform',
+ '字节 NxtUnit':'https://chao-peng.github.io/publication/ease23/ease23.pdf',
+ '百度 AV-FUZZER':'https://research.nvidia.com/sites/default/files/pubs/2020-10_AV-FUZZER%3A-Finding-Safety/ISSRE_2020_AV_Fuzzer.pdf',
+ '阿里 Markov 智能用例':'https://github.com/alibaba/intelligent-test-platform',
+ '华为 OMNI-TEST':'https://www.testerhome.com/topics/43131/show_wechat',
+ '蚂蚁 SOFAACTS':'https://github.com/alipay/sofa-acts',
+ '字节 Midscene defineNode':'https://github.com/web-infra-dev/midscene',
+ '阿里 Markov 平台':'https://github.com/alibaba/intelligent-test-platform',
+ '阿里 Markov 失败智能归因':'https://github.com/alibaba/intelligent-test-platform',
+ '字节 DeerFlow 2.0':'https://github.com/bytedance/deer-flow',
+ '腾讯 GameAISDK':'https://github.com/Tencent/GameAISDK',
+ '阿里 Markov 精准测试覆盖':'https://github.com/alibaba/intelligent-test-platform',
+ '华为 CodeArts TestPlan':'https://www.huaweicloud.com/product/cloudtest.html',
+ '阿里 Markov 智能回归':'https://github.com/alibaba/intelligent-test-platform',
+ '字节电商回归实践':'https://blog.csdn.net/wx17343624830/article/details/154203312',
+ '阿里 SREWorks':'https://github.com/alibaba/SREWorks',
+ '字节 Midscene':'https://github.com/web-infra-dev/midscene',
+ '百度 QAMate UI 回放':'https://mp.weixin.qq.com/s?__biz=MzkxMTY4MTk1NA==&mid=2247483841&idx=1&sn=4f7f0b459c8964996e771deda3141978',
+ '腾讯 QTA / QT4A':'https://github.com/Tencent/QT4A',
+ '腾讯 Metis 智能运维':'https://cloud.tencent.com/developer/article/1366702',
+ '字节 DeerFlow':'https://github.com/bytedance/deer-flow',
+ '腾讯 Metis 告警聚类':'https://cloud.tencent.com/developer/article/1366702',
+ '百度 QAMate':'https://mp.weixin.qq.com/s?__biz=MzkxMTY4MTk1NA==&mid=2247483841&idx=1&sn=4f7f0b459c8964996e771deda3141978',
+ '腾讯 QTA 报告体系':'https://github.com/Tencent/QT4A',
+ '字节 Midscene 可视化报告':'https://github.com/web-infra-dev/midscene',
+ '腾讯 Metis':'https://cloud.tencent.com/developer/article/1366702',
+ '字节电商风险模型':'https://blog.csdn.net/wx17343624830/article/details/154203312',
+ 'logpai/loghub':'https://github.com/logpai/loghub'
+};
 const ISTQB_URL='https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf';
 const EVIDENCE={
  ambiguity:{oneLiner:'权威大纲直接覆盖 AI 辅助需求分析，证据充分。',basis:'A 级为权威标准直接支撑，不依赖下方 Top3 推演。',links:[{n:'ISTQB CT-AI 官方大纲 v2.0',u:ISTQB_URL,t:'标准'}]},
@@ -531,7 +573,11 @@ function openDetail(id,trigger){
   $('#dTechMech').innerHTML='<b>关键机制：</b>'+t.mech;
   const sc=SCHEMES[id]||[];
   $('#dSchemes').innerHTML=sc.map((x,i)=>'<div class="scheme"><span class="schemeidx">'+(i+1)+'</span><div class="schememain"><div class="schemetop"><b>'+x.n+'</b><span class="schemefit">'+x.f+'</span></div><p class="schemedesc">'+x.d+'</p></div></div>').join('')||'<p class="tmech">暂无方案分析。</p>';
-  $('#dRefs').innerHTML=t.refs.map((r,i)=>'<li><span class="refrank">'+(i+1)+'</span><div class="refbody"><div class="refhead"><b>'+r.n+'</b><span class="reftag">'+r.t+'</span></div><p>'+r.d+'</p></div></li>').join('');
+  $('#dRefs').innerHTML=t.refs.map((r,i)=>{
+    const u=REF_URLS[r.n]||'';
+    const inner='<div class="refhead"><b>'+r.n+'</b><span class="reftag">'+r.t+'</span>'+(u?'<span class="refgo" aria-hidden="true">↗</span>':'')+'</div><p>'+r.d+'</p>';
+    return '<li><span class="refrank">'+(i+1)+'</span>'+(u?'<a class="refbody ref-link" href="'+u+'" target="_blank" rel="noopener noreferrer" title="打开 '+r.n+' 的来源">'+inner+'</a>':'<div class="refbody">'+inner+'</div>')+'</li>';
+  }).join('');
   $('#dbody').scrollTop=0;
   $('#mask').classList.add('show');card.classList.add('show');document.body.classList.add('drawer-open');
   $('#dclose').focus();
