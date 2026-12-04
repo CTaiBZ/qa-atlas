@@ -40,7 +40,7 @@ header{position:sticky;top:0;z-index:40;height:58px;background:rgba(247,247,248,
 /* Hero */
 .hero{padding:38px 0 24px;display:flex;align-items:center;justify-content:space-between;gap:36px;flex-wrap:wrap;position:relative}
 .hero-l{max-width:760px;position:relative}
-.eyebrow{font-size:10px;letter-spacing:.18em;color:var(--brand);font-weight:800;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.eyebrow{font-size:10.5px;letter-spacing:.06em;color:var(--brand);font-weight:700;display:flex;align-items:center;gap:8px}
 .eyebrow::before{content:"";width:20px;height:2px;background:linear-gradient(90deg,var(--brand),var(--mature));border-radius:2px;box-shadow:0 0 10px rgba(91,141,239,.35)}
 h1{font-size:35px;font-weight:680;letter-spacing:-.042em;line-height:1.16;margin:13px 0 11px;background:linear-gradient(120deg,#111114 20%,#2f3a52 60%,#1f6d68);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .lead{font-size:13px;color:var(--sub);max-width:640px;line-height:1.85}
@@ -210,15 +210,15 @@ h1{font-size:35px;font-weight:680;letter-spacing:-.042em;line-height:1.16;margin
   <div class="logo">AI</div>
   <div class="brand">AI 测试能力图谱 <small>软件生命周期视角</small></div>
   <div class="spacer"></div>
-  <span class="abpill">LIFECYCLE ATLAS</span>
+  <span class="abpill">6 阶段 · 14 能力</span>
 </header>
 
 <main class="wrap">
   <section class="hero">
     <div class="hero-l">
-      <div class="eyebrow">AI Test Capability Atlas · Lifecycle</div>
+      <div class="eyebrow">从需求到运维 · 看见 AI 如何改变测试</div>
       <h1>AI 在软件生命周期中，如何改变测试</h1>
-      <p class="lead">沿需求 → 设计 → 编码 → 测试 → 发布 → 运维的顺序，一屏看清每个阶段 AI 对测试的影响点。点击任意能力，看懂 AI 做什么、人还要做什么、成熟度如何。</p>
+      <p class="lead">沿需求 → 设计 → 编码 → 测试 → 发布 → 运维，一屏看清各阶段 AI 对测试的影响。<br>点击能力节点，查看 AI 做什么、人做什么、成熟度如何。</p>
       <div class="stats">
         <div class="stat" style="--sc:#5B8DEF"><b>6</b><span>生命周期阶段</span></div>
         <div class="stat" style="--sc:#2BB6A8"><b>14</b><span>AI 测试能力</span></div>
@@ -228,19 +228,21 @@ h1{font-size:35px;font-weight:680;letter-spacing:-.042em;line-height:1.16;margin
     <div class="hero-art" aria-hidden="true">
       <svg viewBox="0 0 320 150">
         <defs>
-          <linearGradient id="curve" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5B8DEF"/><stop offset=".35" stop-color="#8B7CF6"/><stop offset=".6" stop-color="#2BB6A8"/><stop offset=".8" stop-color="#E8913A"/><stop offset="1" stop-color="#D4576B"/></linearGradient>
+          <linearGradient id="curve" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5B8DEF"/><stop offset=".2" stop-color="#8B7CF6"/><stop offset=".4" stop-color="#2BB6A8"/><stop offset=".6" stop-color="#E8913A"/><stop offset=".8" stop-color="#D4576B"/><stop offset="1" stop-color="#4A90D9"/></linearGradient>
           <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B8DEF" stop-opacity=".12"/><stop offset="1" stop-color="#5B8DEF" stop-opacity="0"/></linearGradient>
         </defs>
-        <path d="M18 112 Q70 40 118 78 T222 60 T302 34 L302 150 L18 150 Z" fill="url(#fade)"/>
-        <path d="M18 112 Q70 40 118 78 T222 60 T302 34" fill="none" stroke="url(#curve)" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M16 116 Q46 76 74 88 T132 58 T190 74 T248 40 T304 30 L304 150 L16 150 Z" fill="url(#fade)"/>
+        <path d="M16 116 Q46 76 74 88 T132 58 T190 74 T248 40 T304 30" fill="none" stroke="url(#curve)" stroke-width="2.5" stroke-linecap="round"/>
         <g fill="#fff" stroke-width="2.5">
-          <circle cx="18" cy="112" r="6" stroke="#5B8DEF"/><circle cx="118" cy="78" r="6" stroke="#8B7CF6"/>
-          <circle cx="222" cy="60" r="6" stroke="#2BB6A8"/><circle cx="302" cy="34" r="6" stroke="#D4576B"/>
+          <circle cx="16" cy="116" r="5.5" stroke="#5B8DEF"/><circle cx="74" cy="88" r="5.5" stroke="#8B7CF6"/>
+          <circle cx="132" cy="58" r="5.5" stroke="#2BB6A8"/><circle cx="190" cy="74" r="5.5" stroke="#E8913A"/>
+          <circle cx="248" cy="40" r="5.5" stroke="#D4576B"/><circle cx="304" cy="30" r="5.5" stroke="#4A90D9"/>
         </g>
-        <g font-size="9" fill="#A1A1A6" font-family="PingFang SC,sans-serif">
-          <text x="10" y="136">需求</text><text x="104" y="102">设计</text><text x="208" y="84">测试</text><text x="284" y="58">运维</text>
+        <g font-size="8.5" fill="#A1A1A6" font-family="PingFang SC,sans-serif" text-anchor="middle">
+          <text x="16" y="135">需求</text><text x="74" y="107">设计</text><text x="132" y="77">编码</text>
+          <text x="190" y="93">测试</text><text x="248" y="59">发布</text><text x="300" y="49">运维</text>
         </g>
-        <g fill="#5B8DEF" opacity=".35"><circle cx="70" cy="62" r="2"/><circle cx="170" cy="72" r="2"/><circle cx="262" cy="46" r="2"/></g>
+        <g fill="#5B8DEF" opacity=".35"><circle cx="45" cy="90" r="1.8"/><circle cx="103" cy="70" r="1.8"/><circle cx="161" cy="65" r="1.8"/><circle cx="219" cy="54" r="1.8"/><circle cx="276" cy="33" r="1.8"/></g>
       </svg>
     </div>
   </section>
@@ -260,7 +262,7 @@ h1{font-size:35px;font-weight:680;letter-spacing:-.042em;line-height:1.16;margin
   <section class="mapwrap">
     <div class="maphead">
       <div class="title">生命周期 × AI 测试影响图</div>
-      <div class="hint">横轴为软件生命周期 · 节点为 AI 测试能力 · 悬停看定义，点击开详情</div>
+      <div class="hint">横轴为软件生命周期 · 节点为 AI 测试能力 · 悬停看简介，点击展开详情</div>
     </div>
     <div class="flow" id="flow"><div class="track"></div></div>
     <div class="empty" id="empty" hidden>
