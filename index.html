@@ -76,8 +76,9 @@ h1{font-size:35px;font-weight:680;letter-spacing:-.042em;line-height:1.16;margin
 .maphead .title::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(91,141,239,.14)}
 .maphead .hint{font-size:10px;color:var(--faint)}
 
-/* SDLC × STLC 关系矩阵 */
-.relation-matrix{position:relative;border:.5px solid var(--line-soft);border-radius:14px;background:linear-gradient(150deg,rgba(247,247,250,.92),rgba(255,255,255,.72));padding:14px 14px 12px;margin-bottom:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+/* SDLC × STLC 关系矩阵（图谱末尾的独立第二部分） */
+.relation-matrix{position:relative;border:1px solid var(--line);border-radius:16px;background:linear-gradient(150deg,rgba(240,244,252,.72),rgba(248,250,253,.92));padding:16px 16px 13px;margin-top:30px;box-shadow:inset 0 1px 0 rgba(255,255,255,.95)}
+.relation-matrix::before{content:"延伸阅读 · 关系说明";position:absolute;top:-9px;left:18px;padding:2px 10px;border-radius:20px;background:#fff;border:1px solid var(--line);font-size:8.5px;font-weight:650;letter-spacing:.06em;color:var(--brand);box-shadow:var(--shadow-sm)}
 .rm-title{display:flex;align-items:baseline;gap:10px;margin-bottom:11px;flex-wrap:wrap}
 .rm-title-main{font-size:11.5px;font-weight:650;color:var(--ink)}
 .rm-title-sub{font-size:9px;color:var(--faint);letter-spacing:.05em}
@@ -196,9 +197,9 @@ h1{font-size:35px;font-weight:680;letter-spacing:-.042em;line-height:1.16;margin
 .relcard:hover{border-color:var(--brand);box-shadow:var(--shadow-sm);transform:translateY(-1px)}
 
 /* 详情分区：技术原理 / 主流方案 / 业界参考 */
-.techsec,.schemesec,.refsec{margin-top:15px;padding-top:13px;border-top:.5px solid var(--line)}
-.techsec h3,.schemesec h3,.refsec h3{font-size:11px;font-weight:650;margin-bottom:10px;display:flex;align-items:center;gap:7px;color:var(--ink)}
-.techsec h3::before,.schemesec h3::before,.refsec h3::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--dc)}
+.techsec,.schemesec,.scenesec,.refsec{margin-top:15px;padding-top:13px;border-top:.5px solid var(--line)}
+.techsec h3,.schemesec h3,.scenesec h3,.refsec h3{font-size:11px;font-weight:650;margin-bottom:10px;display:flex;align-items:center;gap:7px;color:var(--ink)}
+.techsec h3::before,.schemesec h3::before,.scenesec h3::before,.refsec h3::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--dc)}
 .sechead-sub{font-size:9px;color:var(--faint);font-weight:450;letter-spacing:0}
 .schemelist{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .scheme{display:flex;gap:8px;background:linear-gradient(140deg,#fff,color-mix(in srgb,var(--dc) 3.5%,#fff));border:.5px solid var(--line);border-radius:10px;padding:9px 10px;transition:border-color .16s,transform .16s;min-width:0}
@@ -209,6 +210,12 @@ h1{font-size:35px;font-weight:680;letter-spacing:-.042em;line-height:1.16;margin
 .schemetop b{font-size:10.5px;font-weight:650;line-height:1.4}
 .schemefit{font-size:8px;color:var(--sub);background:var(--bg);border-radius:5px;padding:1px 5px;white-space:nowrap}
 .schemedesc{font-size:9.5px;line-height:1.55;color:var(--sub);margin-top:2px}
+.scenelist{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.sceneitem{background:linear-gradient(140deg,#fff,color-mix(in srgb,var(--dc) 3.5%,#fff));border:.5px solid var(--line);border-radius:10px;padding:9px 10px;min-width:0}
+.sceneitem h4{font-size:10px;font-weight:650;color:var(--ink);display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.sceneitem h4::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--dc);flex:none}
+.sceneitem .sceneid{font-size:8px;color:var(--faint);font-weight:450;letter-spacing:.04em}
+.sceneitem p{font-size:9.5px;line-height:1.6;color:var(--sub);word-break:break-word}
 .techflow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:4px;align-items:stretch}
 .tstep{background:linear-gradient(150deg,#fff,color-mix(in srgb,var(--dc) 5%,#fff));border:.5px solid var(--line);border-radius:9px;padding:8px 8px;position:relative;min-width:0}
 .tstep .tnum{position:absolute;top:-6px;left:7px;width:15px;height:15px;border-radius:50%;background:var(--dc);color:#fff;font-size:8.5px;font-weight:750;display:grid;place-items:center;box-shadow:0 2px 6px color-mix(in srgb,var(--dc) 35%,transparent)}
@@ -302,6 +309,7 @@ h1{font-size:35px;font-weight:680;letter-spacing:-.042em;line-height:1.16;margin
     </div>
     <div class="filters">
       <div class="fgroup" id="stageFilters"><span class="flabel">阶段</span></div>
+      <div class="fgroup" id="sceneFilters"><span class="flabel">场景</span></div>
       <div class="fgroup" id="roleFilters"><span class="flabel">角色</span></div>
     </div>
     <div class="result" id="result">显示 <b>14</b> / 14 项</div>
@@ -311,6 +319,12 @@ h1{font-size:35px;font-weight:680;letter-spacing:-.042em;line-height:1.16;margin
     <div class="maphead">
       <div class="title">ISTQB 测试过程 × AI 能力图</div>
       <div class="hint">纵看 ISTQB 测试阶段，横看 SDLC 软件生命周期 · 点击节点查看详情</div>
+    </div>
+    <div class="flow" id="flow"><div class="track"></div></div>
+    <div class="empty" id="empty" hidden>
+      <h3>没有匹配的能力</h3>
+      <p id="emptyReason">试试更短的关键词，或清除筛选条件。</p>
+      <button id="resetBtn">清除筛选</button>
     </div>
     <div class="relation-matrix" aria-label="SDLC 与 STLC 关系矩阵">
       <div class="rm-title">
@@ -324,12 +338,6 @@ h1{font-size:35px;font-weight:680;letter-spacing:-.042em;line-height:1.16;margin
         <span><i class="lg0"></i>无直接活动</span>
         <span><i class="lgm"></i>测试监控与控制 · 贯穿全程</span>
       </div>
-    </div>
-    <div class="flow" id="flow"><div class="track"></div></div>
-    <div class="empty" id="empty" hidden>
-      <h3>没有匹配的能力</h3>
-      <p>试试更短的关键词，或清除筛选条件。</p>
-      <button id="resetBtn">清除筛选</button>
     </div>
   </section>
 
@@ -368,6 +376,10 @@ h1{font-size:35px;font-weight:680;letter-spacing:-.042em;line-height:1.16;margin
       <h3>主流技术方案 <span class="sechead-sub">落地路线 · 适用场景</span></h3>
       <div class="schemelist" id="dSchemes"></div>
     </section>
+    <section class="scenesec" id="sec-scenes">
+      <h3>适用场景 <span class="sechead-sub">测试角色实际工作环节</span></h3>
+      <div class="scenelist" id="dScenes"></div>
+    </section>
     <section class="refsec" id="sec-refs">
       <h3>业界参考 · Top 3 <span class="sechead-sub">依据信号来源</span></h3>
       <ol class="reflist" id="dRefs"></ol>
@@ -404,6 +416,31 @@ const CAPS=[
  {id:'risk',stage:'testplan',name:'质量风险摘要',role:'预测',maturity:'演进中',level:'C',def:'结合缺陷、变更和测试结果，输出当前版本的主要质量风险。',ai:'汇总多源信号，给出风险等级和关注范围。',human:'做最终发布判断，为高风险项安排验证或缓解。',example:'AI 提示订单链路因改动多、回归失败集中而风险偏高。',tip:'作为辅助判断而非发布依据；高风险提示需人工验证。',keywords:['风险','预测','发布','质量'],related:['report','regression']},
  {id:'logs',stage:'testexec',name:'日志异常分析',role:'分析',maturity:'可用',level:'A',def:'从大量日志中识别异常模式、关键报错和关联事件。',ai:'提炼异常摘要，定位高频错误和时间线关联。',human:'结合业务上下文确认是否是真实问题。',example:'从压测日志中发现某接口 5xx 与连接池耗尽相关。',tip:'限定时间窗口和服务范围再分析，对 AI 标记的高频项人工复核。',keywords:['日志','异常','报错','运维','关联'],related:['failure','defect']}
 ];
+const SCENES=[
+ {id:'shuttle',name:'班车',items:['回归测试','验收测试','兼容性测试','回归测试选择','基于风险的测试']},
+ {id:'auto',name:'泛自动化',items:['跨平台自动化测试','视觉回归测试','UI 差异检测','自动化测试维护','冒烟测试']},
+ {id:'selftest',name:'自测',items:['测试策略与报告','测试需求分析','埋点测试','单元测试','测试用例生成','缺陷预防']},
+ {id:'tools',name:'测试工具',items:['测试数据生成','缺陷诊断','A/B 测试','测试数据管理']},
+ {id:'loss',name:'资损',items:['资金安全测试','数据一致性测试','异常场景测试']},
+ {id:'stability',name:'稳定性保障',items:['运维测试','负载测试','降级测试','压力测试与故障注入','根因分析与恢复测试']}
+];
+const SCENE_MAP={
+ ambiguity:{selftest:['测试需求分析']},
+ acceptance:{selftest:['测试需求分析']},
+ casegen:{shuttle:['回归测试','验收测试'],auto:['跨平台自动化测试','视觉回归测试'],selftest:['测试用例生成'],loss:['资金安全测试','异常场景测试'],stability:['负载测试','压力测试与故障注入']},
+ boundary:{selftest:['单元测试'],loss:['资金安全测试','数据一致性测试','异常场景测试'],stability:['降级测试','压力测试与故障注入']},
+ testdata:{selftest:['单元测试'],tools:['测试数据生成','测试数据管理']},
+ explore:{stability:['压力测试与故障注入']},
+ change:{shuttle:['兼容性测试','回归测试选择'],stability:['降级测试']},
+ regression:{shuttle:['回归测试','回归测试选择'],auto:['自动化测试维护']},
+ selfheal:{auto:['自动化测试维护','UI 差异检测']},
+ failure:{auto:['自动化测试维护'],selftest:['缺陷预防'],tools:['缺陷诊断'],stability:['根因分析与恢复测试']},
+ defect:{auto:['UI 差异检测'],selftest:['缺陷预防'],tools:['缺陷诊断','A/B 测试'],stability:['运维测试']},
+ report:{selftest:['测试策略与报告'],stability:['根因分析与恢复测试']},
+ risk:{shuttle:['基于风险的测试'],stability:['运维测试']},
+ logs:{tools:['缺陷诊断'],loss:['数据一致性测试'],stability:['运维测试','根因分析与恢复测试']}
+};
+CAPS.forEach(c=>{c.scenes=Object.keys(SCENE_MAP[c.id]||{});c.sceneStages=SCENE_MAP[c.id]||{}});
 const TECH={
  ambiguity:{steps:['需求文本 / 用户故事','语义一致性检查 + LLM 澄清提问','歧义点与待澄清问题'],mech:'先做术语归一与指代消解，再用规则检测模糊词（如“快速”“适当”），最后让 LLM 生成可回答的澄清问题；只标记不确定项，不替需求方下结论。',refs:[{n:'蚂蚁 CodeFuse-TestGPT / TestAgent',t:'蚂蚁开源',d:'测试领域大模型，支持需求可测性分析与测试点拆解。'},{n:'京东零售 LangChain 方案',t:'京东实践',d:'文档解析 + 智能切割 + 记忆增强，从需求文档提取测试点。'},{n:'百度 QAMate + 文心',t:'百度实践',d:'融合需求文档与知识库，把模糊需求转成结构化测试脑图。'}]},
  acceptance:{steps:['用户故事 / 需求','Few-shot 提示 + Gherkin 模板约束','Given-When-Then 验收标准'],mech:'用少量样例固定输出结构，要求每条验收标准绑定需求来源；模型补全边界条件，人工核对业务规则与可验证性。',refs:[{n:'蚂蚁 TestAgent',t:'蚂蚁开源',d:'测试大模型 + 工程化框架，覆盖需求到验收标准的生成链路。'},{n:'字节 Midscene Test',t:'字节开源',d:'YAML 组织 E2E 用例，自然语言描述动作，代码节点定义业务校验。'},{n:'ISTQB CT-GenAI',t:'标准框架',d:'测试设计与提示工程章节覆盖验收标准生成。'}]},
@@ -494,7 +531,7 @@ const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(
 const stageById=Object.fromEntries(STAGES.map(s=>[s.id,s]));
 const capById=Object.fromEntries(CAPS.map(c=>[c.id,c]));
 const ROLES=['生成','分析','推荐','修复','总结','预测'];
-const state={q:'',stage:'all',role:'all',current:null,lastFocus:null};
+const state={q:'',stage:'all',scene:'all',role:'all',current:null,lastFocus:null};
 const evLabel=l=>l==='A'?'权威标准':l==='B'?'行业实践':'内部推演';
 const SDLC=['需求','设计','编码','测试','发布','运维'];
 const RELATION=[
@@ -527,18 +564,28 @@ const buildEvPop=id=>{
 
 function buildFilters(){
   $('#stageFilters').insertAdjacentHTML('beforeend',STAGES.map(s=>'<button class="chip" data-stage="'+s.id+'">'+s.name+'</button>').join(''));
+  $('#sceneFilters').insertAdjacentHTML('beforeend',SCENES.map(s=>'<button class="chip chip-scene" data-scene="'+s.id+'">'+s.name+'</button>').join(''));
   $('#roleFilters').insertAdjacentHTML('beforeend',ROLES.map(r=>'<button class="chip" data-role="'+r+'">'+r+'</button>').join(''));
   $('#legend').innerHTML=STAGES.map(s=>'<span><i style="background:'+s.color+'"></i>'+s.name+'</span>').join('')+'<span><i style="background:var(--mature)"></i>成熟</span><span><i style="background:var(--emerging)"></i>演进中</span>';
   $$('#stageFilters .chip').forEach(b=>b.onclick=()=>{state.stage=state.stage===b.dataset.stage?'all':b.dataset.stage;sync();render()});
+  $$('#sceneFilters .chip').forEach(b=>b.onclick=()=>{state.scene=state.scene===b.dataset.scene?'all':b.dataset.scene;sync();render()});
   $$('#roleFilters .chip').forEach(b=>b.onclick=()=>{state.role=state.role===b.dataset.role?'all':b.dataset.role;sync();render()});
 }
-function sync(){$$('#stageFilters .chip').forEach(b=>b.classList.toggle('on',b.dataset.stage===state.stage));$$('#roleFilters .chip').forEach(b=>b.classList.toggle('on',b.dataset.role===state.role))}
-function match(c){const q=state.q.trim().toLowerCase();if(state.stage!=='all'&&c.stage!==state.stage)return false;if(state.role!=='all'&&c.role!==state.role)return false;if(!q)return true;return (c.name+' '+c.keywords.join(' ')+' '+c.def).toLowerCase().includes(q)}
+function sync(){$$('#stageFilters .chip').forEach(b=>b.classList.toggle('on',b.dataset.stage===state.stage));$$('#sceneFilters .chip').forEach(b=>b.classList.toggle('on',b.dataset.scene===state.scene));$$('#roleFilters .chip').forEach(b=>b.classList.toggle('on',b.dataset.role===state.role))}
+function match(c){const q=state.q.trim().toLowerCase();if(state.stage!=='all'&&c.stage!==state.stage)return false;if(state.scene!=='all'&&!c.scenes.includes(state.scene))return false;if(state.role!=='all'&&c.role!==state.role)return false;if(!q)return true;return (c.name+' '+c.keywords.join(' ')+' '+c.def).toLowerCase().includes(q)}
+function activeFilterText(){
+  const parts=[];
+  if(state.stage!=='all')parts.push('阶段「'+stageById[state.stage].name+'」');
+  if(state.scene!=='all')parts.push('场景「'+SCENES.find(s=>s.id===state.scene).name+'」');
+  if(state.role!=='all')parts.push('角色「'+state.role+'」');
+  if(state.q.trim())parts.push('关键词「'+state.q.trim()+'」');
+  return parts.length?'当前条件：'+parts.join(' + '):'当前条件为空';
+}
 function render(){
   const list=CAPS.filter(match),ids=new Set(list.map(c=>c.id));
   $('#result').innerHTML='显示 <b>'+list.length+'</b> / '+CAPS.length+' 项';
   const has=list.length>0;$('#flow').hidden=!has;$('#empty').hidden=has;
-  if(!has)return;
+  if(!has){$('#emptyReason').textContent=activeFilterText()+' 下没有能力，试试清除其中一项筛选。';return;}
   const q=state.q.trim().toLowerCase();
   const cols=STAGES.map((s,i)=>{
     const items=CAPS.filter(c=>c.stage===s.id);
@@ -573,6 +620,11 @@ function openDetail(id,trigger){
   $('#dTechMech').innerHTML='<b>关键机制：</b>'+t.mech;
   const sc=SCHEMES[id]||[];
   $('#dSchemes').innerHTML=sc.map((x,i)=>'<div class="scheme"><span class="schemeidx">'+(i+1)+'</span><div class="schememain"><div class="schemetop"><b>'+x.n+'</b><span class="schemefit">'+x.f+'</span></div><p class="schemedesc">'+x.d+'</p></div></div>').join('')||'<p class="tmech">暂无方案分析。</p>';
+  $('#dScenes').innerHTML=(c.scenes||[]).map(sid=>{
+    const s=SCENES.find(x=>x.id===sid);if(!s)return '';
+    const items=(c.sceneStages&&c.sceneStages[sid])||[];
+    return '<div class="sceneitem"><h4>'+s.name+' <span class="sceneid">一级场景</span></h4><p>'+items.join(' · ')+'</p></div>';
+  }).join('')||'<p class="tmech">暂无场景归属。</p>';
   $('#dRefs').innerHTML=t.refs.map((r,i)=>{
     const u=REF_URLS[r.n]||'';
     const inner='<div class="refhead"><b>'+r.n+'</b><span class="reftag">'+r.t+'</span>'+(u?'<span class="refgo" aria-hidden="true">↗</span>':'')+'</div><p>'+r.d+'</p>';
@@ -589,7 +641,7 @@ function closeDetail(){
   if(state.lastFocus&&state.lastFocus.focus)state.lastFocus.focus();
 }
 let timer;$('#search').addEventListener('input',e=>{clearTimeout(timer);timer=setTimeout(()=>{state.q=e.target.value;render()},100)});
-$('#resetBtn').onclick=()=>{state.q='';state.stage='all';state.role='all';$('#search').value='';sync();render()};
+$('#resetBtn').onclick=()=>{state.q='';state.stage='all';state.scene='all';state.role='all';$('#search').value='';sync();render()};
 $('#mask').onclick=closeDetail;$('#dclose').onclick=closeDetail;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.current)closeDetail()});
 window.addEventListener('popstate',()=>{const id=new URL(location.href).searchParams.get('cap');if(id&&capById[id])openDetail(id,null);else if(state.current)closeDetail()});
