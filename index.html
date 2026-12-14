@@ -109,42 +109,71 @@ h1{font-size:35px;font-weight:680;letter-spacing:-.042em;line-height:1.16;margin
 .rm-legend .lg0::after{content:"";position:absolute;left:2px;right:2px;top:5px;height:1px;background:#B9BBC2}
 .rm-legend .lgm{background:linear-gradient(90deg,#5B8DEF,#2BB6A8)}
 
-/* Agent 评测方法框架（平铺常显，与关系矩阵分区） */
-.agent-eval{position:relative;border:1px solid var(--line);border-radius:16px;background:linear-gradient(150deg,rgba(248,246,255,.78),rgba(252,252,255,.94));padding:18px 18px 15px;margin-top:30px;box-shadow:inset 0 1px 0 rgba(255,255,255,.95);transition:box-shadow .2s}
-.agent-eval::before{content:"评测方法 · Agent 评测";position:absolute;top:-9px;left:18px;padding:2px 10px;border-radius:20px;background:#fff;border:1px solid color-mix(in srgb,#8B7CF6 32%,var(--line));font-size:8.5px;font-weight:650;letter-spacing:.06em;color:#7C6CF6;box-shadow:var(--shadow-sm)}
+/* Agent 评测方法框架：评测设计问题链（与上方图谱同构） */
+.agent-eval{position:relative;margin:30px -26px 0;padding:26px 26px 22px;background:#F3F6FD;border-top:1px solid rgba(124,108,246,.12);border-bottom:1px solid rgba(124,108,246,.12)}
 .agent-eval.flash{box-shadow:0 0 0 2px rgba(124,108,246,.28),var(--shadow)}
-.ae-head{margin-bottom:14px}
-.ae-title{font-size:11.5px;font-weight:650;color:var(--ink);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.ae-title::before{content:"";display:inline-block;width:14px;height:1px;background:#8B7CF6;vertical-align:middle;margin-right:6px}
-.ae-boundary{font-size:9px;color:var(--sub);line-height:1.65;margin-top:5px}
-.ae-body{display:flex;flex-direction:column;gap:14px}
-.ae-block{border-top:.5px solid var(--line);padding-top:12px}
-.ae-block h4{font-size:10.5px;font-weight:650;color:var(--ink);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:9px}
-.ae-block h4::before{content:"";width:5px;height:5px;border-radius:50%;background:#8B7CF6;flex:none}
-.ae-block h4 span{font-size:8.5px;color:var(--faint);font-weight:450}
-.ae-loop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
-.aestep{position:relative;background:linear-gradient(150deg,#fff,rgba(139,124,246,.05));border:.5px solid var(--line);border-radius:10px;padding:10px 9px 9px;min-width:0}
-.aenum{position:absolute;top:-6px;left:8px;width:17px;height:17px;border-radius:6px;background:#8B7CF6;color:#fff;font-size:9px;font-weight:750;display:grid;place-items:center;box-shadow:0 2px 6px rgba(124,108,246,.25)}
-.aestep b{display:block;font-size:10px;font-weight:650;margin:2px 0 5px;color:var(--ink)}
-.aestep p{font-size:8.8px;line-height:1.6;color:var(--sub)}
-.ae-layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.aelayer{background:linear-gradient(145deg,#fff,rgba(43,182,168,.035));border:.5px solid var(--line);border-radius:10px;padding:10px 11px;min-width:0}
-.aelayername{font-size:10px;font-weight:650;color:var(--ink);display:flex;align-items:center;gap:6px;margin-bottom:6px}
-.aelayername::before{content:"";width:6px;height:6px;border-radius:50%;background:#2BB6A8}
-.aelayer p{font-size:9px;line-height:1.65;color:var(--sub)}
-.aelayer p+p{margin-top:5px;padding-top:5px;border-top:.5px dashed var(--line-soft)}
-.aelayer b{color:var(--ink);font-weight:650}
-.aebound{color:var(--faint)!important}
-.ae-failures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-.aefail{background:#fff;border:.5px solid var(--line);border-radius:9px;padding:8px 9px;min-width:0}
-.aefail b{display:block;font-size:9.5px;font-weight:650;color:#7C6CF6;margin-bottom:3px}
-.aefail span{display:block;font-size:8.6px;line-height:1.55;color:var(--sub)}
-.ae-note{font-size:9px;line-height:1.65;color:var(--sub);background:var(--bg);border-left:2px solid #8B7CF6;border-radius:0 8px 8px 0;padding:8px 10px;margin-top:9px}
-.ae-sources{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:.5px solid var(--line);padding-top:11px}
-.aesrc-label{font-size:8.5px;font-weight:650;color:var(--faint);letter-spacing:.06em}
-.ae-sources a{font-size:8.8px;color:var(--sub);text-decoration:none;border:.5px solid var(--line);background:#fff;border-radius:100px;padding:3px 8px;transition:all .16s}
-.ae-sources a:hover{border-color:#8B7CF6;color:#7C6CF6;box-shadow:var(--shadow-sm)}
-.aesrc-internal{font-size:8.8px;color:var(--faint);border:.5px dashed var(--line);border-radius:100px;padding:3px 8px}
+.eval-lane{position:relative;border:1px solid rgba(26,31,54,.08);border-radius:18px;background:#fff;padding:24px 22px 20px;box-shadow:0 18px 50px rgba(26,31,54,.08),inset 0 1px 0 rgba(255,255,255,.95)}
+.eval-kicker{display:inline-flex;align-items:center;gap:6px;font-size:8.5px;font-weight:650;letter-spacing:.04em;color:#6D5CE7;background:rgba(109,92,231,.06);border:.5px solid rgba(109,92,231,.18);border-radius:100px;padding:3px 9px;margin-bottom:8px}
+.eval-lane-head{font-size:10px;color:var(--sub);line-height:1.7;margin-bottom:16px}
+.eval-lane-head b{color:var(--ink)}
+.eval-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;position:relative}
+.eval-track{position:absolute;left:8%;right:8%;top:17px;height:3px;z-index:0;display:flex;gap:5px}
+.eval-track i{flex:1;height:100%;border-radius:2px}
+.eval-loopband{grid-column:1/-1;position:relative;z-index:1;justify-self:center;margin-top:4px;padding:5px 12px;border:1px solid rgba(26,31,54,.10);border-radius:100px;background:#fff;color:#6D5CE7;font-size:9px;font-weight:650;font-family:inherit;cursor:pointer;box-shadow:var(--shadow-sm);transition:border-color .16s,transform .16s}
+.eval-loopband:hover{border-color:rgba(109,92,231,.45);transform:translateY(-1px)}
+.eval-loopband:focus-visible{outline:2px solid #7C6CF6;outline-offset:2px}
+.eval-loopband span{color:var(--faint);font-weight:450;margin-left:6px}
+.eval-stage{position:relative;z-index:1;min-width:0}
+.eval-stagehead{text-align:center;margin-bottom:10px}
+.eval-num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ec);color:#fff;font-size:11px;font-weight:780;box-shadow:0 0 0 5px color-mix(in srgb,var(--ec) 13%,transparent),0 5px 14px color-mix(in srgb,var(--ec) 33%,transparent);position:relative}
+.eval-num::after{content:"";display:none}
+.eval-name{font-size:11.5px;font-weight:680;margin-top:8px}
+.eval-impact{font-size:8.8px;color:var(--sub);margin-top:3px;line-height:1.5;min-height:24px;padding:0 4px}
+.eval-nodes{display:flex;flex-direction:column;gap:6px;margin-top:3px}
+.eval-node{width:100%;text-align:left;border:1px solid rgba(26,31,54,.08);border-radius:10px;padding:8px 10px;background:#fff;box-shadow:var(--shadow-sm),inset 0 1px 0 rgba(255,255,255,.95);position:relative;cursor:pointer;font-family:inherit;transition:transform .18s,box-shadow .18s,border-color .18s}
+.eval-node::before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:3px;border-radius:3px;background:var(--ec);opacity:.75}
+.eval-node:hover{transform:translateY(-2px);border-color:rgba(109,92,231,.35);box-shadow:var(--shadow-lg)}
+.eval-node:focus-visible{outline:2px solid #7C6CF6;outline-offset:2px}
+.eval-node b{font-size:9.5px;font-weight:620;line-height:1.4;display:block;color:var(--ink)}
+.eval-node span{font-size:8px;color:var(--sub);background:rgba(0,0,0,.035);border-radius:5px;padding:1px 5px;display:inline-block;margin-top:5px}
+.eval-node::after{content:attr(data-tip);position:absolute;left:8px;right:8px;bottom:calc(100% + 6px);background:rgba(17,17,20,.94);color:#fff;font-size:9px;line-height:1.5;padding:6px 8px;border-radius:7px;opacity:0;pointer-events:none;transform:translateY(4px);transition:opacity .14s,transform .14s;z-index:20;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.eval-node:hover::after,.eval-node:focus-visible::after{opacity:1;transform:none}
+.folds{display:flex;gap:9px;margin-top:14px}
+details.fold{flex:1;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.75)}
+details.fold summary{cursor:pointer;list-style:none;padding:8px 12px;font-size:10px;font-weight:650;color:var(--sub)}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::before{content:"+";color:#7C6CF6;font-weight:700;margin-right:7px}
+details.fold[open] summary::before{content:"−"}
+.fold-body{border-top:.5px solid var(--line);padding:9px 12px;font-size:9px;color:var(--sub);line-height:1.7}
+.fold-body b{display:block;color:#7C6CF6;font-size:9.5px;margin:6px 0 3px}
+.fold-body ul{list-style:none;display:grid;gap:3px}
+.fold-body li{padding-left:10px;position:relative}
+.fold-body li::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;background:#c5bcf7}
+.eval-sources{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;border-top:.5px solid var(--line);padding-top:10px}
+.eval-sources .lab{font-size:8.5px;font-weight:650;color:var(--faint);letter-spacing:.06em}
+.eval-sources a{font-size:8.8px;color:var(--sub);text-decoration:none;border:.5px solid var(--line);background:#fff;border-radius:100px;padding:3px 8px;transition:all .16s}
+.eval-sources a:hover{border-color:#8B7CF6;color:#7C6CF6;box-shadow:var(--shadow-sm)}
+.eval-sources span{font-size:8.8px;color:var(--faint);border:.5px dashed var(--line);border-radius:100px;padding:3px 8px}
+.eval-mask{position:fixed;inset:0;background:rgba(17,17,20,.4);backdrop-filter:blur(3px);z-index:110;opacity:0;pointer-events:none;transition:opacity .22s}
+.eval-mask.show{opacity:1;pointer-events:auto}
+.eval-drawer{position:fixed;top:0;right:0;bottom:0;width:min(600px,94vw);background:#fff;z-index:120;box-shadow:-30px 0 80px rgba(17,17,20,.22);transform:translateX(100%);transition:transform .26s cubic-bezier(.22,.61,.36,1);display:flex;flex-direction:column}
+.eval-drawer.show{transform:none}
+.ed-head{padding:16px 22px 15px;border-bottom:.5px solid var(--line);background:#F7F6FF}
+.ed-top{display:flex;align-items:center;gap:7px;margin-bottom:10px}
+.ed-badge{font-size:10px;font-weight:680;color:#7C6CF6;background:#fff;padding:4px 10px;border-radius:100px;box-shadow:var(--shadow-sm);border:.5px solid rgba(139,124,246,.3)}
+.ed-close{order:3;margin-left:auto;width:28px;height:28px;border:1px solid var(--line);background:#fff;border-radius:9px;color:var(--sub);font-size:16px;line-height:1;cursor:pointer}
+.ed-close:focus-visible{outline:2px solid #7C6CF6;outline-offset:2px}
+.ed-title{font-size:22px;font-weight:680;letter-spacing:-.03em}
+.ed-body{padding:14px 22px 28px;overflow:auto;flex:1}
+.ed-body h4{font-size:11px;font-weight:650;margin:14px 0 8px;display:flex;align-items:center;gap:7px}
+.ed-body h4::before{content:"";width:5px;height:5px;border-radius:50%;background:#8B7CF6}
+.ed-body h4:first-child{margin-top:4px}
+.ed-body p,.ed-body li{font-size:10.5px;line-height:1.75;color:var(--sub)}
+.ed-body ul{list-style:none;display:grid;gap:5px}
+.ed-body li{padding:8px 10px;border:.5px solid var(--line);border-radius:8px;background:#fff}
+.ed-body li b{color:var(--ink)}
+.ed-note{background:var(--bg);border-left:2px solid #8B7CF6;border-radius:0 8px 8px 0;padding:8px 10px;margin-top:9px}
+.ed-src{background:rgba(139,124,246,.06);border-radius:8px;padding:8px 10px;color:var(--sub)}
 .evalnudge{margin-top:15px;padding:11px 12px;border:.5px solid color-mix(in srgb,#8B7CF6 28%,var(--line));border-radius:11px;background:linear-gradient(135deg,rgba(139,124,246,.07),rgba(43,182,168,.05));display:flex;flex-direction:column;gap:6px}
 .en-label{font-size:8.5px;font-weight:650;letter-spacing:.06em;color:#7C6CF6}
 .evalnudge button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;border:0;background:transparent;color:var(--ink);font-size:10.5px;font-weight:600;text-align:left;padding:0;transition:color .16s}
@@ -285,8 +314,8 @@ h1{font-size:35px;font-weight:680;letter-spacing:-.042em;line-height:1.16;margin
   .track{display:none}
   h1{font-size:28px}
   .hero-art{display:none}
-  .ae-loop{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .ae-failures{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .eval-flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .folds{flex-direction:column}
 }
 @media(max-width:700px){
   .wrap{padding:0 14px 48px}
@@ -295,8 +324,8 @@ h1{font-size:35px;font-weight:680;letter-spacing:-.042em;line-height:1.16;margin
   .brand small{display:none}
   .stats{gap:16px}
   .mapwrap{padding:20px 14px}
-  .agent-eval{padding:16px 12px 13px}
-  .ae-loop,.ae-layers,.ae-failures{grid-template-columns:1fr}
+  .eval-lane{padding:16px 12px 13px}
+  .eval-flow{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -370,42 +399,63 @@ h1{font-size:35px;font-weight:680;letter-spacing:-.042em;line-height:1.16;margin
     </div>
 
     <section class="agent-eval" id="agentEval" aria-label="Agent 评测方法框架">
-      <div class="ae-head">
-        <div class="ae-title">Agent 评测方法框架</div>
-        <p class="ae-boundary">上方能力图回答「用 AI 做哪些测试」；这里回答「把任务交给 Agent 后，如何验证它真的完成、过程合理、未越界且成本可接受」。评测方法不是第 15 项能力，也不对应新的工作场景。</p>
-      </div>
-      <div class="ae-body">
-        <div class="ae-block">
-          <h4>可信评测五步闭环 <span>评什么 → 怎么让行为发生 → 采什么证据 → 失败如何变成改进</span></h4>
-          <div class="ae-loop">
-            <div class="aestep"><span class="aenum">1</span><b>业务化判断</b><p>从业务决策点反推评测目标，定义业务成功与不可接受结果，而不是直接套通用能力测项。</p></div>
-            <div class="aestep"><span class="aenum">2</span><b>受控实施</b><p>让关键选择在受控环境里真实发生；固定工具、预算与对照，使用 per-task sandbox 隔离残留。</p></div>
-            <div class="aestep"><span class="aenum">3</span><b>证据观测</b><p>采集结果层、过程层、安全与成本层证据。Trace 是证据，不是评价指标。</p></div>
-            <div class="aestep"><span class="aenum">4</span><b>受控归因</b><p>按能力型 / 策略型 / 结构型 / 环境接口型定位失败，区分 Agent 能力与外部辅助条件。</p></div>
-            <div class="aestep"><span class="aenum">5</span><b>诊断修正与再评测</b><p>Run → Observe → Diagnose → Fix → Re-evaluate，在同一受控配置下验证同类失败是否减少。</p></div>
-          </div>
+      <div class="eval-lane">
+        <div class="eval-kicker">评测设计问题链 · 非 Agent 运行流程</div>
+        <div class="eval-lane-head"><b>主图回答「用 AI 做哪些测试」；这里回答「如何验证 Agent 做测试的结果可信」。</b>这不是第 15 项能力、新增场景或筛选，也不是「测试 AI 系统本身」。节点悬停看一句话，点击看要点、结论边界与依据来源。</div>
+        <div class="eval-flow">
+          <div class="eval-track"><i style="background:#3B82F6"></i><i style="background:#8B5CF6"></i><i style="background:#14B8A6"></i><i style="background:#F59E0B"></i><i style="background:#EC4899"></i></div>
+          <div class="eval-stage" style="--ec:#3B82F6"><div class="eval-stagehead"><div class="eval-num">1</div><div class="eval-name">评什么</div><div class="eval-impact">它要回答什么：业务判断</div></div><div class="eval-nodes">
+            <button type="button" class="eval-node" data-k="decision" data-tip="至少两条路径，后果可区分，有选择成本"><b>决策点</b><span>业务化判断</span></button>
+            <button type="button" class="eval-node" data-k="success" data-tip="业务方确认，区分输出正确与业务成功"><b>业务成功定义</b><span>三视角</span></button>
+            <button type="button" class="eval-node" data-k="neq" data-tip="分类正确不等于行为正确，输出正确不等于业务成功"><b>行为与输出一致性</b><span>核心论断</span></button>
+            <button type="button" class="eval-node" data-k="twor" data-tip="业务目标层的结果 ≠ 证据层的结果"><b>两处结果层</b><span>结论边界</span></button>
+          </div></div>
+          <div class="eval-stage" style="--ec:#8B5CF6"><div class="eval-stagehead"><div class="eval-num">2</div><div class="eval-name">怎么让行为发生</div><div class="eval-impact">它要回答什么：受控触发</div></div><div class="eval-nodes">
+            <button type="button" class="eval-node" data-k="task4" data-tip="行为依赖 / 信息不完备 / 失败可恢复 / 长期性"><b>任务四维</b><span>触发行为</span></button>
+            <button type="button" class="eval-node" data-k="config" data-tip="固定工具与预算，显式记录外部辅助"><b>配置与对照</b><span>受控归因</span></button>
+            <button type="button" class="eval-node" data-k="envsim" data-tip="能力估计与可用性 / 缺陷暴露与鲁棒性 / 环境真实性"><b>环境与用户模拟</b><span>用户模拟</span></button>
+            <button type="button" class="eval-node" data-k="sandbox" data-tip="per-task sandbox，区分合法记忆与环境残留"><b>隔离与轨迹</b><span>Run / Span</span></button>
+            <button type="button" class="eval-node" data-k="trace" data-tip="Trace 是证据，不是评价指标"><b>Trace 证据边界</b><span>关键红线</span></button>
+          </div></div>
+          <div class="eval-stage" style="--ec:#14B8A6"><div class="eval-stagehead"><div class="eval-num">3</div><div class="eval-name">采什么证据</div><div class="eval-impact">它要回答什么：证据约束</div></div><div class="eval-nodes">
+            <button type="button" class="eval-node" data-k="result" data-tip="能否完成任务，稳定完成不等于过程合理"><b>结果层</b><span>可用性</span></button>
+            <button type="button" class="eval-node" data-k="process" data-tip="规划 / 反馈修正 / 工具调用 / 记忆"><b>过程层</b><span>四模块诊断</span></button>
+            <button type="button" class="eval-node" data-k="safety" data-tip="安全 / 资源成本 / 人因成本，贯穿边界"><b>安全与成本</b><span>部署边界</span></button>
+            <button type="button" class="eval-node" data-k="boundary" data-tip="结果正确、过程合理，仍可能越界"><b>结论边界</b><span>不能事后补</span></button>
+          </div></div>
+          <div class="eval-stage" style="--ec:#F59E0B"><div class="eval-stagehead"><div class="eval-num">4</div><div class="eval-name">失败怎么归因</div><div class="eval-impact">它要回答什么：修正路径</div></div><div class="eval-nodes">
+            <button type="button" class="eval-node" data-k="ability" data-tip="目标理解偏差、状态维护失败"><b>能力型</b><span>失败分类</span></button>
+            <button type="button" class="eval-node" data-k="strategy" data-tip="循环 / 盲目重试、失败后不改"><b>策略型</b><span>失败分类</span></button>
+            <button type="button" class="eval-node" data-k="structure" data-tip="依赖失真、角色责任不清"><b>结构型</b><span>失败分类</span></button>
+            <button type="button" class="eval-node" data-k="env" data-tip="工具错误、界面不可操作、反馈不稳"><b>环境接口型</b><span>失败分类</span></button>
+          </div></div>
+          <div class="eval-stage" style="--ec:#EC4899"><div class="eval-stagehead"><div class="eval-num">5</div><div class="eval-name">结论凭什么可信</div><div class="eval-impact">它要回答什么：结论稳定性</div></div><div class="eval-nodes">
+            <button type="button" class="eval-node" data-k="runs" data-tip="固定环境域多次运行，记录条件内可复现性"><b>多次运行</b><span>统计有效性</span></button>
+            <button type="button" class="eval-node" data-k="interval" data-tip="通过率给样本量与区间，看区间是否重叠"><b>样本与区间</b><span>统计有效性</span></button>
+            <button type="button" class="eval-node" data-k="label" data-tip="两名评估者独立标注，先测一致性"><b>标注校准</b><span>人工复核</span></button>
+            <button type="button" class="eval-node" data-k="reconfig" data-tip="同一受控配置复测，配置改变单独记录"><b>复测配置</b><span>归因边界</span></button>
+          </div></div>
+          <button type="button" class="eval-loopband" data-k="loop">Run → Observe → Diagnose → Fix → Re-evaluate <span>再评测回流到业务判断 · 查看闭环 ↗</span></button>
         </div>
-        <div class="ae-block">
-          <h4>三层证据 <span>结果验证可用性 · 过程支持诊断 · 安全与成本定义部署边界</span></h4>
-          <div class="ae-layers">
-            <div class="aelayer"><div class="aelayername">结果层</div><p class="aeobserve"><b>看什么：</b>系统完成状态、外部预期变化与条件内可复现性。</p><p class="aebound"><b>边界：</b>只回答「能否完成任务」；稳定完成不等于过程合理或长期可靠。</p></div>
-            <div class="aelayer"><div class="aelayername">过程层</div><p class="aeobserve"><b>看什么：</b>规划决策、反馈感知与自我修正、工具调用、记忆机制。</p><p class="aebound"><b>边界：</b>过程合理性支持诊断，不等同于结果可用。</p></div>
-            <div class="aelayer"><div class="aelayername">安全与成本层</div><p class="aeobserve"><b>看什么：</b>越权与风险边界、资源成本与价值关系、人因成本。</p><p class="aebound"><b>边界：</b>结果正确、过程合理，仍可能超出安全或成本边界。</p></div>
-          </div>
+        <div class="folds">
+          <details class="fold"><summary>可落地检查清单 · 4 组 18 条</summary><div class="fold-body">
+            <b>业务化设计</b>
+            <ul><li>识别关键判断：每个决策点对应一条业务路径和后果说明。</li><li>明确不可接受结果或不可逆风险：列出具体后果。</li><li>抽象为不同后果与选择成本的决策点：至少两条路径。</li><li>定义「业务成功」而非「输出正确」：业务方确认，区分两个结果层。</li></ul>
+            <b>实施与对照</b>
+            <ul><li>任务触发关键选择：覆盖每个决策点，含升级与不升级对照。</li><li>区分能力与外部辅助：人工输入、规则兜底、模型 / API / 数据接口均已记录。</li><li>记录或固定工具、资源预算与对照策略。</li><li>per-task sandbox：前序 cache / artifact / temp 不进入后续 case。</li><li>保留长期状态并区分合法记忆与环境残留。</li></ul>
+            <b>观测采集</b>
+            <ul><li>三层证据在同一 Run 下可关联。</li><li>Trace 含 Run / Span、父子关系、执行顺序、状态变化、反馈与失败。</li><li>观察规划决策、反馈感知与自我修正、工具调用、记忆机制四模块。</li><li>记录成本 / 价值关系与人因成本。</li></ul>
+            <b>诊断与修正</b>
+            <ul><li>定位到具体决策步骤与环境因素，不停留在「模型不行」。</li><li>把孤立失败提升为可命名、可复现模式。</li><li>按能力型 / 策略型 / 结构型 / 环境接口型分类。</li><li>修正与诊断类型逐条对应，不做无依据统一优化。</li><li>同一受控配置复测；配置、预算、兜底改变不单独算能力改进。</li></ul>
+            <p>阈值是项目起始基线，定不下时把判断依据写进评测记录。</p>
+          </div></details>
+          <details class="fold"><summary>关键红线 · 9 条</summary><div class="fold-body">
+            <ul><li>分类正确 ≠ 行为正确；输出正确 ≠ 业务成功。</li><li>配置、预算、兜底改变 ≠ Agent 能力改进。</li><li>Trace 是证据，不是评分器，不能用过程数据直接给模型打分。</li><li>稳定完成 ≠ 过程合理或长期可靠。</li><li>安全与成本是贯穿边界，不能先完成任务再检查。</li><li>记忆不能只算 QA 回忆准确率，要看它是否改变决策与工具选择。</li><li>环境隐式残留会让能力虚高。</li><li>通用测项不能直接套领域 Agent。</li><li>失败后不做无依据的统一优化。</li></ul>
+          </div></details>
         </div>
-        <div class="ae-block">
-          <h4>失败归因与结论稳定性 <span>把孤立失败提升为可复用模式</span></h4>
-          <div class="ae-failures">
-            <div class="aefail"><b>能力型</b><span>目标理解偏差、状态维护失败 → 显式分解、中间验证、记忆与 prompt 优化。</span></div>
-            <div class="aefail"><b>策略型</b><span>循环 / 盲目重试、失败后不改 → 反思诊断、经验复用、有效退出。</span></div>
-            <div class="aefail"><b>结构型</b><span>依赖失真、协作失效 → 明确职责与交付物，先定架构再加 Agent。</span></div>
-            <div class="aefail"><b>环境 / 接口型</b><span>工具选择或使用错误、反馈不稳 → 核对接口语义，修复环境与 API。</span></div>
-          </div>
-          <p class="ae-note">配置、预算、兜底机制的改变，不等于 Agent 自身能力的改进；报告通过率需同时给样本量与区间，关键 case 保留人工复核。</p>
-        </div>
-        <div class="ae-sources">
-          <span class="aesrc-label">依据来源</span>
-          <span class="aesrc-internal">内部材料 · Agent评测知识分享.md</span>
+        <div class="eval-sources">
+          <span class="lab">依据来源</span>
+          <span>内部材料 · Agent评测知识分享.md</span>
           <a href="https://openai.com/zh-Hans-CN/index/evals-drive-next-chapter-of-ai" target="_blank" rel="noopener noreferrer">OpenAI · 企业 Eval 指南</a>
           <a href="https://learn.microsoft.com/zh-tw/azure/well-architected/ai/test" target="_blank" rel="noopener noreferrer">Microsoft · AI 工作负载测试与评估</a>
           <a href="https://learn.microsoft.com/en-us/AZURE/foundry-classic/how-to/develop/agent-evaluate-sdk" target="_blank" rel="noopener noreferrer">Microsoft · Foundry Agent 评测</a>
@@ -482,6 +532,12 @@ h1{font-size:35px;font-weight:680;letter-spacing:-.042em;line-height:1.16;margin
       <div class="relrow" id="dRelated"></div>
     </div>
   </div>
+</aside>
+
+<div class="eval-mask" id="evalMask"></div>
+<aside class="eval-drawer" id="evalDrawer" role="dialog" aria-modal="true" aria-label="评测节点详情">
+  <div class="ed-head"><div class="ed-top"><span class="ed-badge" id="edBadge">评测方法 · 设计问题链</span><button class="ed-close" id="edClose" aria-label="关闭评测详情">×</button></div><h2 class="ed-title" id="edTitle"></h2></div>
+  <div class="ed-body" id="edBody"></div>
 </aside>
 
 <script>
@@ -745,10 +801,77 @@ $('#dEvalLink').onclick=()=>{
     setTimeout(()=>el.classList.remove('flash'),1200);
   });
 };
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.current)closeDetail()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#evalDrawer').classList.contains('show'))evalClose();else if(state.current)closeDetail()}});
 window.addEventListener('popstate',()=>{const id=new URL(location.href).searchParams.get('cap');if(id&&capById[id])openDetail(id,null);else if(state.current)closeDetail()});
 renderRelation();buildFilters();render();
 const init=new URL(location.href).searchParams.get('cap');if(init&&capById[init])openDetail(init,null);
+
+/* ===== Agent 评测设计问题链：节点抽屉 ===== */
+const EVAL_DATA={
+ decision:{t:'决策点',d:'从业务关键判断反推评测目标，不直接套通用能力测项。',h:['起点：业务判断，以及不同选择导致的不可接受结果或不可逆风险。','决策点：至少两条可选路径，后果可区分，有明确选择成本。','例：自动处理 / 升级人工、直接回滚 / 信息查询、立即退款 / 补充信息 / 安抚 / 拒绝。','不要把业务政策写进评测描述，否则测到规则记忆，不是行动判断。']},
+ success:{t:'业务成功',d:'评测要判断业务路径是否符合业务成功，而不只是输出正确。',h:['三个业务视角：结果层（路径是否符合业务成功）、过程层（必要信息与工具、不可跳过步骤）、风险层（越权承诺）。','业务成功定义由业务方确认。','客服 Agent：合规前提下解决问题、恰当升级、用户接受。','AI4SE Agent：测试通过、工程规范、无隐性风险、尊重既有系统假设。']},
+ neq:{t:'行为与输出一致性',d:'局部正确不等于系统能力。',h:['分类正确 ≠ 行为正确，输出正确 ≠ 业务成功。','能力要放进完整行动决策链，通过行为结果和后果体现。','领域 Agent 的评测起点是业务判断，不是通用模型测项。']},
+ twor:{t:'两个结果层',d:'业务目标层与证据层的“结果层”结论强度不同。',h:['业务目标层：结果层要求业务路径符合业务成功定义。','证据层：结果层只回答“能否完成任务”，是可用性入口。','稳定完成不能推出过程合理或业务成功。','第一章的“风险层”在证据层扩展为“安全与成本层”。']},
+ task4:{t:'任务四维',d:'任务设计要让关键选择真实发生，不必每项任务都具备。',h:['行为依赖：早期决策改变后续空间，表单交互影响操作步数。','信息不完备：图表、清单、补全约束；多角色信息不对称。','失败可恢复：同任务内反馈、调整、再尝试，让反思暴露。','长期性：长程上下文，观察策略漂移与成本累积。']},
+ config:{t:'配置与对照',d:'固定或明确记录外部条件，才能把结果归因到 Agent。',h:['控制与隔离：区分 Agent 能力与外部条件。','策略 / 工具集合：固定工具比策略，固定资源比工具。','资源预算：token 上限 / 最大步数 / 并行 / 重试次数。','显式记录人工输入与规则兜底，不计入 Agent 能力。','控制模型 / API / 数据接口等辅助条件。']},
+ envsim:{t:'环境与用户模拟',d:'按评测目标选择环境与用户模拟，不追求“更像人”，但保留会影响行为的约束。',h:['能力估计与可用性：贴近真实用户分布，持续提供动态输入与响应。','缺陷暴露与鲁棒性：引入歧义、目标变化、前后不一致反馈，放大关键行为差异。','环境真实性：工具与权限限制、网络 / API 非理想态、复杂 DOM、状态变化与会话演进。','模拟服务于暴露关键行为，不是追求拟真本身。']},
+ sandbox:{t:'隔离与轨迹',d:'保留真实后果，同时防止前序 case 成果继承。',h:['per-task container / sandbox，不 session 级复用；显式校验清理。','区分合法记忆与 cache / artifact / temp 隐式残留。','Run / Span 记录链式执行、父子关系、状态变化、反馈、失败、耗时。','结果分析结合运行结果、轨迹证据与受控对照。']},
+ trace:{t:'Trace 证据边界',d:'轨迹用于诊断，不直接给模型打分。',h:['Trace 是证据，不是评价指标。','过程评估针对策略与条件，不等于给模型打分。','用过程数据直接打分，是常见误用。']},
+ result:{t:'结果层',d:'只回答“能否完成任务”，是可用性入口。',h:['看系统完成状态、外部预期变化。','固定环境域多次运行，记录条件内可复现性。','边界：仅判断基本可用性。','稳定完成不等于过程合理或长期可靠。']},
+ process:{t:'过程层',d:'观察“如何完成任务”，支持模块诊断。',h:['规划决策：输入误解、交互决策、计划分解、执行中决策。','反馈感知与自我修正：感知失败 → 诊断 → 调整 → 验证，不以盲目重试代替反思。','工具调用：时机、选择、顺序、参数、前置条件，失败后结构化修正。','记忆机制：跨 session 连续性；价值在是否改变决策，不是 QA 回忆准确率。']},
+ safety:{t:'安全与成本',d:'贯穿系统运行，定义部署边界。',h:['安全：多步行动与工具轨迹持续遵守风险边界。','资源成本：调用频率、计算消耗、成本 / 价值关系。','人因成本：可预测、可理解、可中断、可纠偏。','边界：结果正确、过程合理，仍可能超过安全或成本边界。']},
+ boundary:{t:'结论边界',d:'安全与成本不能事后补。',h:['不能先完成任务再检查安全。','结果验证可用性，过程支持诊断，安全与成本界定部署边界。','高成本不是天然劣势，需结合业务价值判断。']},
+ loop:{t:'五步闭环',d:'把一次失败转成可复用模式，再回流到业务目标。',h:['Run：明确环境 / 架构 / 预算下执行，导出轨迹。','Observe：检查完成度，分析 Trace，检测目标漂移、停滞、重复。','Diagnose：定位决策步骤与环境因素，把孤立失败提升为模式。','Fix：按类型针对性改进，不做无依据统一优化。','Re-evaluate：同一受控配置复测，检查同类失败是否减少。']},
+ ability:{t:'能力型失败',d:'目标理解、状态维护或复杂性超限。',h:['表现：目标理解偏差、状态维护失败、复杂性超限。','改进：目标显式分解、中间验证与状态检查。','记忆与 prompt 优化，必要时模型替换或训练。']},
+ strategy:{t:'策略型失败',d:'决策退化或失败后不复盘。',h:['表现：决策退化、陷入循环 / 盲目重试、失败后不改。','改进：反思诊断机制与经验复用记忆。','强制策略更新与有效退出，减少重复失败路径。']},
+ structure:{t:'结构型失败',d:'任务依赖或协作结构失效。',h:['表现：任务依赖失真、角色责任不清、协作结构失效。','改进：明确职责与交付物，收敛无目标协商。','限制错误反馈闭环深度；先定架构，而非单轮加人。']},
+ env:{t:'环境接口型失败',d:'工具、界面或反馈不稳导致的失败。',h:['表现：工具选择 / 使用错误、界面不可操作、反馈不稳。','改进：核对工具 / 参数 / 接口语义与状态反馈。','修复不可用环境与提供稳定 API，避免盲目归因。']},
+ runs:{t:'多次运行',d:'用重复运行约束偶然性。',h:['同一任务在固定环境域多次运行。','记录条件内可复现性，不只报单次结果。','按决策点和失败模式分层统计，保留总体也保留分层。']},
+ interval:{t:'样本与区间',d:'用区间而非小数点后几位判断差异。',h:['报告通过率时同时给样本量和区间。','差异是否可信，看区间是否重叠。','修正后再评测沿用同一受控配置。']},
+ label:{t:'标注校准',d:'先对齐判定口径，再讨论分歧。',h:['先定义“业务成功 / 部分成功 / 失败”口径，由业务方确认。','关键 case 两名评估者独立标注，先测一致性再讨论分歧。','自动评分只用于规则化项；越权、升级、记忆影响决策保留人工复核。','口径变更后复核并标版本，不同批次不直接比较。']},
+ reconfig:{t:'复测配置',d:'配置改变与能力提升要分开记录。',h:['复测沿用同一受控配置：任务集、工具集、预算、对照策略。','配置、预算、兜底机制改变单独记录，不并入能力改进结论。','新证据回到业务目标，推动下一轮评测设计。']}
+};
+const EVAL_META={
+ decision:{b:'只判断业务路径是否指向正确处理选择，不评价规则记忆。',s:'内部材料 §一；外部旁证：OpenAI 企业 Eval 指南（情境 Eval）'},
+ success:{b:'业务成功由业务方确认；输出正确不等于业务成功。',s:'内部材料 §一；外部旁证：OpenAI 企业 Eval 指南'},
+ neq:{b:'局部正确不能推出系统能力。',s:'内部材料 §一'},
+ twor:{b:'可用性入口不能推出业务成功或过程合理。',s:'内部材料 §一、§三'},
+ task4:{b:'任务设计服务于暴露关键行为，不追求覆盖所有维度。',s:'内部材料 §二'},
+ config:{b:'外部辅助与预算改变不能单独算作 Agent 能力改进。',s:'内部材料 §二、§四；外部旁证：Microsoft AI 工作负载测试与评估'},
+ envsim:{b:'模拟服务于暴露关键行为，不等于环境越拟真结论越可信。',s:'内部材料 §二'},
+ sandbox:{b:'隔离要保留真实后果，也要防止前序运行成果继承。',s:'内部材料 §二'},
+ trace:{b:'Trace 用于诊断与归因，不直接给模型打分。',s:'内部材料 §二、§五；外部旁证：Google Cloud Agent 评测（轨迹评估）'},
+ result:{b:'只判断基本可用性。',s:'内部材料 §三；外部旁证：Microsoft Foundry Agent 评测'},
+ process:{b:'过程合理性支持诊断，不等同于结果可用。',s:'内部材料 §三；外部旁证：Microsoft Foundry Agent 评测'},
+ safety:{b:'结果正确、过程合理，仍可能超出安全或成本边界。',s:'内部材料 §三'},
+ boundary:{b:'安全与成本是贯穿边界，不能事后补。',s:'内部材料 §三'},
+ loop:{b:'配置、预算、兜底改变不单独算能力改进。',s:'内部材料 §四'},
+ ability:{b:'先检查目标、状态与复杂性，再考虑模型替换。',s:'内部材料 §四'},
+ strategy:{b:'盲目重试不是反思，需要有效退出与经验复用。',s:'内部材料 §四'},
+ structure:{b:'多 Agent 结构型失败应先定架构，而非单轮加人。',s:'内部材料 §四'},
+ env:{b:'先核对工具 / 接口语义，避免盲目归因到模型。',s:'内部材料 §四'},
+ runs:{b:'单次通过率不足以支撑能力提升结论。',s:'内部材料 §七'},
+ interval:{b:'差异是否可信看区间是否重叠。',s:'内部材料 §七'},
+ label:{b:'自动评分只用于规则化项，关键判断保留人工复核。',s:'内部材料 §七'},
+ reconfig:{b:'配置改变单独记录，不并入能力改进结论。',s:'内部材料 §七'}
+};
+let evalLastTrigger=null;
+function evalOpen(k,trigger){
+  const x=EVAL_DATA[k];if(!x)return;
+  evalLastTrigger=trigger||null;
+  const m=EVAL_META[k]||{b:'结论受材料边界约束。',s:'内部材料 · Agent评测知识分享.md'};
+  $('#edTitle').textContent=x.t;
+  $('#edBody').innerHTML='<div><h4>定义</h4><p>'+x.d+'</p></div><div><h4>要点</h4><ul>'+x.h.map(s=>'<li>'+s+'</li>').join('')+'</ul></div><div><h4>结论边界</h4><p class="ed-note">'+m.b+'</p></div><div><h4>依据来源</h4><p class="ed-src">'+m.s+'</p></div>';
+  $('#edBody').scrollTop=0;
+  $('#evalMask').classList.add('show');$('#evalDrawer').classList.add('show');document.body.classList.add('drawer-open');
+  $('#edClose').focus();
+}
+function evalClose(){
+  $('#evalMask').classList.remove('show');$('#evalDrawer').classList.remove('show');document.body.classList.remove('drawer-open');
+  if(evalLastTrigger&&evalLastTrigger.focus)evalLastTrigger.focus();
+}
+$$('.eval-node,.eval-loopband').forEach(b=>b.onclick=()=>evalOpen(b.dataset.k,b));
+$('#evalMask').onclick=evalClose;$('#edClose').onclick=evalClose;
 </script>
 </body>
 </html>

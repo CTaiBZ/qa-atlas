@@ -54,7 +54,7 @@
 | A 横向泳道 | 用户选定为最终版本（`index.html`） |
 | B 中心辐射 | A/B 对比后未采用，按用户要求移除 |
 
-`preview-lifecycle-lane.html` 保留为 A 版预览。评审过程与截图见 `VISUAL-REVIEW-qa-atlas.md`。
+A 版预览文件已按清理要求删除，最终以 `index.html` 为准。评审过程与截图见 `VISUAL-REVIEW-qa-atlas.md`。
 
 ## 视觉规范
 

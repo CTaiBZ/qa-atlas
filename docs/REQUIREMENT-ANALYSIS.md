@@ -146,8 +146,7 @@
 
 | 文件 | 用途 |
 |---|---|
-| `preview-lifecycle-lane.html` | A 版横向泳道预览（B 版已按要求删除） |
-| `index.html` | 最终入口：ISTQB 测试过程图谱 + Agent 评测方法框架 + SDLC 关系矩阵 + 首页降噪 + 详情方案区 + 证据悬停提示 |
+| `index.html` | 最终入口：ISTQB 测试过程图谱 + Agent 评测方法框架 + SDLC 关系矩阵 + 首页降噪 + 详情方案区 + 证据悬停提示（A 版横向泳道预览与 B 版中心辐射预览均已按清理要求删除） |
 | `docs/AI-CAPABILITY-RESEARCH.md` | ISTQB CTFL v4.0 依据、STLC 贯穿 SDLC 关系、证据分级口径与旧口径留档 |
 | `docs/QA-OWNER-ROLE-VIEW.md` | 测试质量 Owner 角色视角方案（本轮只出方案） |
 | 本文件 | 需求分析 |
