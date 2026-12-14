@@ -7,9 +7,9 @@
 | 2026-12-04 | `QA-OWNER-ROLE-VIEW.md` | 角色视角方案：测试质量 Owner 画像、机会-方案树、7 天上手路径、指标与分阶段落地 | **方案稿 / 未落地** |
 | 2026-12-04 | `AI-CAPABILITY-RESEARCH.md` | 能力分类与论据：ISTQB CTFL v4.0 依据、STLC 贯穿 SDLC 关系、A/B/C 口径、14 项能力新归属 | 现行 |
 | 2026-12-04 | `VISUAL-REVIEW-qa-atlas.md` | 视觉评审：A/B 决策、定稿增强、八轮复评（ISTQB 主轴与关系矩阵）与验收 | 现行 |
-| 2026-12-04 | `REQUIREMENT-ANALYSIS.md` | 需求分析：用户问题、主链路、功能优先级、矩阵与 tips 验收标准 | 现行 |
-| 2026-12-04 | `PRD-ai-test-capability-atlas.md` | 产品需求：目标、用户、ISTQB 主轴与关系矩阵、功能范围与证据悬停提示定义 | 现行 |
-| 2026-12-04 | `DEMO-PLAN-ai-test-capability-atlas.md` | Demo 叙事、关系矩阵演示点、首页降噪与详情阅读链、演示脚本、完成标准 | 现行 |
+| 2026-12-14 | `REQUIREMENT-ANALYSIS.md` | 需求分析：用户问题、主链路、功能优先级、Agent 评测方法框架、矩阵与 tips 验收标准 | 现行 |
+| 2026-12-14 | `PRD-ai-test-capability-atlas.md` | 产品需求：目标、用户、ISTQB 主轴、Agent 评测方法框架与关系矩阵、功能范围与证据悬停提示定义 | 现行 |
+| 2026-12-14 | `DEMO-PLAN-ai-test-capability-atlas.md` | Demo 叙事、Agent 评测方法框架与关系矩阵演示点、首页降噪与详情阅读链、演示脚本、完成标准 | 现行 |
 | 2026-12-04 | `METRICS-ai-test-capability-atlas.md` | 北极星指标、输入/护栏指标、事件建议、验证实验 | 现行 |
 | 2026-12-04 | `OUTCOME-ROADMAP-ai-test-capability-atlas.md` | 结果导向路线图：研究→验证→定稿→上线 | 现行 |
 
@@ -32,6 +32,7 @@
 
 | 日期 | 变更 |
 |---|---|
+| 2026-12-14 | 新增 Agent 评测方法框架：能力图与 SDLC × STLC 关系矩阵之间平铺常显紫色卡片，含五步闭环 / 三层证据 / 四类失败归因 / 依据来源；抽屉 Top3 后新增统一评测入口，点击关闭抽屉并滚动到方法框架。明确不新增能力、场景、筛选维度，不做逐能力杜撰映射；同步 PRD / 需求 / Demo。 |
 | 2026-12-07 | 顶部固定高度 58px→52px；删除右上角 `6 阶段 · 14 能力` pill 与 Hero eyebrow 文案行，同步 Demo 方案。 |
 | 2026-12-07 | 新增 6 个一级场景标签 / 27 个二级测试环节的三维筛选体系（Toolbar 场景 chip + 抽屉适用场景区，多对多映射 14 项能力）；SDLC × STLC 关系矩阵移到图谱末尾并独立分区；同步 PRD/Demo/需求。 |
 | 2026-12-04 | 详情抽屉「业界参考 · Top3」42 条参考全部可点击，新标签页跳转到对应公开来源；补充 35 个来源 URL 映射与外链样式，新标签页带 `noopener noreferrer`；同步 Demo 方案。 |
