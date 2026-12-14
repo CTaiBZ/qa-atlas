@@ -174,6 +174,8 @@ details.fold[open] summary::before{content:"−"}
 .ed-body li b{color:var(--ink)}
 .ed-note{background:var(--bg);border-left:2px solid #8B7CF6;border-radius:0 8px 8px 0;padding:8px 10px;margin-top:9px}
 .ed-src{background:rgba(139,124,246,.06);border-radius:8px;padding:8px 10px;color:var(--sub)}
+.ed-src a{color:#7C6CF6;text-decoration:none;border-bottom:1px dashed rgba(124,108,246,.45)}
+.ed-src a:hover{color:#5B48D6;border-bottom-style:solid}
 .evalnudge{margin-top:15px;padding:11px 12px;border:.5px solid color-mix(in srgb,#8B7CF6 28%,var(--line));border-radius:11px;background:linear-gradient(135deg,rgba(139,124,246,.07),rgba(43,182,168,.05));display:flex;flex-direction:column;gap:6px}
 .en-label{font-size:8.5px;font-weight:650;letter-spacing:.06em;color:#7C6CF6}
 .evalnudge button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;border:0;background:transparent;color:var(--ink);font-size:10.5px;font-weight:600;text-align:left;padding:0;transition:color .16s}
@@ -455,7 +457,7 @@ details.fold[open] summary::before{content:"−"}
         </div>
         <div class="eval-sources">
           <span class="lab">依据来源</span>
-          <span>内部材料 · Agent评测知识分享.md</span>
+          <a href="agent-eval/Agent%E8%AF%84%E4%BB%B7%E7%9F%A5%E8%AF%86%E5%88%86%E4%BA%AB.md" target="_blank" rel="noopener noreferrer">内部材料 · Agent评测知识分享.md</a>
           <a href="https://openai.com/zh-Hans-CN/index/evals-drive-next-chapter-of-ai" target="_blank" rel="noopener noreferrer">OpenAI · 企业 Eval 指南</a>
           <a href="https://learn.microsoft.com/zh-tw/azure/well-architected/ai/test" target="_blank" rel="noopener noreferrer">Microsoft · AI 工作负载测试与评估</a>
           <a href="https://learn.microsoft.com/en-us/AZURE/foundry-classic/how-to/develop/agent-evaluate-sdk" target="_blank" rel="noopener noreferrer">Microsoft · Foundry Agent 评测</a>
@@ -861,7 +863,8 @@ function evalOpen(k,trigger){
   evalLastTrigger=trigger||null;
   const m=EVAL_META[k]||{b:'结论受材料边界约束。',s:'内部材料 · Agent评测知识分享.md'};
   $('#edTitle').textContent=x.t;
-  $('#edBody').innerHTML='<div><h4>定义</h4><p>'+x.d+'</p></div><div><h4>要点</h4><ul>'+x.h.map(s=>'<li>'+s+'</li>').join('')+'</ul></div><div><h4>结论边界</h4><p class="ed-note">'+m.b+'</p></div><div><h4>依据来源</h4><p class="ed-src">'+m.s+'</p></div>';
+  const srcHtml=m.s.replace(/内部材料[^；<]*/g,t=>'<a href="agent-eval/Agent%E8%AF%84%E4%BB%B7%E7%9F%A5%E8%AF%86%E5%88%86%E4%BA%AB.md" target="_blank" rel="noopener noreferrer">'+t+'</a>');
+  $('#edBody').innerHTML='<div><h4>定义</h4><p>'+x.d+'</p></div><div><h4>要点</h4><ul>'+x.h.map(s=>'<li>'+s+'</li>').join('')+'</ul></div><div><h4>结论边界</h4><p class="ed-note">'+m.b+'</p></div><div><h4>依据来源</h4><p class="ed-src">'+srcHtml+'</p></div>';
   $('#edBody').scrollTop=0;
   $('#evalMask').classList.add('show');$('#evalDrawer').classList.add('show');document.body.classList.add('drawer-open');
   $('#edClose').focus();
