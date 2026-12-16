@@ -459,7 +459,7 @@ details.fold[open] summary::before{content:"−"}
         </div>
         <div class="eval-sources">
           <span class="lab">依据来源</span>
-          <a href="agent-eval/Agent%E8%AF%84%E6%B5%8B%E7%9F%A5%E8%AF%86%E5%88%86%E4%BA%AB.md" target="_blank" rel="noopener noreferrer">内部材料 · Agent评测知识分享.md</a>
+          <a href="agent-eval/Agent%E8%AF%84%E6%B5%8B%E7%9F%A5%E8%AF%86%E5%88%86%E4%BA%AB.md" target="_blank" rel="noopener noreferrer">总结 · Agent评测知识分享.md</a>
           <a href="https://openai.com/zh-Hans-CN/index/evals-drive-next-chapter-of-ai" target="_blank" rel="noopener noreferrer">OpenAI · 企业 Eval 指南</a>
           <a href="https://learn.microsoft.com/zh-tw/azure/well-architected/ai/test" target="_blank" rel="noopener noreferrer">Microsoft · AI 工作负载测试与评估</a>
           <a href="https://learn.microsoft.com/en-us/AZURE/foundry-classic/how-to/develop/agent-evaluate-sdk" target="_blank" rel="noopener noreferrer">Microsoft · Foundry Agent 评测</a>
@@ -835,36 +835,36 @@ const EVAL_DATA={
  reconfig:{t:'复测配置',d:'配置改变与能力提升要分开记录。',h:['复测沿用同一受控配置：任务集、工具集、预算、对照策略。','配置、预算、兜底机制改变单独记录，不并入能力改进结论。','新证据回到业务目标，推动下一轮评测设计。']}
 };
 const EVAL_META={
- decision:{b:'只判断业务路径是否指向正确处理选择，不评价规则记忆。',s:'内部材料 §一；外部旁证：OpenAI 企业 Eval 指南（情境 Eval）'},
- success:{b:'业务成功由业务方确认；输出正确不等于业务成功。',s:'内部材料 §一；外部旁证：OpenAI 企业 Eval 指南'},
- neq:{b:'局部正确不能推出系统能力。',s:'内部材料 §一'},
- twor:{b:'可用性入口不能推出业务成功或过程合理。',s:'内部材料 §一、§三'},
- task4:{b:'任务设计服务于暴露关键行为，不追求覆盖所有维度。',s:'内部材料 §二'},
- config:{b:'外部辅助与预算改变不能单独算作 Agent 能力改进。',s:'内部材料 §二、§四；外部旁证：Microsoft AI 工作负载测试与评估'},
- envsim:{b:'模拟服务于暴露关键行为，不等于环境越拟真结论越可信。',s:'内部材料 §二'},
- sandbox:{b:'隔离要保留真实后果，也要防止前序运行成果继承。',s:'内部材料 §二'},
- trace:{b:'Trace 用于诊断与归因，不直接给模型打分。',s:'内部材料 §二、§五；外部旁证：Google Cloud Agent 评测（轨迹评估）'},
- result:{b:'只判断基本可用性。',s:'内部材料 §三；外部旁证：Microsoft Foundry Agent 评测'},
- process:{b:'过程合理性支持诊断，不等同于结果可用。',s:'内部材料 §三；外部旁证：Microsoft Foundry Agent 评测'},
- safety:{b:'结果正确、过程合理，仍可能超出安全或成本边界。',s:'内部材料 §三'},
- boundary:{b:'安全与成本是贯穿边界，不能事后补。',s:'内部材料 §三'},
- loop:{b:'配置、预算、兜底改变不单独算能力改进。',s:'内部材料 §四'},
- ability:{b:'先检查目标、状态与复杂性，再考虑模型替换。',s:'内部材料 §四'},
- strategy:{b:'盲目重试不是反思，需要有效退出与经验复用。',s:'内部材料 §四'},
- structure:{b:'多 Agent 结构型失败应先定架构，而非单轮加人。',s:'内部材料 §四'},
- env:{b:'先核对工具 / 接口语义，避免盲目归因到模型。',s:'内部材料 §四'},
- runs:{b:'单次通过率不足以支撑能力提升结论。',s:'内部材料 §七'},
- interval:{b:'差异是否可信看区间是否重叠。',s:'内部材料 §七'},
- label:{b:'自动评分只用于规则化项，关键判断保留人工复核。',s:'内部材料 §七'},
- reconfig:{b:'配置改变单独记录，不并入能力改进结论。',s:'内部材料 §七'}
+ decision:{b:'只判断业务路径是否指向正确处理选择，不评价规则记忆。',s:'总结 §一；外部旁证：OpenAI 企业 Eval 指南（情境 Eval）'},
+ success:{b:'业务成功由业务方确认；输出正确不等于业务成功。',s:'总结 §一；外部旁证：OpenAI 企业 Eval 指南'},
+ neq:{b:'局部正确不能推出系统能力。',s:'总结 §一'},
+ twor:{b:'可用性入口不能推出业务成功或过程合理。',s:'总结 §一、§三'},
+ task4:{b:'任务设计服务于暴露关键行为，不追求覆盖所有维度。',s:'总结 §二'},
+ config:{b:'外部辅助与预算改变不能单独算作 Agent 能力改进。',s:'总结 §二、§四；外部旁证：Microsoft AI 工作负载测试与评估'},
+ envsim:{b:'模拟服务于暴露关键行为，不等于环境越拟真结论越可信。',s:'总结 §二'},
+ sandbox:{b:'隔离要保留真实后果，也要防止前序运行成果继承。',s:'总结 §二'},
+ trace:{b:'Trace 用于诊断与归因，不直接给模型打分。',s:'总结 §二、§五；外部旁证：Google Cloud Agent 评测（轨迹评估）'},
+ result:{b:'只判断基本可用性。',s:'总结 §三；外部旁证：Microsoft Foundry Agent 评测'},
+ process:{b:'过程合理性支持诊断，不等同于结果可用。',s:'总结 §三；外部旁证：Microsoft Foundry Agent 评测'},
+ safety:{b:'结果正确、过程合理，仍可能超出安全或成本边界。',s:'总结 §三'},
+ boundary:{b:'安全与成本是贯穿边界，不能事后补。',s:'总结 §三'},
+ loop:{b:'配置、预算、兜底改变不单独算能力改进。',s:'总结 §四'},
+ ability:{b:'先检查目标、状态与复杂性，再考虑模型替换。',s:'总结 §四'},
+ strategy:{b:'盲目重试不是反思，需要有效退出与经验复用。',s:'总结 §四'},
+ structure:{b:'多 Agent 结构型失败应先定架构，而非单轮加人。',s:'总结 §四'},
+ env:{b:'先核对工具 / 接口语义，避免盲目归因到模型。',s:'总结 §四'},
+ runs:{b:'单次通过率不足以支撑能力提升结论。',s:'总结 §七'},
+ interval:{b:'差异是否可信看区间是否重叠。',s:'总结 §七'},
+ label:{b:'自动评分只用于规则化项，关键判断保留人工复核。',s:'总结 §七'},
+ reconfig:{b:'配置改变单独记录，不并入能力改进结论。',s:'总结 §七'}
 };
 let evalLastTrigger=null;
 function evalOpen(k,trigger){
   const x=EVAL_DATA[k];if(!x)return;
   evalLastTrigger=trigger||null;
-  const m=EVAL_META[k]||{b:'结论受材料边界约束。',s:'内部材料 · Agent评测知识分享.md'};
+  const m=EVAL_META[k]||{b:'结论受材料边界约束。',s:'总结 · Agent评测知识分享.md'};
   $('#edTitle').textContent=x.t;
-  const srcHtml=m.s.replace(/内部材料[^；<]*/g,t=>'<a href="agent-eval/Agent%E8%AF%84%E6%B5%8B%E7%9F%A5%E8%AF%86%E5%88%86%E4%BA%AB.md" target="_blank" rel="noopener noreferrer">'+t+'</a>');
+  const srcHtml=m.s.replace(/总结[^；<]*/g,t=>'<a href="agent-eval/Agent%E8%AF%84%E6%B5%8B%E7%9F%A5%E8%AF%86%E5%88%86%E4%BA%AB.md" target="_blank" rel="noopener noreferrer">'+t+'</a>');
   $('#edBody').innerHTML='<div><h4>定义</h4><p>'+x.d+'</p></div><div><h4>要点</h4><ul>'+x.h.map(s=>'<li>'+s+'</li>').join('')+'</ul></div><div><h4>结论边界</h4><p class="ed-note">'+m.b+'</p></div><div><h4>依据来源</h4><p class="ed-src">'+srcHtml+'</p></div>';
   $('#edBody').scrollTop=0;
   $('#evalMask').classList.add('show');$('#evalDrawer').classList.add('show');document.body.classList.add('drawer-open');
